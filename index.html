@@ -125,6 +125,9 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .edges path{fill:none;stroke:var(--edge);stroke-width:1.6;stroke-linecap:round}
 .edges path.care{stroke:var(--clay);stroke-dasharray:5 5;opacity:.75}
 .edges path.pair,.edges path.sib{stroke:var(--mut);stroke-dasharray:2 4}
+.edges .ring circle,.edges .ring path{fill:none;stroke:light-dark(#a8812f,#d8b25a);stroke-width:1.8;stroke-dasharray:none;stroke-linecap:round}
+.edges .ring .rb{fill:var(--bg);stroke:none}
+.edges .ring.ex circle,.edges .ring.ex path{opacity:.8}
 .edges path.expair{stroke:var(--mut);stroke-dasharray:7 6;opacity:.55}
 .card{position:absolute;width:188px;height:88px;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(20,30,25,.05);text-align:left;line-height:1.2}
 .card:hover{border-color:var(--edge);box-shadow:0 4px 14px rgba(20,30,25,.08)}
@@ -772,7 +775,7 @@ p8:{name:'Pablo',sur:'Benali Martín',g:'m',born:{y:2017,q:'exact'},place:'Bilba
 p9:{name:'Ana',sur:'Martín Pérez',g:'f',born:{y:1987,q:'exact'},place:'Barakaldo',job:{es:'Profesora',eu:'Irakaslea'}},
 p10:{name:'Karim',sur:'Benali',g:'m',born:{y:1985,q:'exact'},place:TM,job:{es:'Camionero',eu:'Kamioi-gidaria'}},
 p11:{name:'Amparo',nick:'Ampi',g:'f',born:{y:null,q:'unknown'},story:{es:'Vecina del portal. Cuidó de Lucía y de Pablo al salir del colegio durante años. No sabemos cuándo nació.',eu:'Atariko bizilaguna. Urte askoan zaindu zituen Lucía eta Pablo eskolatik irtetean. Ez dakigu noiz jaio zen.'}}},
-links:[['p2','p1','parent'],['p3','p1','parent'],['p2','p8','parent'],['p3','p8','parent'],['p4','p2','parent'],['p5','p2','parent'],['p4','p9','parent'],['p5','p9','parent'],['p6','p3','parent'],['p7','p3','parent'],['p6','p10','parent'],['p7','p10','parent'],['p11','p1','care']].map(([a,b,t],i)=>({id:'l'+i,a,b,t})),
+links:[['p2','p1','parent'],['p3','p1','parent'],['p2','p8','parent'],['p3','p8','parent'],['p4','p2','parent'],['p5','p2','parent'],['p4','p9','parent'],['p5','p9','parent'],['p6','p3','parent'],['p7','p3','parent'],['p6','p10','parent'],['p7','p10','parent'],['p11','p1','care'],['p5','p4','partner'],['p7','p6','partner'],['p3','p2','partner']].map(([a,b,t],i)=>({id:'l'+i,a,b,t})),
 tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo te fuiste de Badajoz y por qué?',eu:'Noiz joan zinen Badajoztik, eta zergatik?'},a:'',from:'p4',when:''},
  {id:'t2',about:'p5',q:{es:'¿Dónde trabajaba el abuelo Juan?',eu:'Non egiten zuen lan Juan aitonak?'},a:{es:'En un taller de Barakaldo, de soldador, hasta que se jubiló.',eu:'Barakaldoko lantegi batean, soldatzaile, erretiratu zen arte.'},from:'p2',when:'2026-11-18'}],
 events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}};
@@ -997,6 +1000,12 @@ function layout(){
   else if(l.t==='sib'&&A_.Y===B.Y){const pa=parentsOf(l.a),pb=parentsOf(l.b);if(!pa.some(p=>pb.includes(p)))segs.push({k:'sib',x1:A_.X+CW/2,y1:A_.Y,x2:B.X+CW/2,y2:B.Y,b:1})}}
  return{ids,pos,W,H,segs,ghosts}
 }
+function ringSVG(s){const x=(s.x1+s.x2)/2,y=s.y1;return s.k==='pair'
+ ?`<g class="ring" transform="translate(${x} ${y})"><ellipse rx="12" ry="8.5" class="rb"/><circle cx="-4" r="5.6"/><circle cx="4" r="5.6"/></g>`
+ :`<g class="ring ex" transform="translate(${x} ${y})"><ellipse rx="12" ry="8" class="rb"/><circle cx="-6.6" r="4.3"/><circle cx="6.6" r="4.3"/><path d="M-1.4 5 1.4-5"/></g>`}
+function ringCanvas(g,s){const x=(s.x1+s.x2)/2,y=s.y1;g.save();g.setLineDash([]);g.fillStyle='#f7f6f2';g.beginPath();g.ellipse(x,y,12,8.5,0,0,7);g.fill();g.strokeStyle='#a8812f';g.lineWidth=1.8;
+ const c=(cx,r)=>{g.beginPath();g.arc(x+cx,y,r,0,7);g.stroke()};
+ if(s.k==='pair'){c(-4,5.6);c(4,5.6)}else{c(-6.6,4.3);c(6.6,4.3);g.beginPath();g.moveTo(x-1.4,y+5);g.lineTo(x+1.4,y-5);g.stroke()}g.restore()}
 function segD(s){if(s.s)return`M${s.x1} ${s.y1}H${s.x2}`;if(s.b)return`M${s.x1} ${s.y1}v-14H${s.x2}v14`;const ym=(s.y1+s.y2)/2;return`M${s.x1} ${s.y1}C${s.x1} ${ym} ${s.x2} ${ym} ${s.x2} ${s.y2}`}
 function cardHTML(id){const p=per(id),{X,Y}=Lay.pos[id],pend=P.tests.some(x=>x.about===id&&!answered(x)),pl=tx(p.place);
  const aria=`${fullNm(id)}${p.nick&&tx(p.name)?` «${tx(p.nick)}»`:''}. ${id===P.ego?t('refPerson'):relLabel(id)}. ${yr(p.born,true)}${pl?', '+pl:''}${pend?'. '+t('pendShort'):''}`;
@@ -1004,7 +1013,7 @@ function cardHTML(id){const p=per(id),{X,Y}=Lay.pos[id],pend=P.tests.some(x=>x.a
 function renderTree(){
  const hadFocus=document.activeElement?.closest?.('.card')?.dataset.id;
  Lay=layout();plane.style.width=Lay.W+'px';plane.style.height=Lay.H+'px';
- plane.innerHTML=`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
+ plane.innerHTML=`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}${Lay.segs.filter(s=>s.k==='pair'||s.k==='expair').map(ringSVG).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
  $('#v-tree').classList.toggle('open',panelOpen);
  if(!fitted){fitted=true;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||P.ego)})}else applyZoom();
  if(hadFocus)plane.querySelector(`.card[data-id="${CSS.escape(hadFocus)}"]`)?.focus({preventScroll:true});
@@ -1360,6 +1369,7 @@ async function drawShot(){rels();const L_=layout(),ph=$('#im-ph').checked,hn=$('
  const ox=(W-L_.W)/2;g.translate(ox,head-PAD);
  g.lineWidth=1.6;g.lineCap='round';
  for(const s of L_.segs){g.strokeStyle=s.k==='care'?'#c08a6d':s.k==='par'?'#a9c2b5':'#68716c';g.setLineDash(s.k==='care'?[5,5]:s.k==='par'?[]:s.k==='expair'?[7,6]:[2,4]);g.stroke(new Path2D(segD(s)))}
+ for(const s of L_.segs)if(s.k==='pair'||s.k==='expair')ringCanvas(g,s);
  g.setLineDash([]);
  for(const id of L_.ids){const{X,Y}=L_.pos[id],p=per(id);rr(g,X,Y,CW,CH,14);g.fillStyle=id===P.ego?'#fff6d1':'#ffffff';g.fill();g.strokeStyle=id===P.ego?'#23604a':'#e5e2da';g.lineWidth=1;g.stroke();
   const cx=X+32,cy=Y+CH/2;g.save();g.beginPath();g.arc(cx,cy,22,0,7);g.fillStyle='#e8f1ec';g.fill();g.clip();
