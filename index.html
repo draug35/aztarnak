@@ -1377,7 +1377,7 @@ function start(data){
  const pr=rd(LS,KP);if(pr&&typeof pr==='object')A={...A,...pr};if(A.device!=='personal'){for(const k of[KO,KE]){const v=rd(SS,k);if(v&&!rd(LS,k))wr(LS,k,v);rm(SS,k)}A.device='personal';savePrefs()}if(!LV[A.level])A.level='34';
  lang=A.langSet&&A.lang==='es'?'es':'eu';A.lang=lang;applyLang();
  if(data&&data.P&&validate(data.P)){cur=data.cur||'own';P=data.P;$('#start').hidden=true;setView(data.view||'tree');return}
- if(A.visited&&A.last&&rd(store(),A.last==='example'?KE:KO))enter(A.last);else showStart()}
+ showStart()}
 window.claude?.hot?.snapshot?.(()=>({cur,P,view}));
 const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data??{});
 }
