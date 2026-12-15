@@ -78,6 +78,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .top{display:flex;align-items:center;gap:6px;padding:6px max(12px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);min-height:58px}
 .brand{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:700;font-size:18px;letter-spacing:-.01em;padding:6px 6px;min-height:44px;border-radius:10px}
 .brand svg{flex:none;color:var(--green)}
+.brand{flex:none}
 .chip{border:0;border-radius:99px;padding:5px 12px;min-height:32px;font-weight:600;font-size:14px;background:var(--sand);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
 .chip.ex{background:var(--claybg);color:var(--clay)}
 .tabs{display:flex;gap:2px;margin-left:12px;align-self:stretch}
@@ -275,6 +276,8 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .pcard:hover{border-color:var(--edge);box-shadow:0 6px 20px rgba(20,30,25,.07)}
 .pcard.ex{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
 .pcard .tag{justify-self:start}
+.stpriv{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink);background:var(--gsoft);border-radius:12px;padding:10px 14px}
+.stpriv svg{flex:none;color:var(--green);margin-top:1px}
 .st-side{display:grid;gap:16px;align-content:start}
 .opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
 .dev{display:grid;gap:8px}
@@ -307,7 +310,21 @@ dialog h2{font-size:22px}
 .pv .miss{background:#f8ece4;color:#a0522d;border-radius:10px;padding:8px 12px;margin-bottom:10px}
 #toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:#1b2420;color:#fff;padding:12px 18px;border-radius:12px;max-width:min(520px,calc(100vw - 24px));opacity:0;pointer-events:none;transition:.25s;z-index:90;font-weight:600;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+#h-undo .lb{display:none}
+@media(max-width:1180px){
+ .tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;background:var(--paper);border-top:1px solid var(--line);padding:2px 2px calc(2px + env(safe-area-inset-bottom));gap:0}
+ .tabs button{flex:1 1 0;flex-direction:column;gap:2px;font-size:12.5px;padding:4px 2px;min-height:56px;white-space:normal;line-height:1.1;text-align:center}
+ .tabs button[aria-selected=true]{color:var(--green)}
+ .tabs button[aria-selected=true]::after{top:0;bottom:auto;left:28%;right:28%}
+ .tabs .pg{position:absolute;top:3px;left:calc(50% + 12px);font-size:11px;padding:2px 4px}
+ #app>main{padding-bottom:61px}
+ #toast{bottom:76px}
+}
 @media(max-width:759px){
+ .tour{padding:6px 6px 6px 12px;gap:2px 6px;justify-content:flex-end}
+ .tour .tg{flex:1 1 100%;display:block;line-height:1.35;min-height:0;padding:2px 0}
+ .tour .tg>span{display:inline;margin-right:6px}
+ .tour .x{min-height:40px}
  .tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;background:var(--paper);border-top:1px solid var(--line);padding:2px 2px calc(2px + env(safe-area-inset-bottom));gap:0}
  .tabs button{flex:1 1 0;flex-direction:column;gap:2px;font-size:12.5px;padding:4px 2px;min-height:56px;white-space:normal;line-height:1.1;text-align:center}
  .tabs button[aria-selected=true]{color:var(--green)}
@@ -321,7 +338,7 @@ dialog h2{font-size:22px}
  .panel{position:fixed;left:0;right:0;bottom:0;width:auto;height:min(72%,640px);z-index:30;border-radius:20px 20px 0 0;border:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.14)}
  #v-tree.open .wrap{margin-bottom:62vh}
  .tctl{max-width:calc(100% - 150px)}
- #z-home .lb2{display:none}
+ #z-home .lb2,#z-img .lb2{display:none}
  .fab{padding:10px 16px}
  .legend{display:none}
  .tl>li{grid-template-columns:58px minmax(0,1fr);gap:8px}
@@ -333,6 +350,7 @@ dialog h2{font-size:22px}
  .f2{grid-template-columns:minmax(0,1fr)}
  .nbs{padding:16px}
 }
+@media(max-width:520px){.fab{bottom:72px}.tctl{max-width:calc(100% - 28px);flex-wrap:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
  body{overflow:visible;height:auto}
@@ -371,7 +389,7 @@ dialog h2{font-size:22px}
    <div class="legend" aria-hidden="true"><i></i><span data-i="lg-p">Madre o padre</span><i class="c"></i><span data-i="lg-c">Cuidado</span></div>
    <div class="tctl">
     <div class="zg"><button id="z-out" aria-label="Alejar" data-ia="a-zout">−</button><button id="z-fit" class="zv" aria-label="Ajustar el árbol a la pantalla" data-ia="a-zfit"><span id="z-val">100%</span></button><button id="z-in" aria-label="Acercar" data-ia="a-zin">+</button></div>
-    <button class="btn" id="z-home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg><span class="lb2" id="z-home-t"></span></button>
+    <button class="btn" id="z-home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg><span class="lb2" id="z-home-t"></span></button><button class="btn" id="z-img" aria-label="Ver el árbol como imagen" data-ia="m-img"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5.5-5 4 3.5 3-2.5L20 17"/></svg><span class="lb2" data-i="z-img">Imagen</span></button>
    </div>
    <button class="btn pri fab" id="add"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i="add">Añadir persona</span></button>
   </div>
@@ -427,9 +445,10 @@ dialog h2{font-size:22px}
   <div class="st-txt">
    <h1 data-i="st-h">De tu árbol a una pregunta de historia</h1>
    <p class="lead" data-i="st-p">Construye tu árbol, recoge testimonios y explica en tu cuaderno lo que descubres y cómo lo sabes.</p>
+   <p class="stpriv"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-i="st-priv">Tu trabajo se guarda solo en este navegador. Descarga una copia de vez en cuando para no perderlo.</span></p>
    <div class="pcards">
     <button class="pcard ex" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
-    <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Lucía</b><span data-i="st-exs">Investiga a Rosario, su abuela, en cinco pasos. Puedes probar sin miedo: es una familia inventada.</span></button>
+    <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Lucía</b><span data-i="st-exs">La familia de Lucía: investiga a su abuela Rosario en cinco pasos. Prueba sin miedo: es una familia inventada.</span></button>
     <button class="pcard" id="st-new" hidden><b id="st-new-t"></b><span id="st-new-s"></span></button>
     <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia».</span></button>
    </div>
@@ -553,13 +572,13 @@ const HEU={
 'tl-f':'Erakutsi','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
 'nb-h':'Ikerketa-koadernoa','nb-p':'Hemen jasotzen duzu zer aurkitzen duzun eta nola dakizun. Aurrerapena zure lanaren araberakoa da, ez ezagutzen duzun familia kopuruaren araberakoa: amaitu dezakezu birraitona-birramonei buruz ezer ez jakin arren, edo zure familia osoa toki berekoa izan arren.',
 'w-h':'Familiako hitzak','w-p':'Lotura bakoitzaren izena, zure zuhaitzeko izenekin, euskaraz eta gaztelaniaz.',
-'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arreben izena nork hitz egiten duen araberakoa da: nesken artean <i>ahizpa</i> esaten da; neska batek <i>neba</i> deitzen dio bere anaiari; mutil batek <i>arreba</i> bere ahizpari; eta mutilen artean <i>anaia</i>.',
+'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arrebak izendatzeko hitza nor ari den araberakoa da: neska batentzat, bere <i>ahizpa</i> eta bere <i>neba</i>; mutil batentzat, bere <i>arreba</i> eta bere <i>anaia</i>.',
 'pl-h':'Tokiak','pl-p':'Pertsona bakoitza nondik datorren eta non gertatu ziren gauzak. Zehaztu gabeko toki bat ere datu bat da: idatzi kontatzen duten bezala.',
 'pl-note':'Zure familia osoa toki berekoa bada, hori ere aurkikuntza bat da: noiztik bizi da han? Zer aldatu da toki horretan bere bizitzan zehar?',
 'm-save':'Gorde jarraitzeko','m-saves':'Deskargatu zure lanaren kopia bat (.json)','m-open':'Ireki kopia bat','m-img':'Ikusi zuhaitza irudi gisa','m-imgs':'Gordetzeko, inprimatzeko edo dokumentu batean itsasteko',
 'm-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
 'st-h':'Zure zuhaitzetik historiako galdera batera','st-p':'Eraiki zure zuhaitza, jaso testigantzak eta azaldu zure koadernoan zer aurkitzen duzun eta nola dakizun.',
-'exTag':'Adibide fikziozkoa','st-ex':'Arakatu Lucíaren familia','st-exs':'Ikertu Rosario, haren amona, bost urratsetan. Lasai probatu dezakezu: asmatutako familia bat da.',
+'exTag':'Adibide fikziozkoa','st-ex':'Arakatu Lucíaren familia','st-exs':'Lucíaren familia: ikertu haren amona Rosario, bost urratsetan. Lasai probatu: asmatutako familia bat da.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
 'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa.',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Galdera, laguntza eta elkarrizketako galderak aldatzen ditu. Nahi duzunean alda dezakezu.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe: zure lana ez da nabigatzaile honetatik ateratzen.',
@@ -935,7 +954,7 @@ function enter(kind,obj){
 /* ---------- cabecera, recorrido, menú ---------- */
 function progOf(p){const n=p.nb||{};let k=0;if(tx(n.q).trim())k++;if((p.sources||[]).length||(p.tests||[]).some(x=>tx(x.a).trim()&&(!n.who||x.about===n.who)))k++;if((n.finds||[]).some(f=>tx(f.text).trim()&&f.kind))k++;if(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())k++;return k}
 function renderHeader(){
- const ex=cur==='example',ch=$('#h-proj');ch.className='chip'+(ex?' ex':'');ch.textContent=ex?t(mq.matches?'projEx2':'projEx'):t('projOwn');ch.setAttribute('aria-label',(ex?t('projEx'):t('projOwn'))+'. '+t('m-proj'));
+ const ex=cur==='example',ch=$('#h-proj');ch.className='chip'+(ex?' ex':'');ch.textContent=ex?t('projEx2'):t('projOwn');ch.setAttribute('aria-label',(ex?t('projEx'):t('projOwn'))+'. '+t('m-proj'));
  $('#h-undo').disabled=!hist.length;const pg=progOf(P);$('#pg').textContent=pg+'/4';$('#pg').setAttribute('aria-label',t('progress',pg));
  $('#shband').hidden=A.device!=='shared';$('#sh-st').textContent=dirty?t('shDirty'):t('shClean');
  $('#m-dev').textContent=t('privS');
@@ -966,6 +985,7 @@ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);$('#h
 $('#m-save').addEventListener('click',()=>{toggleMenu(false);saveCopy()});
 $('#m-open').addEventListener('click',()=>{toggleMenu(false);openOpen()});
 $('#m-img').addEventListener('click',()=>{toggleMenu(false);openImg()});
+$('#z-img').addEventListener('click',()=>openImg());
 $('#m-lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A.level=b.dataset.lv;savePrefs();render()});
 $('#m-priv').addEventListener('click',()=>{toggleMenu(false);$('#pr-devs').innerHTML=devHTML();$('#privD').showModal()});
 $('#pr-devs').addEventListener('change',e=>{if(e.target.name==='pdev')setDevice(e.target.value)});
@@ -1043,7 +1063,7 @@ function renderTree(){
  Lay=layout();plane.style.width=Lay.W+'px';plane.style.height=Lay.H+'px';
  plane.innerHTML=`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}${Lay.segs.filter(s=>s.k==='pair'||s.k==='expair').map(ringSVG).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
  $('#v-tree').classList.toggle('open',panelOpen);
- if(!fitted){fitted=true;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||P.ego)})}else applyZoom();
+ if(!fitted){fitted=true;const td=cur==='example'&&A.tour?tourDone():null,foc=td&&td.slice(1,4).includes(false)&&per('p4')?'p4':P.ego;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||foc)})}else applyZoom();
  if(hadFocus)plane.querySelector(`.card[data-id="${CSS.escape(hadFocus)}"]`)?.focus({preventScroll:true});
 }
 function applyZoom(){if(!Lay)return;plane.style.transform=`scale(${z})`;wrap.style.width=Lay.W*z+'px';wrap.style.height=Lay.H*z+'px';$('#z-val').textContent=Math.round(z*100)+'%'}
@@ -1088,7 +1108,7 @@ function renderPanel(){
  panel.hidden=false;$('#v-tree').classList.add('open');
  const id=sel,p=per(id),ts=P.tests.filter(x=>x.about===id),evs=P.events.filter(e=>e.who===id),lks=P.links.filter(l=>l.a===id||l.b===id),lv=LV[A.level];
  const iq=cur==='example'&&id==='p4'?lv.iq[lang==='es'?0:1]:[...lv.iq[lang==='es'?0:1].slice(0,2),...GENQ[lang==='es'?0:1].slice(0,2)];
- let h=`<div class="pn-h"><span class="k">${t('ficha')}</span><button class="btn sm q" data-act="lang" lang="${lang==='es'?'eu':'es'}">${t('langLong')}</button><button class="x" data-act="close" aria-label="${t('close')}">×</button></div><div class="pn-b">`;
+ let h=`<div class="pn-h"><span class="k">${t('ficha')}</span><button class="x" data-act="close" aria-label="${t('close')}">×</button></div><div class="pn-b">`;
  h+=`<div class="idc"><button class="pt" data-act="photo" aria-label="${esc(t('photoAria',nm(id)))}">${p.photo&&String(p.photo).startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:esc(initials(fullNm(id)))}</button><div><h2 id="pn-name" tabindex="-1">${esc(fullNm(id))}${p.nick&&tx(p.name)?` <i>«${esc(tx(p.nick))}»</i>`:''}</h2><p class="relline">${esc(relLabel(id))}</p></div></div>`;
  if(!editing){
   h+=`<dl class="facts"><div><dt>${t('born')}</dt><dd>${esc(bornLong(p.born))}</dd></div><div><dt>${t('place')}</dt><dd>${esc(tx(p.place)||'—')}</dd></div><div><dt>${t('job')}</dt><dd>${esc(tx(p.job)||'—')}</dd></div>${p.died&&(p.died.y||p.died.q==='unknown')?`<div><dt>${t('died')}</dt><dd>${esc(yr(p.died,true))}</dd></div>`:''}</dl>`;
