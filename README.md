@@ -1,10 +1,12 @@
-# Generaciones
+# Aztarnak
+
+*Aztarnak*: «huellas, rastros» en euskera.
 
 **Del árbol de familia a una pregunta de historia · Familia-zuhaitzetik historiako galdera batera**
 
 Aplicación web para que el alumnado de ESO y Bachillerato (y personas adultas, en modo profesional) investigue una pregunta histórica a partir de una vida concreta. El árbol es el punto de partida; el cuaderno recoge lo que cada persona descubre y cómo lo sabe.
 
-👉 **Pruébala:** https://draug35.github.io/generaciones/
+👉 **Pruébala:** https://draug35.github.io/aztarnak/
 
 ## Qué se puede hacer
 
