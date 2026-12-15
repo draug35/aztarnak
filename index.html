@@ -458,7 +458,7 @@ dialog h2{font-size:22px}
    <p class="stpriv"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-i="st-priv">Tu trabajo se guarda solo en este navegador. Descarga una copia de vez en cuando para no perderlo.</span></p>
    <div class="pcards">
     <button class="pcard ex" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
-    <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Lucía</b><span data-i="st-exs">La familia de Lucía: investiga a su abuela Rosario en cinco pasos. Prueba sin miedo: es una familia inventada.</span></button>
+    <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Olatz</b><span data-i="st-exs">La familia de Olatz: investiga a su abuela Rosario en cinco pasos. Prueba sin miedo: es una familia inventada.</span></button>
     <button class="pcard" id="st-new" hidden><b id="st-new-t"></b><span id="st-new-s"></span></button>
     <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia».</span></button>
    </div>
@@ -584,13 +584,13 @@ const HEU={
 'tl-f':'Erakutsi','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
 'nb-h':'Ikerketa-koadernoa','nb-p':'Jaso hemen zer aurkitu duzun eta nola dakizun. Koadernoan aurrera egiteko, egiten duzun lanak du garrantzia, ez zenbat senide ezagutzen dituzun. Ikerketa amaitu dezakezu birraitona-amonei buruz ezer jakin gabe ere, baita senide guztiak herri berekoak badira ere.',
 'w-h':'Familiako hitzak','w-p':'Hemen dituzu zure zuhaitzean ageri diren ahaidetasun-hitz ezohikoenak, euskaraz eta gaztelaniaz. Ez ditugu sartu lehendik ezagutzen dituzun hitzak, hala nola ama, aita eta amona.','gl-h':'Hitz gehiago','gl-p':'Zure zuhaitzean agertu ez arren, merezi du ezagutzea.',
-'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arrebez hitz egitean, nork hitz egiten duen hartu behar da kontuan. Lucíak «Pablo nire neba da» esango du, eta Pablok, berriz, «Lucía nire arreba da». Bi neska ahizpak dira elkarren artean, eta bi mutil, anaiak.',
+'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arrebez hitz egitean, nork hitz egiten duen hartu behar da kontuan. Olatzek «Pablo nire neba da» esango du, eta Pablok, berriz, «Olatz nire arreba da». Bi neska ahizpak dira elkarren artean, eta bi mutil, anaiak.',
 'pl-h':'Tokiak','pl-p':'Pertsona bakoitza nondik datorren eta non gertatu ziren gauzak. Zehaztu gabeko toki bat ere datu bat da: idatzi kontatzen duten bezala.',
 'pl-note':'Senide guztiak toki berekoak badira, hori ere aurkikuntza bat da. Noiztik bizi da zure familia han? Zer aldatu da ordutik?',
 'm-save':'Gorde jarraitzeko','m-saves':'Deskargatu zure lanaren kopia bat (.json)','m-open':'Ireki kopia bat','m-img':'Ikusi zuhaitza irudi gisa','m-imgs':'Gordetzeko, inprimatzeko edo dokumentu batean itsasteko',
 'm-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
 'st-h':'Familia-zuhaitzetik historia ikertzera','st-p':'Osatu zure familia-zuhaitza, bildu testigantzak eta azaldu koadernoan zer aurkitu duzun eta nola dakizun.',
-'exTag':'Asmatutako adibidea','st-ex':'Arakatu Lucíaren familia','st-exs':'Ikertu Rosarioren bizitza bost urratsetan. Rosario Lucíaren amona da. Probatu lasai, familia asmatua da eta.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
+'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza bost urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
 'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa.',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Aukeratutako mailaren arabera aldatuko dira ikerketa-galdera, laguntza eta elkarrizketarako galderak. Nahi duzunean alda dezakezu maila.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe: zure lana ez da nabigatzaile honetatik ateratzen.',
@@ -608,7 +608,7 @@ const HEU={
 };
 const D={
 me:['Yo','Ni'],noname:['Sin nombre','Izenik gabe'],refPerson:['Persona de referencia del árbol','Zuhaitzaren erreferentziazko pertsona'],
-pendShort:['Testimonio pendiente','Testigantza zain'],projEx:['Ejemplo · Familia de Lucía','Adibidea · Lucíaren familia'],projEx2:['Ejemplo ficticio','Adibidea'],projOwn:['Mi árbol','Nire zuhaitza'],
+pendShort:['Testimonio pendiente','Testigantza zain'],projEx:['Ejemplo · Familia de Olatz','Adibidea · Olatzen familia'],projEx2:['Ejemplo ficticio','Adibidea'],projOwn:['Mi árbol','Nire zuhaitza'],
 langBtn:['EU','ES'],langAria:['Ver en euskera','Ikusi gaztelaniaz'],langLong:['Euskaraz','En castellano'],
 backTo:[n=>`Volver a ${n}`,n=>`Itzuli: ${n}`],ghostAdd:['Añadir madre, padre o quien te cuida','Gehitu ama, aita edo zu zaintzen zaituena'],
 stNew:['Empezar un árbol nuevo','Hasi zuhaitz berri bat'],stNewS:['Para otra familia o para volver a empezar. Antes podrás guardar una copia del actual.','Beste familia baterako edo berriz hasteko. Aurretik oraingoaren kopia gorde dezakezu.'],nwH:['¿Empezar un árbol nuevo?','Zuhaitz berri bat hasi?'],nwP:[(n,p)=>`En este dispositivo se guarda un solo árbol. Si empiezas uno nuevo, se borrará el actual (${n} personas, cuaderno ${p} de 4). Guarda antes una copia: después podrás recuperarla con «Abrir una copia».`,(n,p)=>`Gailu honetan zuhaitz bakarra gordetzen da. Berri bat hasten baduzu, oraingoa ezabatu egingo da (${n} pertsona, koadernoa: ${p}/4). Gorde lehenik kopia bat: gero «Ireki kopia bat» botoiarekin berreskura dezakezu.`],nwSave:['Guardar copia y empezar','Gorde kopia eta hasi'],nwNo:['Empezar sin guardar','Hasi kopia gorde gabe'],nwFail:['No se ha guardado la copia: tu árbol sigue igual.','Kopia ez da gorde: zure zuhaitza ez da aldatu.'],ownNew:['Crear mi árbol','Sortu nire zuhaitza'],ownNewS:['Tu familia, tal como es. Empieza por quien conoces y añade ramas a medida que las descubras.','Zure familia, den bezalakoa. Hasi ezagutzen duzunarekin eta gehitu adarrak aurkitu ahala.'],
@@ -626,8 +626,8 @@ saved:['Guardado en este navegador. Para seguir en otro equipo, descarga una cop
 noStore:['Este navegador no deja guardar. Descarga una copia para no perder el trabajo.','Nabigatzaile honek ez du gordetzen uzten. Deskargatu kopia bat lana ez galtzeko.'],
 noSave:['No se puede descargar desde aquí. Usa «Copiar» o abre la página en su propia pestaña.','Ezin da hemendik deskargatu. Erabili «Kopiatu» edo ireki orria bere fitxan.'],
 copied:['Copiado.','Kopiatuta.'],noCopy:['No se ha podido copiar.','Ezin izan da kopiatu.'],undone:['Deshecho.','Desegina.'],
-tour:[['Elige un proyecto','Ya estás en la familia de Lucía, un ejemplo inventado.'],['Conoce a Rosario','Selecciónala en el árbol: relación con Lucía, nacimiento, oficio e historia.'],['Recoge un testimonio','Responde la pregunta pendiente y anota quién lo cuenta y cuándo.'],['Sitúa la mudanza','Separa el recuerdo («a los 16 años»), la estimación y los hechos históricos.'],['Prepara la entrega','Conclusión, fuente y duda abierta. Revisa la vista previa antes de compartir.']],
-tourEu:[['Aukeratu proiektu bat','Lucíaren familian zaude jada, asmatutako adibide batean.'],['Ezagutu Rosario','Hautatu zuhaitzean: Lucíarekin duen lotura, jaiotza, lanbidea eta historia.'],['Jaso testigantza bat','Erantzun zain dagoen galdera eta idatzi nork kontatzen duen eta noiz.'],['Kokatu lekualdatzea','Bereizi oroitzapena («16 urterekin»), kalkulua eta gertaera historikoak.'],['Prestatu entrega','Ondorioa, iturria eta zalantza irekia. Berrikusi aurrebista partekatu aurretik.']],
+tour:[['Elige un proyecto','Ya estás en la familia de Olatz, un ejemplo inventado.'],['Conoce a Rosario','Selecciónala en el árbol: relación con Olatz, nacimiento, oficio e historia.'],['Recoge un testimonio','Responde la pregunta pendiente y anota quién lo cuenta y cuándo.'],['Sitúa la mudanza','Separa el recuerdo («a los 16 años»), la estimación y los hechos históricos.'],['Prepara la entrega','Conclusión, fuente y duda abierta. Revisa la vista previa antes de compartir.']],
+tourEu:[['Aukeratu proiektu bat','Olatzen familian zaude jada, asmatutako adibide batean.'],['Ezagutu Rosario','Hautatu zuhaitzean: Olatzekin duen lotura, jaiotza, lanbidea eta historia.'],['Jaso testigantza bat','Erantzun zain dagoen galdera eta idatzi nork kontatzen duen eta noiz.'],['Kokatu lekualdatzea','Bereizi oroitzapena («16 urterekin»), kalkulua eta gertaera historikoak.'],['Prestatu entrega','Ondorioa, iturria eta zalantza irekia. Berrikusi aurrebista partekatu aurretik.']],
 tourN:[(i)=>`Paso ${i} de 5:`,(i)=>`${i}. urratsa (5etik):`],tourDone:['Recorrido completado. Puedes seguir explorando o crear tu árbol.','Ibilbidea osatuta. Arakatzen jarraitu edo zure zuhaitza sor dezakezu.'],
 ficha:['Ficha','Fitxa'],close:['Cerrar','Itxi'],born:['Nacimiento','Jaiotza'],died:['Fallecimiento','Heriotza'],place:['Lugar de nacimiento','Jaioterria'],job:['Oficio','Lanbidea'],story:['Historia','Historia'],nick:['Apodo','Ezizena'],
 qx:['exacto','zehatza'],qa:['aproximado','gutxi gorabehera'],qu:['desconocido','ezezaguna'],unk:['No lo sabemos','Ez dakigu'],none:['—','—'],
@@ -812,7 +812,7 @@ const CAT={'':'self',u:'parent',uu:'grand',uuu:'great',s:'sib',ud:'sib',us:'uncl
 const TM={es:'Tánger, Marruecos',eu:'Tanger, Maroko'},BIL={es:'Bilbao',eu:'Bilbo'};
 const EXAMPLE={app:'generaciones',v:1,kind:'example',ego:'p1',
 people:{
-p1:{name:'Lucía',sur:'Benali Martín',g:'f',born:{y:2014,q:'exact'},place:BIL,story:{es:'Estudia en un instituto de Bilbao. Le encanta dibujar y está investigando la historia de su familia.',eu:'Bilboko institutu batean ikasten du. Marraztea asko gustatzen zaio, eta bere familiaren historia ikertzen ari da.'}},
+p1:{name:'Olatz',sur:'Benali Martín',g:'f',born:{y:2014,q:'exact'},place:BIL,story:{es:'Estudia en un instituto de Bilbao. Le encanta dibujar y está investigando la historia de su familia.',eu:'Bilboko institutu batean ikasten du. Marraztea asko gustatzen zaio, eta bere familiaren historia ikertzen ari da.'}},
 p2:{name:'Carmen',sur:'Martín Pérez',g:'f',born:{y:1984,q:'exact'},place:BIL,job:{es:'Enfermera',eu:'Erizaina'},story:{es:'Trabaja en un centro de salud. De pequeña pasaba los veranos en el pueblo de su madre, en Badajoz.',eu:'Osasun-zentro batean egiten du lan. Txikitan, udak amaren herrian ematen zituen, Badajozen.'}},
 p3:{name:'Youssef',sur:'Benali',g:'m',born:{y:1982,q:'exact'},place:TM,job:{es:'Mecánico',eu:'Mekanikaria'},story:{es:'Llegó a Bilbao en 2003. Habla árabe, castellano y un poco de euskera.',eu:'2003an iritsi zen Bilbora. Arabieraz eta gaztelaniaz hitz egiten du, eta euskaraz ere moldatzen da pixka bat.'}},
 p4:{name:'Rosario',sur:'Pérez Gil',nick:'Charo',g:'f',born:{y:1958,q:'exact'},place:'Badajoz',job:{es:'Costurera',eu:'Jostuna'},story:{es:'Nació en Badajoz. Siempre cuenta que se fue «al norte» muy joven, a trabajar, y que allí conoció a Juan.',eu:'Badajozen jaio zen. Beti kontatzen du oso gazte joan zela «iparraldera», lanera, eta han ezagutu zuela Juan.'}},
@@ -822,7 +822,7 @@ p7:{name:'Ahmed',sur:'Benali',g:'m',born:{y:1957,q:'exact'},place:TM,job:{es:'Pe
 p8:{name:'Pablo',sur:'Benali Martín',g:'m',born:{y:2017,q:'exact'},place:BIL},
 p9:{name:'Ana',sur:'Martín Pérez',g:'f',born:{y:1987,q:'exact'},place:'Barakaldo',job:{es:'Profesora',eu:'Irakaslea'}},
 p10:{name:'Karim',sur:'Benali',g:'m',born:{y:1985,q:'exact'},place:TM,job:{es:'Camionero',eu:'Kamioi-gidaria'}},
-p11:{name:'Amparo',nick:'Ampi',g:'f',born:{y:null,q:'unknown'},story:{es:'Vecina del portal. Cuidó de Lucía y de Pablo al salir del colegio durante años. No sabemos cuándo nació.',eu:'Atariko bizilaguna. Urte askoan zaindu zituen Lucía eta Pablo eskolatik irtetean. Ez dakigu noiz jaio zen.'}}},
+p11:{name:'Amparo',nick:'Ampi',g:'f',born:{y:null,q:'unknown'},story:{es:'Vecina del portal. Cuidó de Olatz y de Pablo al salir del colegio durante años. No sabemos cuándo nació.',eu:'Atariko bizilaguna. Urte askoan zaindu zituen Olatz eta Pablo eskolatik irtetean. Ez dakigu noiz jaio zen.'}}},
 links:[['p2','p1','parent'],['p3','p1','parent'],['p2','p8','parent'],['p3','p8','parent'],['p4','p2','parent'],['p5','p2','parent'],['p4','p9','parent'],['p5','p9','parent'],['p6','p3','parent'],['p7','p3','parent'],['p6','p10','parent'],['p7','p10','parent'],['p11','p1','care'],['p5','p4','partner'],['p7','p6','partner'],['p3','p2','partner']].map(([a,b,t],i)=>({id:'l'+i,a,b,t})),
 tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo te fuiste de Badajoz y por qué?',eu:'Noiz joan zinen Badajoztik, eta zergatik?'},a:'',from:'p4',when:''},
  {id:'t2',about:'p5',q:{es:'¿Dónde trabajaba el abuelo Juan?',eu:'Non egiten zuen lan Juan aitonak?'},a:{es:'En un taller de Barakaldo, de soldador, hasta que se jubiló.',eu:'Barakaldoko lantegi batean, soldatzaile, erretiratu zen arte.'},from:'p2',when:'2026-11-18'}],
@@ -958,8 +958,12 @@ $('#nw-nosave').addEventListener('click',()=>{newD.close();enter('own',fresh())}
 $('#nw-save').addEventListener('click',async()=>{const own=rd(store(),KO),pP=P,pC=cur;P=own;cur='own';
  const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(own)],{type:'application/json'}));
  if(!ok){P=pP;cur=pC;toast(t('nwFail'));return}newD.close();dirty=false;enter('own',fresh())});
+function migEx(o){const ps=o.people||{},fx=v=>typeof v==='string'?v.replace(/Lucía(?!\w)/g,'Olatz'):v&&typeof v==='object'?{...v,es:fx(v.es),eu:fx(v.eu)}:v;
+ if(ps.p1&&ps.p1.name==='Lucía'){ps.p1.name='Olatz';for(const id in ps){const q=ps[id];q.story=fx(q.story);for(const tt of q.tests||[])for(const k in tt)tt[k]=fx(tt[k])}}
+ for(const id of ['p1','p2','p8'])if(ps[id]&&ps[id].place==='Bilbao')ps[id].place=BIL}
 function enter(kind,obj){
  cur=kind;P=obj||rd(store(),kind==='example'?KE:KO);if(!validate(P))P=kind==='example'?clone(EXAMPLE):fresh();P.kind=kind;
+ if(kind==='example')migEx(P);
  hist=[];sel=null;panelOpen=false;editing=false;testEdit=null;findEdit=null;tlWho=kind==='example'?'p4':'all';fitted=false;
  A.last=kind;A.visited=true;savePrefs();persist();$('#start').hidden=true;setView('tree');render();
 }
