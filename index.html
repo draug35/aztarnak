@@ -48,6 +48,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var
 textarea{min-height:92px;resize:vertical;line-height:1.45}
 .f{display:grid;gap:4px;font-weight:600;font-size:15px}
 .f small,.hint{font-weight:400;color:var(--mut);font-size:14px}
+.dm{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:10px}
 .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
 legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
@@ -124,6 +125,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .edges path{fill:none;stroke:var(--edge);stroke-width:1.6;stroke-linecap:round}
 .edges path.care{stroke:var(--clay);stroke-dasharray:5 5;opacity:.75}
 .edges path.pair,.edges path.sib{stroke:var(--mut);stroke-dasharray:2 4}
+.edges path.expair{stroke:var(--mut);stroke-dasharray:7 6;opacity:.55}
 .card{position:absolute;width:188px;height:88px;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(20,30,25,.05);text-align:left;line-height:1.2}
 .card:hover{border-color:var(--edge);box-shadow:0 4px 14px rgba(20,30,25,.08)}
 .card.ego{border-color:var(--green)}
@@ -179,6 +181,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .chips button:hover{border-color:var(--green);background:var(--gsoft)}
 .frm{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .lnk{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lnk select{flex:1;min-height:40px;padding:6px 10px;font-size:15px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
 .lnk button{min-width:44px;min-height:40px;border:0;background:none;color:var(--mut);font-size:20px;border-radius:9px}
 .pn-f{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px}
 /* documentos */
@@ -432,8 +435,9 @@ dialog h2{font-size:22px}
   <label class="rad"><input type="radio" name="ad-t" value="parent" checked><span><b data-i="ty-parent">Madre o padre</b></span></label>
   <label class="rad"><input type="radio" name="ad-t" value="sib"><span><b data-i="ty-sib">Hermana o hermano</b></span></label>
   <label class="rad"><input type="radio" name="ad-t" value="partner"><span><b data-i="ty-partner">Pareja</b></span></label>
+  <label class="rad"><input type="radio" name="ad-t" value="ex"><span><b data-i="ty-ex">Expareja</b></span></label>
   <label class="rad"><input type="radio" name="ad-t" value="child"><span><b data-i="ty-child">Hija o hijo</b></span></label>
-  <label class="rad wide"><input type="radio" name="ad-t" value="care"><span><b data-i="ty-care">Referente de cuidado</b></span></label>
+  <label class="rad"><input type="radio" name="ad-t" value="care"><span><b data-i="ty-care">Referente de cuidado</b></span></label>
   <p class="hint wide" id="ad-careh" data-i="ty-cares" hidden>Alguien que le cuida o le cuidó: abuela, tutor, vecina, familia de acogida…</p>
  </fieldset>
  <div class="seg"><label><input type="radio" name="ad-m" value="new" checked><span data-i="ad-new">Persona nueva</span></label><label><input type="radio" name="ad-m" value="old"><span data-i="ad-old">Ya está en el árbol</span></label></div>
@@ -442,6 +446,7 @@ dialog h2{font-size:22px}
   <div class="sursug" id="ad-sursug" data-for="ad-sur"></div>
   <label class="f"><span data-i="f-nick">Apodo o cómo le llamáis</span><input type="text" id="ad-nick" autocomplete="off"></label>
   <div class="f2"><label class="f"><span data-i="f-by">Año de nacimiento</span><input type="number" id="ad-by" inputmode="numeric" min="1800" max="2100"></label><label class="f"><span data-i="f-bq">¿Es seguro?</span><select id="ad-bq"><option value="exact" data-i="q-exact">Sí, es exacto</option><option value="approx" data-i="q-approx">Aproximado</option><option value="unknown" data-i="q-unknown">No lo sabemos</option></select></label></div>
+  <div id="ad-dm"></div>
   <label class="f"><span data-i="f-g">Palabra para nombrarle</span><select id="ad-g"><option value="f" data-i="g-f">Femenina (abuela, tía…)</option><option value="m" data-i="g-m">Masculina (abuelo, tío…)</option><option value="x" data-i="g-x">Sin especificar</option></select></label>
  </div>
  <label class="f" id="ad-oldf" hidden><span data-i="ad-who">¿Quién?</span><select id="ad-other"></select></label>
@@ -538,7 +543,7 @@ const HEU={
 'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa.',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Galdera, laguntza eta elkarrizketako galderak aldatzen ditu. Nahi duzunean alda dezakezu.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe: zure lana ez da nabigatzaile honetatik ateratzen.',
-'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-child':'Alaba edo semea',
+'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-ex':'Bikote ohia','ty-child':'Alaba edo semea',
 'ad-new':'Pertsona berria','ad-old':'Zuhaitzean dago jada','f-name':'Izena','f-sur':'Abizenak','f-nick':'Ezizena edo nola deitzen diozuen','f-by':'Jaiotze-urtea','f-bq':'Ziurra da?','q-exact':'Bai, zehatza da','q-approx':'Gutxi gorabeherakoa','q-unknown':'Ez dakigu',
 'f-g':'Nola izendatu','g-f':'Emakumezkoa (amona, izeba…)','g-m':'Gizonezkoa (aitona, osaba…)','g-x':'Zehaztu gabe','ad-who':'Nor?','ad-hint':'Ez da dena jakin behar: hutsuneak utz ditzakezu eta jakitean bete.','cancel':'Utzi','ad-ok':'Gehitu zuhaitzera',
 'ev-h':'Kokatu une bat kronologian','ev-src':'Nondik dator datua?','ev-what':'Zer gertatu zen?','ev-whatp':'Adibidez: lanera joaten da beste toki batera','ev-mk':'Zer gogoratzen da datari buruz?','mk-age':'Adin bat','mk-year':'Urte bat','mk-none':'Ez da gogoratzen',
@@ -587,9 +592,9 @@ situar:['Situar en la cronología','Kokatu kronologian'],evs:['Momentos de su vi
 links:['Vínculos','Loturak'],linkAdd:['Añadir vínculo con alguien del árbol','Gehitu lotura zuhaitzeko norbaitekin'],addRel:[n=>`Añadir familiar de ${n}`,n=>`Gehitu ${n}(r)en senide bat`],
 del:['Eliminar persona','Ezabatu pertsona'],delT:['Eliminar','Ezabatu'],delEgo:['La persona de referencia no se puede eliminar.','Erreferentziazko pertsona ezin da ezabatu.'],
 delBlock:[n=>`Antes hay que eliminar o volver a vincular a: ${n}.`,n=>`Lehenik ezabatu edo lotu berriro: ${n}.`],linkBlock:['Si quitas este vínculo, alguien quedaría fuera del árbol.','Lotura hau kentzen baduzu, norbait zuhaitzetik kanpo geratuko litzateke.'],
-surSug:['Apellidos de tu árbol:','Zure zuhaitzeko abizenak:'],needName:['Escribe un nombre o un apodo.','Idatzi izen bat edo ezizen bat.'],needOther:['Elige a una persona.','Aukeratu pertsona bat.'],dupLink:['Ese vínculo ya existe.','Lotura hori badago jada.'],
+surSug:['Apellidos de tu árbol:','Zure zuhaitzeko abizenak:'],lkHint:['Si un parentesco está mal, cámbialo aquí.','Ahaidetasun bat oker badago, aldatu hemen.'],lkAria:[n=>`Vínculo con ${n}`,n=>`Lotura: ${n}`],lkDone:['Parentesco cambiado.','Ahaidetasuna aldatuta.'],dmL:['Día y mes de nacimiento (si los sabes)','Jaiotze-eguna eta hilabetea (badakizu)'],dmD:['Día','Eguna'],dmM:['Mes','Hilabetea'],needName:['Escribe un nombre o un apodo.','Idatzi izen bat edo ezizen bat.'],needOther:['Elige a una persona.','Aukeratu pertsona bat.'],dupLink:['Ese vínculo ya existe.','Lotura hori badago jada.'],
 alsoChild:[n=>`También es hija o hijo de ${n}`,n=>`${n}(r)en alaba edo semea ere bada`],shareP:[n=>`Comparte madre o padre: ${n}`,n=>`Guraso bera du: ${n}`],
-lk_parent:[n=>`Madre o padre de ${n}`,n=>`${n}: haren gurasoa`],lk_child:[n=>`Hija o hijo de ${n}`,n=>`${n}: haren seme-alaba`],lk_care:[n=>`Cuida o cuidó de ${n}`,n=>`${n} zaintzen du edo zaindu zuen`],lk_cared:[n=>`Le cuida o le cuidó ${n}`,n=>`${n}: zaintzailea`],lk_partner:[n=>`Pareja de ${n}`,n=>`${n}: bikotekidea`],lk_sib:[n=>`Hermana o hermano de ${n}`,n=>`${n}: anai-arreba`],
+lk_parent:[n=>`Madre o padre de ${n}`,n=>`${n}: haren gurasoa`],lk_child:[n=>`Hija o hijo de ${n}`,n=>`${n}: haren seme-alaba`],lk_care:[n=>`Cuida o cuidó de ${n}`,n=>`${n} zaintzen du edo zaindu zuen`],lk_cared:[n=>`Le cuida o le cuidó ${n}`,n=>`${n}: zaintzailea`],lk_partner:[n=>`Pareja de ${n}`,n=>`${n}: bikotekidea`],lk_ex:[n=>`Expareja de ${n}`,n=>`${n}: bikote ohia`],lk_sib:[n=>`Hermana o hermano de ${n}`,n=>`${n}: anai-arreba`],
 rmLink:['Quitar vínculo','Kendu lotura'],
 evWho:[n=>`Persona: ${n}`,n=>`Pertsona: ${n}`],srcNone:['Otra fuente o no lo sé','Beste iturri bat edo ez dakit'],
 nlAge:['¿Cuántos años tenía?','Zenbat urte zituen?'],nlYear:['¿Qué año?','Zein urte?'],
@@ -745,12 +750,12 @@ EV.push(
 EV.sort((a,b)=>a[0]-b[0]||(a[1]?1:0)-(b[1]?1:0));
 
 /* parentesco */
-const WD={es:{self:['Yo','Yo','Yo'],parent:['Madre','Padre','Madre o padre'],carer:['Referente de cuidado','Referente de cuidado','Referente de cuidado'],grand:['Abuela','Abuelo','Abuela o abuelo'],great:['Bisabuela','Bisabuelo','Bisabuela o bisabuelo'],anc:['Antepasada','Antepasado','Antepasado'],sib:['Hermana','Hermano','Hermana o hermano'],uncle:['Tía','Tío','Tía o tío'],guncle:['Tía abuela','Tío abuelo','Tía o tío abuelo'],cousin:['Prima','Primo','Prima o primo'],nephew:['Sobrina','Sobrino','Sobrina o sobrino'],child:['Hija','Hijo','Hija o hijo'],gchild:['Nieta','Nieto','Nieta o nieto'],partner:['Pareja','Pareja','Pareja'],other:['Familiar','Familiar','Familiar']},
-eu:{self:['Ni','Ni','Ni'],parent:['Ama','Aita','Gurasoa'],carer:['Zaintzailea','Zaintzailea','Zaintzailea'],grand:['Amona','Aitona','Amona edo aitona'],great:['Birramona','Birraitona','Birramona edo birraitona'],anc:['Arbasoa','Arbasoa','Arbasoa'],sib:null,uncle:['Izeba','Osaba','Izeba edo osaba'],guncle:['Aitona-amonen anai-arreba','Aitona-amonen anai-arreba','Aitona-amonen anai-arreba'],cousin:['Lehengusina','Lehengusua','Lehengusua'],nephew:['Iloba','Iloba','Iloba'],child:['Alaba','Semea','Seme-alaba'],gchild:['Biloba','Biloba','Biloba'],partner:['Bikotekidea','Bikotekidea','Bikotekidea'],other:['Senidea','Senidea','Senidea']}};
+const WD={es:{self:['Yo','Yo','Yo'],parent:['Madre','Padre','Madre o padre'],carer:['Referente de cuidado','Referente de cuidado','Referente de cuidado'],grand:['Abuela','Abuelo','Abuela o abuelo'],great:['Bisabuela','Bisabuelo','Bisabuela o bisabuelo'],anc:['Antepasada','Antepasado','Antepasado'],sib:['Hermana','Hermano','Hermana o hermano'],uncle:['Tía','Tío','Tía o tío'],guncle:['Tía abuela','Tío abuelo','Tía o tío abuelo'],cousin:['Prima','Primo','Prima o primo'],nephew:['Sobrina','Sobrino','Sobrina o sobrino'],child:['Hija','Hijo','Hija o hijo'],gchild:['Nieta','Nieto','Nieta o nieto'],partner:['Pareja','Pareja','Pareja'],expartner:['Expareja','Expareja','Expareja'],other:['Familiar','Familiar','Familiar']},
+eu:{self:['Ni','Ni','Ni'],parent:['Ama','Aita','Gurasoa'],carer:['Zaintzailea','Zaintzailea','Zaintzailea'],grand:['Amona','Aitona','Amona edo aitona'],great:['Birramona','Birraitona','Birramona edo birraitona'],anc:['Arbasoa','Arbasoa','Arbasoa'],sib:null,uncle:['Izeba','Osaba','Izeba edo osaba'],guncle:['Aitona-amonen anai-arreba','Aitona-amonen anai-arreba','Aitona-amonen anai-arreba'],cousin:['Lehengusina','Lehengusua','Lehengusua'],nephew:['Iloba','Iloba','Iloba'],child:['Alaba','Semea','Seme-alaba'],gchild:['Biloba','Biloba','Biloba'],partner:['Bikotekidea','Bikotekidea','Bikotekidea'],expartner:['Bikote ohia','Bikote ohia','Bikote ohia'],other:['Senidea','Senidea','Senidea']}};
 const SIBEU={f:['Ahizpa','Neba','Neba edo ahizpa'],m:['Arreba','Anaia','Anaia edo arreba'],x:['Ahizpa edo arreba','Anaia edo neba','Anai-arreba']};
 const gi=g=>g==='f'?0:g==='m'?1:2;
 function word(c,g,refG,lg=lang){if(lg==='eu'&&c==='sib')return SIBEU[refG==='f'||refG==='m'?refG:'x'][gi(g)];return(WD[lg][c]||WD[lg].other)[gi(g)]}
-const CAT={'':'self',u:'parent',uu:'grand',uuu:'great',s:'sib',ud:'sib',us:'uncle',uud:'uncle',uus:'guncle',uuud:'guncle',usd:'cousin',uudd:'cousin',d:'child',dd:'gchild',sd:'nephew',udd:'nephew',p:'partner'};
+const CAT={'':'self',u:'parent',uu:'grand',uuu:'great',s:'sib',ud:'sib',us:'uncle',uud:'uncle',uus:'guncle',uuud:'guncle',usd:'cousin',uudd:'cousin',d:'child',dd:'gchild',sd:'nephew',udd:'nephew',p:'partner',x:'expartner'};
 
 /* ---------- ejemplo ---------- */
 const TM={es:'Tánger, Marruecos',eu:'Tanger, Maroko'};
@@ -797,6 +802,13 @@ const uid=p=>p+Date.now().toString(36).slice(-4)+Math.random().toString(36).slic
 const per=id=>P.people[id];
 const egoName=()=>{const n=tx(per(P.ego)?.name).trim();return n||null};
 function nm(id){const p=per(id);if(!p)return'';const n=tx(p.name).trim()||tx(p.nick).trim();return n||(id===P.ego?t('me'):t('noname'))}
+const MON=[['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],['urtarrila','otsaila','martxoa','apirila','maiatza','ekaina','uztaila','abuztua','iraila','urria','azaroa','abendua']];
+function koEu(y){const n=y%100,u=n%10,te=Math.floor(n/10);if(n===0)return y%1000===0?'ko':'eko';if(u===1)return te%2?'ko':'eko';if(u===5)return'eko';if(u===0)return te%2?'eko':'ko';return'ko'}
+function bornLong(b){if(!b||!b.m)return yr(b,true);const M=MON[lang==='es'?0:1][b.m-1],d=b.d||0,has=b.y&&b.q!=='unknown';
+ if(lang==='es'){const dm=d?`${d} de ${M}`:M;return!has?`${dm} (año desconocido)`:b.q==='approx'?`${dm}, hacia ${b.y}`:`${dm} de ${b.y}`}
+ const dm=d?`${M}ren ${d}a`:M;return!has?`${dm} (urtea ez dakigu)`:b.q==='approx'?`${dm}, ${b.y} inguruan`:`${b.y}${koEu(b.y)} ${dm}`}
+function dmFields(pre,b){b=b||{};return`<fieldset><legend>${t('dmL')}</legend><div class="dm"><label class="f"><span>${t('dmD')}</span><select id="${pre}-bd"><option value="">—</option>${Array.from({length:31},(_,i)=>`<option${b.d===i+1?' selected':''}>${i+1}</option>`).join('')}</select></label><label class="f"><span>${t('dmM')}</span><select id="${pre}-bm"><option value="">—</option>${MON[lang==='es'?0:1].map((m,i)=>`<option value="${i+1}"${b.m===i+1?' selected':''}>${m}</option>`).join('')}</select></label></div></fieldset>`}
+function readDM(pre,born){const m=parseInt($('#'+pre+'-bm').value)||0,d=parseInt($('#'+pre+'-bd').value)||0;if(m){born.m=m;if(d)born.d=Math.min(d,[31,29,31,30,31,30,31,31,30,31,30,31][m-1])}return born}
 function yr(b,long){if(!b||b.q==='unknown'||!b.y)return long?t('unk'):'¿?';return b.q==='approx'?(long?`${b.y} (${t('qa')})`:`≈${b.y}`):String(b.y)}
 function lifeYears(p){const b=yr(p.born);if(p.died&&(p.died.y||p.died.q==='unknown'))return`${b}–${yr(p.died)}`;return b}
 function fullNm(id){const p=per(id);if(!p)return'';return[tx(p.name),tx(p.sur)].map(x=>String(x||'').trim()).filter(Boolean).join(' ')||nm(id)}
@@ -814,14 +826,14 @@ function rels(){
  const adj={};for(const id in P.people)adj[id]=[];
  for(const l of P.links){if(!adj[l.a]||!adj[l.b])continue;
   if(l.t==='parent'||l.t==='care'){const c=l.t==='care';adj[l.b].push([l.a,'u',c]);adj[l.a].push([l.b,'d',c])}
-  else{const s=l.t==='sib'?'s':'p';adj[l.a].push([l.b,s]);adj[l.b].push([l.a,s])}}
+  else{const s=l.t==='sib'?'s':l.t==='ex'?'x':'p';adj[l.a].push([l.b,s]);adj[l.b].push([l.a,s])}}
  for(const k in adj)adj[k].sort((a,b)=>(a[2]?1:0)-(b[2]?1:0));
  R={};ORD=[P.ego];R[P.ego]={path:'',via:null,step:'',g:0,care:false,ca:false,first:null};
  for(let i=0;i<ORD.length;i++){const c=ORD[i],r=R[c];for(const[to,s,care]of adj[c]){if(R[to])continue;
   R[to]={path:r.path+s,via:c,step:s,care:!!care,ca:r.ca||!!care,g:r.g+(s==='u'?1:s==='d'?-1:0),first:c===P.ego?(s==='u'?to:null):r.first};ORD.push(to)}}
 }
 function cat(id){const r=R[id];if(!r)return'other';if(r.path==='u'&&r.care)return'carer';if(r.ca)return'other';return CAT[r.path]||(/^u{4,}$/.test(r.path)?'anc':'other')}
-function stepCat(r){return r.step==='u'?(r.care?'carer':'parent'):{d:'child',s:'sib',p:'partner'}[r.step]||'other'}
+function stepCat(r){return r.step==='u'?(r.care?'carer':'parent'):{d:'child',s:'sib',p:'partner',x:'expartner'}[r.step]||'other'}
 function cardWord(id){if(id===P.ego)return t('me');const c=cat(id),p=per(id);if(c==='other'){const r=R[id];return word(stepCat(r),p.g,per(r.via)?.g)}return word(c,p.g,per(P.ego).g)}
 function relLabel(id,anon){
  if(id===P.ego)return t('refPerson');const r=R[id];if(!r)return'';const c=cat(id),p=per(id);
@@ -958,12 +970,12 @@ function layout(){
   if(r.step==='d'){const ps=P.links.filter(l=>(l.t==='parent'||l.t==='care')&&l.b===id&&x[l.a]!=null).map(l=>x[l.a]);x[id]=ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:x[v]}
   else if(r.step==='u')x[id]=x[v]+(r.care?1.2:0.5)*(v===P.ego?1:out(x[v]));
   else if(r.step==='s')x[id]=x[v]+(v===P.ego?1:out(x[v]))*1.01;
-  else x[id]=x[v]+(v===P.ego?-1:out(x[v]))*1.02}
+  else x[id]=v===P.ego?x[v]-1:x[v]}
  const ghosts=[];
  if(cur==='own'&&!P.links.some(l=>(l.t==='parent'||l.t==='care')&&l.b===P.ego)){ghosts.push({id:'#g1',g:1,x:x0-.5},{id:'#g2',g:1,x:x0+.5})}
- const rows={};for(const id of ids)(rows[R[id].g]??=[]).push({id,x:x[id],p:ped.has(id),o:ORD.indexOf(id)});for(const g of ghosts)(rows[g.g]??=[]).push({id:g.id,x:g.x,p:false,o:999});
- for(const g in rows){const it=rows[g].sort((a,b)=>a.x-b.x||(b.p-a.p)||(a.o-b.o));
-  const rt=it.filter(a=>a.x>=x0),lf=it.filter(a=>a.x<x0).sort((a,b)=>b.x-a.x||(b.p-a.p)||(a.o-b.o));
+ const rows={};for(const id of ids)(rows[R[id].g]??=[]).push({id,x:x[id],p:ped.has(id),pr:R[id].step==='p'||R[id].step==='x',o:ORD.indexOf(id)});for(const g of ghosts)(rows[g.g]??=[]).push({id:g.id,x:g.x,p:false,o:999});
+ for(const g in rows){const it=rows[g].sort((a,b)=>a.x-b.x||(b.p-a.p)||((b.pr||0)-(a.pr||0))||(a.o-b.o));
+  const rt=it.filter(a=>a.x>=x0),lf=it.filter(a=>a.x<x0).sort((a,b)=>b.x-a.x||(b.p-a.p)||((b.pr||0)-(a.pr||0))||(a.o-b.o));
   for(let i=1;i<rt.length;i++)if(rt[i].x<rt[i-1].x+1)rt[i].x=rt[i-1].x+1;
   let lim=rt.length?rt[0].x:Infinity;for(const a of lf){if(a.x>lim-1)a.x=lim-1;lim=a.x}
   for(const a of it){if(a.id[0]==='#')ghosts.find(g=>g.id===a.id).x=a.x;else x[a.id]=a.x}}
@@ -981,7 +993,7 @@ function layout(){
   for(const c of ch)segs.push({k:'par',x1:jx,y1:jy,x2:cx(c),y2:pos[c].Y,j:2})}
  for(const l of P.links){if(!pos[l.a]||!pos[l.b])continue;const A_=pos[l.a],B=pos[l.b];
   if(l.t==='care')segs.push({k:'care',x1:A_.X+CW/2,y1:A_.Y+CH,x2:B.X+CW/2,y2:B.Y});
-  else if(l.t==='partner'&&A_.Y===B.Y){const[L_,Rr]=A_.X<B.X?[A_,B]:[B,A_];segs.push({k:'pair',x1:L_.X+CW,y1:L_.Y+CH/2,x2:Rr.X,y2:Rr.Y+CH/2,s:1})}
+  else if((l.t==='partner'||l.t==='ex')&&A_.Y===B.Y){const[L_,Rr]=A_.X<B.X?[A_,B]:[B,A_];segs.push({k:l.t==='ex'?'expair':'pair',x1:L_.X+CW,y1:L_.Y+CH/2,x2:Rr.X,y2:Rr.Y+CH/2,s:1})}
   else if(l.t==='sib'&&A_.Y===B.Y){const pa=parentsOf(l.a),pb=parentsOf(l.b);if(!pa.some(p=>pb.includes(p)))segs.push({k:'sib',x1:A_.X+CW/2,y1:A_.Y,x2:B.X+CW/2,y2:B.Y,b:1})}}
  return{ids,pos,W,H,segs,ghosts}
 }
@@ -1026,7 +1038,14 @@ function closePanel(){const id=sel;panelOpen=false;panel.hidden=true;editing=fal
  requestAnimationFrame(()=>{centerOn(id,false);plane.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})})}
 function selOpts(list,val,extra=''){return extra+list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('')}
 const peopleOpts=(excl)=>ORD.filter(i=>i!==excl).map(i=>[i,`${nm(i)} · ${cardWord(i)}`]);
-function linkText(l,id){const o=l.a===id?l.b:l.a,n=nm(o);if(l.t==='parent')return t(l.a===id?'lk_parent':'lk_child',n);if(l.t==='care')return t(l.a===id?'lk_care':'lk_cared',n);return t(l.t==='partner'?'lk_partner':'lk_sib',n)}
+const LKO=['par','chi','sib','partner','ex','car','crd'];
+function lkCode(l,id){return l.t==='parent'?(l.a===id?'par':'chi'):l.t==='care'?(l.a===id?'car':'crd'):l.t}
+function lkPair(c,id,o){return c==='par'?[id,o,'parent']:c==='chi'?[o,id,'parent']:c==='car'?[id,o,'care']:c==='crd'?[o,id,'care']:[id,o,c]}
+function lkOpt(c,id,o){const g=per(id).g,n=nm(o),go=per(o).g;
+ const w={par:word('parent',g),chi:word('child',g),sib:word('sib',g,go),partner:word('partner',g),ex:word('expartner',g),car:word('carer',g)};
+ if(c==='crd')return lang==='es'?`Al cuidado de ${n}`:`${gn(n)} zaintzapean`;
+ return lang==='es'?`${w[c]} de ${n}`:`${gn(n)} ${w[c].toLowerCase()}`}
+function linkText(l,id){const o=l.a===id?l.b:l.a,n=nm(o);if(l.t==='parent')return t(l.a===id?'lk_parent':'lk_child',n);if(l.t==='care')return t(l.a===id?'lk_care':'lk_cared',n);return t(l.t==='partner'?'lk_partner':l.t==='ex'?'lk_ex':'lk_sib',n)}
 function renderPanel(){
  if(!panelOpen||!sel||!per(sel)){panel.hidden=true;$('#v-tree').classList.remove('open');return}
  panel.hidden=false;$('#v-tree').classList.add('open');
@@ -1035,13 +1054,13 @@ function renderPanel(){
  let h=`<div class="pn-h"><span class="k">${t('ficha')}</span><button class="btn sm q" data-act="lang" lang="${lang==='es'?'eu':'es'}">${t('langLong')}</button><button class="x" data-act="close" aria-label="${t('close')}">×</button></div><div class="pn-b">`;
  h+=`<div class="idc"><button class="pt" data-act="photo" aria-label="${esc(t('photoAria',nm(id)))}">${p.photo&&String(p.photo).startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:esc(initials(fullNm(id)))}</button><div><h2 id="pn-name" tabindex="-1">${esc(fullNm(id))}${p.nick&&tx(p.name)?` <i>«${esc(tx(p.nick))}»</i>`:''}</h2><p class="relline">${esc(relLabel(id))}</p></div></div>`;
  if(!editing){
-  h+=`<dl class="facts"><div><dt>${t('born')}</dt><dd>${esc(yr(p.born,true))}</dd></div><div><dt>${t('place')}</dt><dd>${esc(tx(p.place)||'—')}</dd></div><div><dt>${t('job')}</dt><dd>${esc(tx(p.job)||'—')}</dd></div>${p.died&&(p.died.y||p.died.q==='unknown')?`<div><dt>${t('died')}</dt><dd>${esc(yr(p.died,true))}</dd></div>`:''}</dl>`;
+  h+=`<dl class="facts"><div><dt>${t('born')}</dt><dd>${esc(bornLong(p.born))}</dd></div><div><dt>${t('place')}</dt><dd>${esc(tx(p.place)||'—')}</dd></div><div><dt>${t('job')}</dt><dd>${esc(tx(p.job)||'—')}</dd></div>${p.died&&(p.died.y||p.died.q==='unknown')?`<div><dt>${t('died')}</dt><dd>${esc(yr(p.died,true))}</dd></div>`:''}</dl>`;
   if(tx(p.story))h+=`<p class="story">${esc(tx(p.story))}</p>`;
   h+=`<div class="row"><button class="btn sm" data-act="edit">${t('editData')}</button><button class="btn sm q" data-act="photo">${t(p.photo?'photoCh':'photoAdd')}</button>${p.photo?`<button class="btn sm q dan" data-act="rmphoto">${t('photoRm')}</button>`:''}</div>`;
  }else{
   const b=p.born||{},d=p.died||{};
   h+=`<form class="frm" id="pf"><div class="f2"><label class="f">${t('f-name')}<input type="text" id="pf-name" value="${esc(tx(p.name))}"></label><label class="f">${t('f-sur')}<input type="text" id="pf-sur" value="${esc(tx(p.sur))}"></label></div><div class="sursug" data-for="pf-sur"></div><label class="f">${t('f-nick')}<input type="text" id="pf-nick" value="${esc(tx(p.nick))}"></label>
-  <div class="f2"><label class="f">${t('f-by')}<input type="number" id="pf-by" min="1800" max="2100" value="${b.y??''}"></label><label class="f">${t('f-bq')}<select id="pf-bq">${selOpts([['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],b.y?b.q:'unknown')}</select></label></div>
+  <div class="f2"><label class="f">${t('f-by')}<input type="number" id="pf-by" min="1800" max="2100" value="${b.y??''}"></label><label class="f">${t('f-bq')}<select id="pf-bq">${selOpts([['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],b.y?b.q:'unknown')}</select></label></div>${dmFields('pf',b)}
   <div class="f2"><label class="f">${t('fDq')}<select id="pf-dq">${selOpts([['',t('dqNo')],['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],p.died?(p.died.y?p.died.q:'unknown'):'')}</select></label><label class="f">${t('fDied')}<input type="number" id="pf-dy" min="1800" max="2100" value="${d.y??''}"></label></div>
   <label class="f">${t('fPlace')}<input type="text" id="pf-place" value="${esc(tx(p.place))}"></label><label class="f">${t('fJob')}<input type="text" id="pf-job" value="${esc(tx(p.job))}"></label>
   <label class="f">${t('f-g')}<select id="pf-g">${selOpts([['f',t('g-f')],['m',t('g-m')],['x',t('g-x')]],p.g||'x')}</select></label>
@@ -1055,7 +1074,7 @@ function renderPanel(){
  if(!evs.length)h+=`<p class="hint">${t('evNone')}</p>`;
  for(const ev of evs){const e=est(ev);h+=`<article class="it"><p class="q">${esc(estShort(e))} · ${esc(tx(ev.what))}</p><p class="meta">${t('memL')}: «${esc(memText(ev))}»${tx(ev.place)?` · ${t('plL')}: «${esc(tx(ev.place))}»`:''}</p><div class="row"><button class="btn sm q" data-act="gotl">${t('goTl')}</button><button class="btn sm q" data-act="editev" data-x="${esc(ev.id)}">${t('edit')}</button><button class="btn sm q dan" data-act="delev" data-x="${esc(ev.id)}">${t('delT')}</button></div></article>`}
  h+=`<button class="btn sm" data-act="addev">${t('evAdd')}</button></section><section class="sec"><h3>${t('links')}</h3><div>`;
- h+=lks.map(l=>`<div class="lnk"><span>${esc(linkText(l,id))}</span><button data-act="dellink" data-x="${esc(l.id)}" aria-label="${esc(t('rmLink')+': '+linkText(l,id))}">×</button></div>`).join('');
+ h+=(lks.length?`<p class="hint">${t('lkHint')}</p>`:'')+lks.map(l=>{const o=l.a===id?l.b:l.a;return`<div class="lnk"><select class="lksel" data-x="${esc(l.id)}" aria-label="${esc(fixRen(t('lkAria',nm(o))))}">${LKO.map(c=>`<option value="${c}"${c===lkCode(l,id)?' selected':''}>${esc(lkOpt(c,id,o))}</option>`).join('')}</select><button data-act="dellink" data-x="${esc(l.id)}" aria-label="${esc(t('rmLink')+': '+linkText(l,id))}">×</button></div>`}).join('');
  h+=`</div><button class="btn sm" data-act="addlink">${t('linkAdd')}</button></section>`;
  h+=`<div class="pn-f"><button class="btn pri" data-act="addrel">${esc(fixRen(t('addRel',nm(id))))}</button>${id!==P.ego?`<button class="btn q dan" data-act="del">${t('del')}</button>`:''}</div></div>`;
  panel.innerHTML=h;
@@ -1075,11 +1094,14 @@ panel.addEventListener('input',e=>{if(e.target.closest('#tf'))tfStatus()});
 panel.addEventListener('change',e=>{if(e.target.id==='tf-from'){$('#tf-xl').hidden=e.target.value!=='x';tfStatus()}});
 const photoIn=document.createElement('input');photoIn.type='file';photoIn.accept='image/*';photoIn.hidden=true;document.body.appendChild(photoIn);
 photoIn.addEventListener('change',()=>{const f=photoIn.files[0];photoIn.value='';if(!f)return;const rdr=new FileReader();rdr.onload=()=>{const im=new Image();im.onload=()=>{const s=220,c=document.createElement('canvas');const r=Math.max(s/im.width,s/im.height);c.width=s;c.height=s;const g=c.getContext('2d');g.drawImage(im,(s-im.width*r)/2,(s-im.height*r)/2,im.width*r,im.height*r);const url=c.toDataURL('image/jpeg',.82);const id=sel;change(()=>{per(id).photo=url})};im.src=rdr.result};rdr.readAsDataURL(f)});
+panel.addEventListener('change',e=>{const sl=e.target.closest('.lksel');if(!sl)return;const id=sel,l=P.links.find(x=>x.id===sl.dataset.x);if(!l)return;const o=l.a===id?l.b:l.a;const[a,b,tt]=lkPair(sl.value,id,o);
+ if(P.links.some(x=>x!==l&&x.t===tt&&((x.a===a&&x.b===b)||(['sib','partner','ex'].includes(tt)&&x.a===b&&x.b===a)))){toast(t('dupLink'));renderPanel();return}
+ const lid=l.id;change(()=>{const k=P.links.find(x=>x.id===lid);k.a=a;k.b=b;k.t=tt});toast(t('lkDone'));setTimeout(()=>panel.querySelector(`.lksel[data-x="${lid}"]`)?.focus(),30)});
 panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest('form')){e.stopPropagation();closePanel()}});
 panel.addEventListener('submit',e=>{e.preventDefault();const id=sel;
  if(e.target.id==='pf'){const v=k=>$('#pf-'+k).value;const by=parseInt(v('by')),bq=v('bq'),dq=v('dq'),dy=parseInt(v('dy'));
   if(!v('name').trim()&&!v('nick').trim()&&id!==P.ego){toast(t('needName'));return}
-  editing=false;change(()=>{const p=per(id);p.name=v('name').trim();p.sur=v('sur').trim();p.nick=v('nick').trim();p.born=bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq};p.died=dq?{y:dq==='unknown'?null:(dy||null),q:dq==='unknown'||!dy?'unknown':dq}:null;p.place=v('place').trim();p.job=v('job').trim();p.g=v('g');p.story=v('story').trim()});setTimeout(()=>$('#pn-name')?.focus(),20)}
+  editing=false;change(()=>{const p=per(id);p.name=v('name').trim();p.sur=v('sur').trim();p.nick=v('nick').trim();p.born=readDM('pf',bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq});p.died=dq?{y:dq==='unknown'?null:(dy||null),q:dq==='unknown'||!dy?'unknown':dq}:null;p.place=v('place').trim();p.job=v('job').trim();p.g=v('g');p.story=v('story').trim()});setTimeout(()=>$('#pn-name')?.focus(),20)}
  else if(e.target.id==='tf'){const xid=e.target.dataset.x,q=$('#tf-q').value.trim(),a=$('#tf-a').value.trim(),fs=$('#tf-from').value,from=fs==='x'?($('#tf-x').value.trim()?'x:'+$('#tf-x').value.trim():''):fs,when=$('#tf-when').value;
   if(!q){$('#tf-q').focus();return}
   testEdit=null;change(()=>{if(xid){const x=P.tests.find(x=>x.id===xid);Object.assign(x,{q,a,from,when})}else P.tests.push({id:uid('t'),about:id,q,a,from,when})})}});
@@ -1111,12 +1133,12 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)
 const addD=$('#addD');
 function openAdd(anchor,type,mode='new'){rels();$('#ad-anchor').innerHTML=selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),anchor);
  $$('[name=ad-t]').forEach(r=>r.checked=r.value===type);$$('[name=ad-m]').forEach(r=>r.checked=r.value===mode);
- for(const k of['name','sur','nick','by'])$('#ad-'+k).value='';$('#ad-bq').value='exact';$('#ad-g').value='x';$('#ad-err').hidden=true;adRefresh();addD.showModal();(mode==='new'?$('#ad-name'):$('#ad-other')).focus()}
+ for(const k of['name','sur','nick','by'])$('#ad-'+k).value='';$('#ad-bq').value='exact';$('#ad-g').value='x';$('#ad-dm').innerHTML=dmFields('ad');$('#ad-err').hidden=true;adRefresh();addD.showModal();(mode==='new'?$('#ad-name'):$('#ad-other')).focus()}
 function adRefresh(){const an=$('#ad-anchor').value,ty=$('[name=ad-t]:checked').value,mode=$('[name=ad-m]:checked').value;
  $('#ad-newf').hidden=mode!=='new';$('#ad-oldf').hidden=mode!=='old';
  if(mode==='old')$('#ad-other').innerHTML=selOpts(peopleOpts(an),$('#ad-other').value,`<option value="">—</option>`);
  let ex='';
- if(ty==='child'){const co=new Set();for(const l of P.links){if(l.t==='partner'&&(l.a===an||l.b===an))co.add(l.a===an?l.b:l.a)}
+ if(ty==='child'){const co=new Set();for(const l of P.links){if((l.t==='partner'||l.t==='ex')&&(l.a===an||l.b===an))co.add(l.a===an?l.b:l.a)}
   for(const l of P.links)if(l.t==='parent'&&l.a===an)for(const m of P.links)if(m.t==='parent'&&m.b===l.b&&m.a!==an)co.add(m.a);
   ex=[...co].map(c=>`<label class="chk"><input type="checkbox" name="ad-x" value="${esc(c)}"${co.size===1?' checked':''}>${esc(t('alsoChild',nm(c)))}</label>`).join('')}
  else if(ty==='sib'&&mode==='new'){ex=parentsOf(an).map(c=>`<label class="chk"><input type="checkbox" name="ad-x" value="${esc(c)}" checked>${esc(t('shareP',nm(c)))}</label>`).join('')}
@@ -1129,12 +1151,12 @@ $('#ad-form').addEventListener('submit',e=>{e.preventDefault();const an=$('#ad-a
  let nid;
  if(mode==='new'){const name=$('#ad-name').value.trim(),sur=$('#ad-sur').value.trim(),nick=$('#ad-nick').value.trim();if(!name&&!nick){err.textContent=t('needName');err.hidden=false;$('#ad-name').focus();return}
   const by=parseInt($('#ad-by').value),bq=$('#ad-bq').value;nid=uid('p');
-  change(()=>{P.people[nid]={name,sur,nick,g:$('#ad-g').value,born:bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq}};const L=(a,b,t)=>P.links.push({id:uid('l'),a,b,t});
+  change(()=>{P.people[nid]={name,sur,nick,g:$('#ad-g').value,born:readDM('ad',bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq})};const L=(a,b,t)=>P.links.push({id:uid('l'),a,b,t});
    if(ty==='parent')L(nid,an,'parent');else if(ty==='care')L(nid,an,'care');else if(ty==='child'){L(an,nid,'parent');xs.forEach(c=>L(c,nid,'parent'))}
-   else if(ty==='partner')L(an,nid,'partner');else if(ty==='sib'){if(xs.length)xs.forEach(c=>L(c,nid,'parent'));else L(an,nid,'sib')}},true)}
+   else if(ty==='partner'||ty==='ex')L(an,nid,ty);else if(ty==='sib'){if(xs.length)xs.forEach(c=>L(c,nid,'parent'));else L(an,nid,'sib')}},true)}
  else{nid=$('#ad-other').value;if(!nid){err.textContent=t('needOther');err.hidden=false;return}
   const pair=ty==='parent'?[nid,an,'parent']:ty==='care'?[nid,an,'care']:ty==='child'?[an,nid,'parent']:[an,nid,ty];
-  if(P.links.some(l=>l.t===pair[2]&&((l.a===pair[0]&&l.b===pair[1])||(['sib','partner'].includes(l.t)&&l.a===pair[1]&&l.b===pair[0])))){err.textContent=t('dupLink');err.hidden=false;return}
+  if(P.links.some(l=>l.t===pair[2]&&((l.a===pair[0]&&l.b===pair[1])||(['sib','partner','ex'].includes(l.t)&&l.a===pair[1]&&l.b===pair[0])))){err.textContent=t('dupLink');err.hidden=false;return}
   change(()=>{P.links.push({id:uid('l'),a:pair[0],b:pair[1],t:pair[2]});if(ty==='child')xs.forEach(c=>{if(!P.links.some(l=>l.t==='parent'&&l.a===c&&l.b===nid))P.links.push({id:uid('l'),a:c,b:nid,t:'parent'})})},true)}
  addD.close();if(view!=='tree')setView('tree');rels();openPanel(mode==='new'?nid:an)});
 
@@ -1303,7 +1325,7 @@ async function saveFile(filename,data){
  if(isTop){try{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){}}
  toast(t('noSave'));return false}
 async function saveCopy(){if(!P)return;const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(P)],{type:'application/json'}));if(ok){dirty=false;renderHeader()}}
-function validate(o){return!!(o&&typeof o==='object'&&o.app==='generaciones'&&o.people&&typeof o.people==='object'&&o.ego&&o.people[o.ego]&&Array.isArray(o.links)&&o.links.every(l=>l&&l.a&&l.b&&['parent','care','sib','partner'].includes(l.t)))&&norm(o)}
+function validate(o){return!!(o&&typeof o==='object'&&o.app==='generaciones'&&o.people&&typeof o.people==='object'&&o.ego&&o.people[o.ego]&&Array.isArray(o.links)&&o.links.every(l=>l&&l.a&&l.b&&['parent','care','sib','partner','ex'].includes(l.t)))&&norm(o)}
 function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];o.seen=o.seen||{};
  for(const id in o.people){const p=o.people[id];if(!p||typeof p!=='object')return false;if(!p.born||typeof p.born!=='object')p.born={y:null,q:'unknown'}}return true}
 function convertOld(o){if(!o||typeof o!=='object'||!o.people||typeof o.people!=='object'||!o.people[1])return null;
@@ -1337,7 +1359,7 @@ async function drawShot(){rels();const L_=layout(),ph=$('#im-ph').checked,hn=$('
  g.fillStyle='#68716c';g.font=`15px ${ss}`;g.textAlign='right';g.fillText(fmtDate(today()),W-24,33);g.textAlign='left';
  const ox=(W-L_.W)/2;g.translate(ox,head-PAD);
  g.lineWidth=1.6;g.lineCap='round';
- for(const s of L_.segs){g.strokeStyle=s.k==='care'?'#c08a6d':s.k==='par'?'#a9c2b5':'#68716c';g.setLineDash(s.k==='care'?[5,5]:s.k==='par'?[]:[2,4]);g.stroke(new Path2D(segD(s)))}
+ for(const s of L_.segs){g.strokeStyle=s.k==='care'?'#c08a6d':s.k==='par'?'#a9c2b5':'#68716c';g.setLineDash(s.k==='care'?[5,5]:s.k==='par'?[]:s.k==='expair'?[7,6]:[2,4]);g.stroke(new Path2D(segD(s)))}
  g.setLineDash([]);
  for(const id of L_.ids){const{X,Y}=L_.pos[id],p=per(id);rr(g,X,Y,CW,CH,14);g.fillStyle=id===P.ego?'#fff6d1':'#ffffff';g.fill();g.strokeStyle=id===P.ego?'#23604a':'#e5e2da';g.lineWidth=1;g.stroke();
   const cx=X+32,cy=Y+CH/2;g.save();g.beginPath();g.arc(cx,cy,22,0,7);g.fillStyle='#e8f1ec';g.fill();g.clip();
