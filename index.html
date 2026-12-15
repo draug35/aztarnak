@@ -430,6 +430,7 @@ dialog h2{font-size:22px}
    <div class="pcards">
     <button class="pcard ex" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
     <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Lucía</b><span data-i="st-exs">Investiga a Rosario, su abuela, en cinco pasos. Puedes probar sin miedo: es una familia inventada.</span></button>
+    <button class="pcard" id="st-new" hidden><b id="st-new-t"></b><span id="st-new-s"></span></button>
     <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia».</span></button>
    </div>
   </div>
@@ -513,6 +514,12 @@ dialog h2{font-size:22px}
  <div class="act"><button type="button" class="btn" id="pv-copy" data-i="pv-copy">Copiar texto</button><button type="button" class="btn" id="pv-print" data-i="print">Imprimir</button><button type="button" class="btn" id="pv-dl" data-i="pv-dl">Descargar entrega</button><button type="button" class="btn pri" id="pv-send"><span data-i="pv-send">Entregar al profesorado</span><span class="tag" data-i="simTag">Simulado</span></button><button type="button" class="btn" id="pv-close" data-i="close">Cerrar</button></div>
 </div></dialog>
 
+<dialog id="newD" aria-labelledby="nw-h"><div class="dd">
+ <h2 id="nw-h"></h2>
+ <p id="nw-p"></p>
+ <div class="act"><button type="button" class="btn" id="nw-cancel"></button><button type="button" class="btn dan" id="nw-nosave"></button><button type="button" class="btn pri" id="nw-save"></button></div>
+</div></dialog>
+
 <dialog id="privD" aria-labelledby="pr-h"><div class="dd">
  <h2 id="pr-h" data-i="pr-h">Privacidad</h2>
  <p data-i="pr-p">Aztarnak no tiene cuentas y no envía nada: tu trabajo se queda en el navegador de tu equipo.</p>
@@ -573,7 +580,7 @@ me:['Yo','Ni'],noname:['Sin nombre','Izenik gabe'],refPerson:['Persona de refere
 pendShort:['Testimonio pendiente','Testigantza zain'],projEx:['Ejemplo · Familia de Lucía','Adibidea · Lucíaren familia'],projEx2:['Ejemplo ficticio','Adibidea'],projOwn:['Mi árbol','Nire zuhaitza'],
 langBtn:['EU','ES'],langAria:['Ver en euskera','Ikusi gaztelaniaz'],langLong:['Euskaraz','En castellano'],
 backTo:[n=>`Volver a ${n}`,n=>`Itzuli: ${n}`],ghostAdd:['Añadir madre, padre o quien te cuida','Gehitu ama, aita edo zu zaintzen zaituena'],
-ownNew:['Crear mi árbol','Sortu nire zuhaitza'],ownNewS:['Tu familia, tal como es. Empieza por quien conoces y añade ramas a medida que las descubras.','Zure familia, den bezalakoa. Hasi ezagutzen duzunarekin eta gehitu adarrak aurkitu ahala.'],
+stNew:['Empezar un árbol nuevo','Hasi zuhaitz berri bat'],stNewS:['Para otra familia o para volver a empezar. Antes podrás guardar una copia del actual.','Beste familia baterako edo berriz hasteko. Aurretik oraingoaren kopia gorde dezakezu.'],nwH:['¿Empezar un árbol nuevo?','Zuhaitz berri bat hasi?'],nwP:[(n,p)=>`En este dispositivo se guarda un solo árbol. Si empiezas uno nuevo, se borrará el actual (${n} personas, cuaderno ${p} de 4). Guarda antes una copia: después podrás recuperarla con «Abrir una copia».`,(n,p)=>`Gailu honetan zuhaitz bakarra gordetzen da. Berri bat hasten baduzu, oraingoa ezabatu egingo da (${n} pertsona, koadernoa: ${p}/4). Gorde lehenik kopia bat: gero «Ireki kopia bat» botoiarekin berreskura dezakezu.`],nwSave:['Guardar copia y empezar','Gorde kopia eta hasi'],nwNo:['Empezar sin guardar','Hasi kopia gorde gabe'],nwFail:['No se ha guardado la copia: tu árbol sigue igual.','Kopia ez da gorde: zure zuhaitza ez da aldatu.'],ownNew:['Crear mi árbol','Sortu nire zuhaitza'],ownNewS:['Tu familia, tal como es. Empieza por quien conoces y añade ramas a medida que las descubras.','Zure familia, den bezalakoa. Hasi ezagutzen duzunarekin eta gehitu adarrak aurkitu ahala.'],
 ownCont:['Continuar mi árbol','Jarraitu nire zuhaitzarekin'],ownContS:[(n,p)=>`${n} personas · cuaderno ${p} de 4`,(n,p)=>`${n} pertsona · koadernoa: ${p}/4`],
 resetOwn:['Empezar mi árbol de cero','Hasi nire zuhaitza hutsetik'],resetEx:['Reiniciar el ejemplo','Berrabiarazi adibidea'],sure:['Pulsa otra vez para confirmar','Sakatu berriro baieztatzeko'],
 privS:['Qué se guarda y qué podría perderse','Zer gordetzen den eta zer gal litekeen'],devP:['Equipo personal','Ekipo pertsonala'],devPs:['Tu ordenador, tablet o móvil.','Zure ordenagailua, tableta edo mugikorra.'],
@@ -897,6 +904,7 @@ function devHTML(){return`<div class="keep"><span>${t('devPk')}</span><span>${t(
 function renderStart(){
  const own=rd(store(),KO);const has=own&&validate(own)&&(Object.keys(own.people).length>1||tx(own.people[own.ego]?.name));
  $('#st-own-t').textContent=t(has?'ownCont':'ownNew');$('#st-own-s').textContent=has?t('ownContS',Object.keys(own.people).length,progOf(own)):t('ownNewS');
+ $('#st-new').hidden=!has;$('#st-new-t').textContent=t('stNew');$('#st-new-s').textContent=t('stNewS');
  $('#st-devs').innerHTML=devHTML();
  $('#st-lvs').innerHTML=['12','34','b','pro'].map(l=>`<label><input type="radio" name="slv" value="${l}"${A.level===l?' checked':''}>${esc(L2(LV[l].n))}</label>`).join('');}
 function showStart(){$('#start').hidden=false;renderStart();setTimeout(()=>$('#st-own').focus(),30)}
@@ -908,6 +916,16 @@ $('#st-lang').addEventListener('click',()=>setLang(lang==='es'?'eu':'es'));
 $('#st-ex').addEventListener('click',()=>enter('example'));
 $('#st-own').addEventListener('click',()=>enter('own'));
 $('#st-open').addEventListener('click',()=>openOpen());
+const newD=$('#newD');
+function openNew(){const own=rd(store(),KO);if(!own||!validate(own)){enter('own',fresh());return}
+ $('#nw-h').textContent=t('nwH');$('#nw-p').textContent=t('nwP',Object.keys(own.people).length,progOf(own));$('#nw-save').textContent=t('nwSave');$('#nw-nosave').textContent=t('nwNo');$('#nw-cancel').textContent=t('cancel');
+ newD.showModal();$('#nw-save').focus()}
+$('#st-new').addEventListener('click',openNew);
+$('#nw-cancel').addEventListener('click',()=>newD.close());
+$('#nw-nosave').addEventListener('click',()=>{newD.close();enter('own',fresh())});
+$('#nw-save').addEventListener('click',async()=>{const own=rd(store(),KO),pP=P,pC=cur;P=own;cur='own';
+ const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(own)],{type:'application/json'}));
+ if(!ok){P=pP;cur=pC;toast(t('nwFail'));return}newD.close();dirty=false;enter('own',fresh())});
 function enter(kind,obj){
  cur=kind;P=obj||rd(store(),kind==='example'?KE:KO);if(!validate(P))P=kind==='example'?clone(EXAMPLE):fresh();P.kind=kind;
  hist=[];sel=null;panelOpen=false;editing=false;testEdit=null;findEdit=null;tlWho=kind==='example'?'p4':'all';fitted=false;
@@ -957,7 +975,7 @@ $('#m-tour').addEventListener('click',()=>{toggleMenu(false);A.tour=true;savePre
 $('#m-proj').addEventListener('click',()=>{toggleMenu(false);showStart()});
 $('#h-home').addEventListener('click',()=>showStart());
 $('#h-proj').addEventListener('click',()=>showStart());
-$('#m-reset').addEventListener('click',e=>twice(e.currentTarget,()=>{toggleMenu(false);change(()=>{P=cur==='example'?clone(EXAMPLE):fresh()});sel=null;panelOpen=false;fitted=false;render()}));
+$('#m-reset').addEventListener('click',e=>{if(cur==='own'){toggleMenu(false);persist();openNew();return}twice(e.currentTarget,()=>{toggleMenu(false);change(()=>{P=cur==='example'?clone(EXAMPLE):fresh()});sel=null;panelOpen=false;fitted=false;render()})});
 $('#h-undo').addEventListener('click',undo);
 $('#h-lang').addEventListener('click',()=>setLang(lang==='es'?'eu':'es'));
 $('#sh-dl').addEventListener('click',()=>saveCopy());
