@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generaciones</title>
+<meta name="claude:search" content="Prototipo de aplicación educativa para ESO y Bachillerato: el alumnado construye su árbol de familia, recoge testimonios, sitúa recuerdos en una cronología junto a hechos históricos y escribe en un cuaderno de investigación una conclusión con su fuente. Diseño claro y ligero con acentos verdes, en castellano y euskera, con una familia ficticia de ejemplo. Árbol genealógico, historia oral, cuaderno de investigación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#121614);--paper:light-dark(#ffffff,#1a201d);--sand:light-dark(#f0eee8,#232a26);
+--ink:light-dark(#1b2420,#ebeee9);--mut:light-dark(#68716c,#a3aca6);--green:light-dark(#23604a,#8fd0b0);
+--gb:light-dark(#23604a,#2f7a5d);--gb2:light-dark(#1b4d3b,#378a6a);--gsoft:light-dark(#e8f1ec,#1d2c25);--edge:light-dark(#a9c2b5,#46645a);
+--clay:light-dark(#a0522d,#e8a37f);--claybg:light-dark(#f8ece4,#33251d);
+--line:light-dark(#e5e2da,#2c3430);--sel:#f2c014;--selbg:light-dark(#fff6d1,#3d3512);--focus:light-dark(#1b2420,#f2f0ea);
+--sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--r:12px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
+.fab:focus-visible{box-shadow:0 0 0 5px var(--bg)}
+h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em}
+h2{font-size:21px}
+h3{font-size:17px}
+p{margin:0}
+a{color:var(--green)}
+img{max-width:100%}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-align:center;line-height:1.2}
+.btn:hover{border-color:var(--edge)}
+.btn.pri{background:var(--gb);border-color:var(--gb);color:#fff}
+.btn.pri:hover{background:var(--gb2)}
+.btn.q{background:transparent;border-color:transparent;color:var(--green);padding-inline:10px}
+.btn.q:hover{background:var(--gsoft)}
+.btn.dan{color:var(--clay)}
+.btn.sm{min-height:40px;padding:4px 12px;font-size:15px}
+.btn svg{flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--claybg);color:var(--clay);white-space:nowrap;line-height:1.6}
+.tag.g{background:var(--gsoft);color:var(--green)}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--green);outline-offset:0}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+.f{display:grid;gap:4px;font-weight:600;font-size:15px}
+.f small,.hint{font-weight:400;color:var(--mut);font-size:14px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
+.rad{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font-weight:400}
+.rad input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--gb)}
+.rad:has(input:checked){border-color:var(--green);background:var(--gsoft)}
+.rad b{display:block;font-weight:600}
+.rad small{color:var(--mut);font-size:14px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gb);flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--sand);border-radius:12px}
+.seg label{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;border-radius:9px;cursor:pointer;font-weight:600;text-align:center;font-size:15px;color:var(--mut)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg label:has(input:focus-visible){outline:2.5px solid var(--focus);outline-offset:1px}
+
+/* shell */
+#app{height:100%;display:flex;flex-direction:column}
+#app>*{flex:none}
+.top{display:flex;align-items:center;gap:6px;padding:6px max(12px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);min-height:58px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:700;font-size:18px;letter-spacing:-.01em;padding:6px 6px;min-height:44px;border-radius:10px}
+.brand svg{flex:none;color:var(--green)}
+.chip{border:0;border-radius:99px;padding:5px 12px;min-height:32px;font-weight:600;font-size:14px;background:var(--sand);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+.chip.ex{background:var(--claybg);color:var(--clay)}
+.tabs{display:flex;gap:2px;margin-left:12px;align-self:stretch}
+.tabs button{background:none;border:0;color:var(--mut);font-weight:600;padding:8px 12px;min-height:44px;display:flex;align-items:center;gap:7px;white-space:nowrap;position:relative}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;height:2.5px;border-radius:2px;background:var(--green)}
+.pg{font-size:12px;line-height:1;padding:3px 6px;border-radius:99px;background:var(--gsoft);color:var(--green);font-weight:700}
+.sp{flex:1}
+.ib{background:none;border:0;color:var(--ink);min-height:44px;min-width:44px;border-radius:10px;padding:6px 10px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.ib:hover{background:var(--sand)}
+.ib:disabled{opacity:.35;cursor:default;background:none}
+#app>main{position:relative;overflow:hidden;min-height:0;flex:1 1 0}
+.view{height:100%;overflow:auto}
+.menu{position:fixed;z-index:60;top:60px;right:8px;width:min(320px,calc(100vw - 16px));max-height:calc(100% - 70px);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:6px}
+.menu>button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:10px 12px;min-height:44px;font-weight:600}
+.menu>button:hover{background:var(--sand)}
+.menu small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.mlab{font-size:14px;color:var(--mut);padding:6px 12px 2px}
+.mlv{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 8px 6px}
+.mlv button{min-height:40px;border:1px solid var(--line);background:var(--paper);border-radius:9px;font-weight:600;font-size:14px;padding:4px}
+.mlv button[aria-pressed=true]{background:var(--gsoft);border-color:var(--green);color:var(--green)}
+.shband{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 16px;background:var(--claybg);border-bottom:1px solid var(--line);font-size:15px}
+.shband .st{color:var(--clay);font-weight:600}
+.tour{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 8px 4px 14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+.tour .tg{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;text-align:left;min-height:44px;padding:0 4px;border-radius:9px;color:var(--mut)}
+.tour .tk{font-weight:600;color:var(--green)}
+.tour .tn{font-weight:600;color:var(--ink)}
+#tour-cur{color:var(--ink)}
+.tour .x{background:none;border:0;min-width:44px;min-height:44px;font-size:22px;border-radius:9px;color:var(--mut)}
+.tour ol{flex-basis:100%;margin:0 0 8px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.tour li{background:var(--paper);border-radius:10px;padding:8px 10px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.tour li b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.tour li.ok b::before{content:"✓ ";color:var(--green)}
+.tour li.now{border-color:var(--green)}
+
+/* árbol */
+#v-tree{display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
+.sbox{position:relative;min-height:0;height:100%}
+.stage{position:absolute;inset:0;overflow:auto;background:var(--bg);overscroll-behavior:contain}
+.wrap{position:relative;margin:0 auto}
+.plane{position:absolute;left:0;top:0;transform-origin:0 0}
+.edges{position:absolute;left:0;top:0;overflow:visible}
+.edges path{fill:none;stroke:var(--edge);stroke-width:1.6;stroke-linecap:round}
+.edges path.care{stroke:var(--clay);stroke-dasharray:5 5;opacity:.75}
+.edges path.pair,.edges path.sib{stroke:var(--mut);stroke-dasharray:2 4}
+.card{position:absolute;width:184px;height:76px;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(20,30,25,.05);text-align:left;line-height:1.2}
+.card:hover{border-color:var(--edge);box-shadow:0 4px 14px rgba(20,30,25,.08)}
+.card.ego{border-color:var(--green)}
+.card.sel{background:var(--selbg);border-color:var(--sel);box-shadow:0 0 0 3px var(--sel)}
+.card .tx{display:grid;gap:1px;flex:1}
+.card .rw{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nm{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nm i{font-weight:400;font-style:normal;color:var(--mut);font-size:14px}
+.card .yr{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .pd{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.pt{width:44px;height:44px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--gsoft);color:var(--green);font-weight:700;font-size:15px;border:0;padding:0}
+.pt img{width:100%;height:100%;object-fit:cover;display:block}
+.ghost{position:absolute;width:184px;height:76px;border:1.5px dashed var(--edge);border-radius:14px;background:transparent;color:var(--green);font-weight:600;font-size:14px;padding:8px 12px;display:flex;align-items:center;gap:8px;text-align:left;line-height:1.25}
+.ghost:hover{background:var(--gsoft)}
+.ghost::before{content:"+";font-size:24px;line-height:1;flex:none}
+.legend{position:absolute;left:14px;top:10px;z-index:4;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-size:13px;color:var(--mut);pointer-events:none}
+.legend i{display:inline-block;width:20px;border-top:1.6px solid var(--edge)}
+.legend i.c{border-top:1.6px dashed var(--clay)}
+.tctl{position:absolute;left:14px;bottom:14px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 200px)}
+.zg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.zg button{min-width:44px;min-height:44px;border:0;background:none;font-size:20px}
+.zg button:hover{background:var(--sand)}
+.zg .zv{font-size:14px;min-width:56px;border-inline:1px solid var(--line)}
+.tctl>.btn{border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.fab{position:absolute;right:16px;bottom:14px;z-index:5;min-height:50px;padding:10px 20px;border-radius:99px;font-size:16px;box-shadow:0 6px 18px rgba(20,60,45,.22)}
+/* ficha */
+.panel{width:min(420px,42vw);border-left:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;height:100%;overflow:hidden;z-index:8}
+.pn-h{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-bottom:1px solid var(--line)}
+.pn-h .k{font-weight:600;color:var(--mut);flex:1;font-size:15px}
+.pn-h .x{min-width:44px;min-height:44px;border:0;background:none;font-size:24px;border-radius:10px;color:var(--mut)}
+.pn-h .x:hover{background:var(--sand)}
+.pn-b{overflow:auto;padding:18px 18px 28px;display:grid;gap:16px;align-content:start}
+.idc{display:flex;gap:14px;align-items:center}
+.idc .pt{width:64px;height:64px;font-size:22px;cursor:pointer}
+.idc h2{font-size:26px}
+.idc h2 i{font-style:normal;font-weight:400;font-size:18px;color:var(--mut)}
+.relline{color:var(--clay);font-weight:600;margin-top:2px;font-size:15px}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;margin:0}
+.facts dt{font-size:13px;color:var(--mut)}
+.facts dd{margin:0;font-weight:600}
+.story{font-size:16px;line-height:1.55;color:var(--ink)}
+.sec{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.sec h3{display:flex;align-items:center;gap:8px}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:grid;gap:6px}
+.it .q{font-weight:600}
+.it blockquote{margin:0;font-size:16px;color:var(--ink);font-style:italic}
+.it .meta{font-size:14px;color:var(--mut)}
+.it.pend{border-style:dashed;border-color:var(--clay)}
+.pendl{color:var(--clay);font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 12px;min-height:40px;font-size:15px;text-align:left}
+.chips button:hover{border-color:var(--green);background:var(--gsoft)}
+.frm{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.lnk{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lnk button{min-width:44px;min-height:40px;border:0;background:none;color:var(--mut);font-size:20px;border-radius:9px}
+.pn-f{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+/* documentos */
+.doc .inner{max-width:820px;margin:0 auto;padding:clamp(20px,3.5vw,44px) 18px 64px;display:grid;gap:20px}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.prompt{background:var(--gsoft);border-radius:16px;padding:18px 20px;display:grid;gap:8px}
+.prompt .tag{background:var(--paper);color:var(--green);justify-self:start}
+.prompt .pq{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.prompt p:not(.pq){color:var(--mut)}
+.tlbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tlbar .f{min-width:220px;flex:0 1 300px}
+.lgd{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.lgd li{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.lgd li::before{content:"";width:12px;height:12px;border-radius:4px}
+.lgd .k-mem::before{background:var(--clay)}
+.lgd .k-est::before{border:1.5px dashed var(--clay)}
+.lgd .k-hist::before{background:var(--green)}
+.lgd .k-fam::before{background:var(--line)}
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl>li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;position:relative;padding-bottom:10px}
+.tl>li::before{content:"";position:absolute;left:96px;top:0;bottom:0;border-left:1px solid var(--line)}
+.ty{font-weight:700;font-size:17px;text-align:right;padding-top:10px;font-variant-numeric:tabular-nums}
+.ty small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.tc{margin-left:16px;border-radius:12px;padding:10px 14px;display:grid;gap:6px}
+.k-fam .tc{color:var(--mut)}
+.k-hist .tc{background:var(--paper);border:1px solid var(--line)}
+.k-hist .tc b{font-weight:600}
+.k-hist .tc b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:2px}
+.k-life .tc{background:var(--paper);border:1.5px dashed var(--clay);padding:14px 16px}
+.k-life h4{font-size:18px}
+.ages{font-size:14px;color:var(--mut)}
+.lay{display:grid;gap:8px;margin:0}
+.lay div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;align-items:baseline}
+.lay dt{font-size:13px;font-weight:600;color:var(--mut)}
+.lay dd{margin:0}
+.lay .m dd{color:var(--clay);font-style:italic}
+.lay .e dd{border-bottom:1.5px dashed var(--clay);justify-self:start}
+.lay .x dd{color:var(--clay);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps li{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.steps li::before{content:"";height:5px;border-radius:9px;background:var(--line)}
+.steps li.ok{color:var(--green)}
+.steps li.ok::before{background:var(--green)}
+.steps a{color:inherit;text-decoration:none}
+.nbs{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;scroll-margin-top:12px}
+.nbs>h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nbs>h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--mut);font-size:14px;flex:none}
+.nbs.ok>h2 .n{background:var(--green);color:#fff}
+.sug{background:var(--claybg);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.sug .t{font-weight:600;color:var(--clay);font-size:14px}
+.ref{border-radius:10px;padding:8px 12px;font-size:15px;background:var(--bg)}
+.ref .rk{font-size:13px;font-weight:600;color:var(--mut)}
+.kind{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px}
+.kind.mem{background:var(--claybg);color:var(--clay)}
+.kind.inf{background:var(--sand);color:var(--ink)}
+.kind.chk{background:var(--gsoft);color:var(--green)}
+.cnt{font-size:14px;color:var(--mut);justify-self:end}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.wc b{font-size:19px;font-weight:700}
+.wc i{color:var(--clay);font-style:normal;font-weight:600}
+.wc span{color:var(--mut);font-size:15px}
+.note{background:var(--sand);border-radius:12px;padding:12px 16px;color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;align-items:center}
+.bar .b{height:22px;border-radius:6px;background:var(--green);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;padding-left:8px;min-width:26px}
+.bar.v .b{background:var(--clay)}
+.bar small{display:block;color:var(--mut);font-size:13px}
+/* inicio */
+.start{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--bg)}
+.st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,4vw);max-width:1180px;margin:0 auto}
+.st-top .brand{font-size:20px}
+.st-art{display:block;width:min(1180px,100%);height:auto;margin:6px auto 0;padding:0 max(16px,4vw)}
+.st-main{max-width:1180px;margin:0 auto;padding:12px max(16px,4vw) 16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
+.st-txt{display:grid;gap:14px;align-content:start}
+.pcards{display:grid;gap:10px;margin-top:8px}
+.pcard{display:grid;gap:4px;text-align:left;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--paper);min-height:44px}
+.pcard b{font-size:19px;font-weight:700;color:var(--ink)}
+.pcard span{color:var(--mut)}
+.pcard:hover{border-color:var(--edge);box-shadow:0 6px 20px rgba(20,30,25,.07)}
+.pcard.ex{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.pcard .tag{justify-self:start}
+.st-side{display:grid;gap:16px;align-content:start}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dev{display:grid;gap:8px}
+.keep{display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.keep b{color:var(--ink);font-weight:600}
+.fine{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw) 30px;color:var(--mut);font-size:14px}
+@media(max-width:860px){.st-main{grid-template-columns:minmax(0,1fr)}}
+/* diálogos */
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100% - 24px);background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.22)}
+dialog::backdrop{background:rgba(20,26,23,.35)}
+dialog form,dialog>.dd{display:grid;gap:14px;padding:22px}
+dialog h2{font-size:22px}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
+.quote{font-style:italic;background:var(--bg);padding:10px 14px;border-radius:10px}
+.estbox{border:1.5px dashed var(--clay);border-radius:12px;padding:10px 14px}
+.estbox b{color:var(--clay);font-weight:600}
+.err{background:var(--claybg);border-radius:10px;padding:10px 14px}
+.err b{display:block;color:var(--clay)}
+#imgD,#prevD{width:min(980px,calc(100vw - 20px))}
+.shot{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.shot img{display:block;max-width:none;width:100%}
+.pvo{display:flex;flex-wrap:wrap;gap:4px 16px}
+.pv{border:1px solid var(--line);border-radius:12px;background:#fff;color:#1b2420;padding:clamp(16px,3vw,32px);max-height:52vh;overflow:auto;font-size:16px}
+.pv h1{font-size:26px}
+.pv h2{font-size:17px;color:#23604a;margin-top:18px;margin-bottom:4px}
+.pv p,.pv li{max-width:68ch}
+.pv .m{color:#68716c;font-size:14px;margin-top:6px}
+.pv .who{display:flex;gap:12px;align-items:center}
+.pv ul{padding-left:20px;margin:4px 0}
+.pv .miss{background:#f8ece4;color:#a0522d;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:#1b2420;color:#fff;padding:12px 18px;border-radius:12px;max-width:min(520px,calc(100vw - 24px));opacity:0;pointer-events:none;transition:.25s;z-index:90;font-weight:600;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:759px){
+ .tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;background:var(--paper);border-top:1px solid var(--line);padding:2px 2px calc(2px + env(safe-area-inset-bottom));gap:0}
+ .tabs button{flex:1 1 0;flex-direction:column;gap:2px;font-size:12.5px;padding:4px 2px;min-height:56px;white-space:normal;line-height:1.1;text-align:center}
+ .tabs button[aria-selected=true]{color:var(--green)}
+ .tabs button[aria-selected=true]::after{top:0;bottom:auto;left:28%;right:28%}
+ .tabs .pg{position:absolute;top:3px;left:calc(50% + 12px);font-size:11px;padding:2px 4px}
+ .ib .lb{display:none}
+ .brand span{display:none}
+ .chip{max-width:none;flex:0 1 auto}
+ #app>main{padding-bottom:61px}
+ #v-tree{grid-template-columns:minmax(0,1fr)}
+ .panel{position:fixed;left:0;right:0;bottom:0;width:auto;height:min(72%,640px);z-index:30;border-radius:20px 20px 0 0;border:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.14)}
+ #v-tree.open .wrap{margin-bottom:62vh}
+ .tctl{max-width:calc(100% - 150px)}
+ #z-home .lb2{display:none}
+ .fab{padding:10px 16px}
+ .legend{display:none}
+ .tl>li{grid-template-columns:58px minmax(0,1fr);gap:8px}
+ .tl>li::before{left:64px}
+ .ty{font-size:15px}
+ .lay div{grid-template-columns:minmax(0,1fr);gap:0}
+ #toast{bottom:76px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .f2{grid-template-columns:minmax(0,1fr)}
+ .nbs{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ body{overflow:visible;height:auto}
+ .top,.tour,.shband,.tctl,.fab,.legend,.panel,.tabs,#toast{display:none!important}
+ #app,main,.view,.sbox,.stage{display:block!important;position:static!important;height:auto!important;overflow:visible!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+ <button class="brand" id="h-home" aria-label="Cambiar de proyecto" data-ia="a-home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 22v-5M16 17c0-4-6-3.5-6-7M16 17c0-4 6-3.5 6-7"/></g><circle cx="10" cy="7" r="3.6" fill="currentColor"/><circle cx="22" cy="7" r="3.6" fill="currentColor"/><circle cx="16" cy="25" r="4" fill="#f2c014"/></svg><span>Generaciones</span></button>
+ <button class="chip" id="h-proj"></button>
+ <nav class="tabs" role="tablist" aria-label="Vistas" data-ia="a-views">
+  <button role="tab" id="tb-tree" data-v="tree" aria-controls="v-tree"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="2.5" width="7" height="6" rx="1.5"/><rect x="14" y="2.5" width="7" height="6" rx="1.5"/><rect x="8.5" y="15.5" width="7" height="6" rx="1.5"/><path d="M6.5 8.5v3h11v-3M12 11.5v4"/></svg><span data-i="v-tree">Árbol</span></button>
+  <button role="tab" id="tb-time" data-v="time" aria-controls="v-time"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="13" r="2" fill="currentColor"/><path d="M10 6h10M10 13h7M10 19h9"/></svg><span data-i="v-time">Cronología</span></button>
+  <button role="tab" id="tb-nb" data-v="nb" aria-controls="v-nb"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M5 17a2 2 0 0 1 2-2h12M9 7h6M9 10.5h4"/></svg><span data-i="v-nb">Cuaderno</span><span class="pg" id="pg">0/4</span></button>
+  <button role="tab" id="tb-words" data-v="words" aria-controls="v-words"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="v-words">Palabras y lugares</span></button>
+ </nav>
+ <span class="sp"></span>
+ <button class="ib" id="h-undo" aria-label="Deshacer" data-ia="a-undo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="lb" data-i="undo">Deshacer</span></button>
+ <button class="ib" id="h-lang"></button>
+ <button class="ib" id="h-menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lb" data-i="menu">Menú</span></button>
+</header>
+<div class="shband" id="shband" hidden><span data-i="sh-t"><b>Equipo compartido.</b> Sesión temporal: al cerrar esta pestaña, tu trabajo se borra de este equipo.</span><span class="st" id="sh-st"></span><button class="btn sm" id="sh-dl" data-i="sh-dl">Descargar copia</button></div>
+<div class="tour" id="tour" hidden>
+ <button class="tg" id="tour-tg" aria-expanded="false" aria-controls="tour-list"><span class="tk" data-i="tour-k">Recorrido</span><span class="tn" id="tour-n"></span><span id="tour-cur"></span></button>
+ <button class="btn sm pri" id="tour-go" data-i="tour-go">Ir ahí</button>
+ <button class="x" id="tour-x" aria-label="Ocultar el recorrido" data-ia="a-tourx">×</button>
+ <ol id="tour-list" hidden></ol>
+</div>
+<main>
+ <section class="view" id="v-tree" role="tabpanel" aria-labelledby="tb-tree">
+  <div class="sbox">
+   <div class="stage" id="stage"><div class="wrap" id="wrap"><div class="plane" id="plane"></div></div></div>
+   <div class="legend" aria-hidden="true"><i></i><span data-i="lg-p">Madre, padre o progenitor</span><i class="c"></i><span data-i="lg-c">Cuidado</span></div>
+   <div class="tctl">
+    <div class="zg"><button id="z-out" aria-label="Alejar" data-ia="a-zout">−</button><button id="z-fit" class="zv" aria-label="Ajustar el árbol a la pantalla" data-ia="a-zfit"><span id="z-val">100%</span></button><button id="z-in" aria-label="Acercar" data-ia="a-zin">+</button></div>
+    <button class="btn" id="z-home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg><span class="lb2" id="z-home-t"></span></button>
+   </div>
+   <button class="btn pri fab" id="add"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i="add">Añadir persona</span></button>
+  </div>
+  <aside class="panel" id="panel" hidden aria-labelledby="pn-name"></aside>
+ </section>
+ <section class="view doc" id="v-time" role="tabpanel" aria-labelledby="tb-time" hidden><div class="inner">
+  <h1 data-i="tl-h">Cronología</h1>
+  <p class="lead" data-i="tl-p">Las vidas de la familia y los hechos históricos en la misma línea. Distingue lo que alguien recuerda, lo que se estima a partir de ese recuerdo y lo que se sabe por otras fuentes.</p>
+  <div id="tl-prompt"></div>
+  <div class="tlbar"><label class="f"><span data-i="tl-f">Mostrar</span><select id="tl-who"></select></label>
+   <ul class="lgd" aria-label="Tipos de dato" data-ia="a-kinds"><li class="k-mem" data-i="k-mem">Recuerdo</li><li class="k-est" data-i="k-est">Estimación</li><li class="k-hist" data-i="k-hist">Hecho histórico</li><li class="k-fam" data-i="k-fam">Dato de la ficha</li></ul></div>
+  <ol class="tl" id="tl"></ol>
+ </div></section>
+ <section class="view doc" id="v-nb" role="tabpanel" aria-labelledby="tb-nb" hidden><div class="inner">
+  <h1 data-i="nb-h">Cuaderno de investigación</h1>
+  <p class="lead" data-i="nb-p">Aquí recoges lo que descubres y cómo lo sabes. El progreso depende de tu trabajo, no de cuánta familia conoces: puedes terminar aunque no sepas nada de tus bisabuelos o toda tu familia sea del mismo lugar.</p>
+  <ol class="steps" id="nb-steps"></ol>
+  <div id="nb" style="display:grid;gap:16px"></div>
+ </div></section>
+ <section class="view doc" id="v-words" role="tabpanel" aria-labelledby="tb-words" hidden><div class="inner">
+  <h1 data-i="w-h">Palabras de familia</h1>
+  <p class="lead" data-i="w-p">Cómo se llama cada vínculo, con los nombres de tu propio árbol, en castellano y en euskera.</p>
+  <div class="wgrid" id="words"></div>
+  <p class="note" data-i="w-note"><b>¿Sabías que…?</b> En euskera, la palabra para hermana o hermano depende de quién habla: entre chicas se dice <i>ahizpa</i>; una chica llama <i>neba</i> a su hermano; un chico llama <i>arreba</i> a su hermana; y entre chicos se dice <i>anaia</i>.</p>
+  <h2 data-i="pl-h">Lugares</h2>
+  <p data-i="pl-p">De dónde viene cada persona y dónde pasaron cosas. Un lugar sin precisar también es un dato: anótalo tal como lo cuentan.</p>
+  <div class="bars" id="places"></div>
+  <p class="note" data-i="pl-note">Si toda tu familia es del mismo lugar, también es un hallazgo: ¿desde cuándo vive allí? ¿Qué ha cambiado en ese lugar a lo largo de su vida?</p>
+ </div></section>
+</main>
+</div>
+
+<div class="menu" id="menu" hidden aria-label="Menú" data-ia="a-menu">
+ <button id="m-save"><span data-i="m-save">Guardar para continuar</span><small data-i="m-saves">Descarga una copia de tu trabajo (.json)</small></button>
+ <button id="m-open"><span data-i="m-open">Abrir una copia</span></button>
+ <button id="m-img"><span data-i="m-img">Ver el árbol como imagen</span><small data-i="m-imgs">Para guardar, imprimir o pegar en un documento</small></button>
+ <hr>
+ <div class="mlab" data-i="m-lv">Nivel</div>
+ <div class="mlv" id="m-lv"><button data-lv="12" data-i="lv12">1.º y 2.º ESO</button><button data-lv="34" data-i="lv34">3.º y 4.º ESO</button><button data-lv="b" data-i="lvb">Bachillerato</button><button data-lv="pro" data-i="lvpro">Profesional</button></div>
+ <button id="m-priv"><span data-i="m-priv">Privacidad</span><small id="m-dev"></small></button>
+ <button id="m-tour"><span data-i="m-tour">Mostrar el recorrido guiado</span></button>
+ <button id="m-proj"><span data-i="m-proj">Cambiar de proyecto</span></button>
+ <hr>
+ <button id="m-reset" class="dan"><span id="m-reset-t"></span></button>
+</div>
+
+<div class="start" id="start" hidden>
+ <div class="st-top"><span class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 22v-5M16 17c0-4-6-3.5-6-7M16 17c0-4 6-3.5 6-7"/></g><circle cx="10" cy="7" r="3.6" fill="currentColor"/><circle cx="22" cy="7" r="3.6" fill="currentColor"/><circle cx="16" cy="25" r="4" fill="#f2c014"/></svg>Generaciones</span><button class="btn sm" id="st-lang"></button></div>
+ <svg class="st-art" viewBox="0 0 1100 150" aria-hidden="true"><g fill="none" stroke="#a9c2b5" stroke-width="1.6" stroke-linecap="round"><path d="M550 118V96M550 96c0-18-170-12-170-34M550 96c0-18 170-12 170-34M380 62c0-16-85-10-85-26M380 62c0-16 85-10 85-26M720 62c0-16-85-10-85-26M720 62c0-16 85-10 85-26"/><path d="M380 62H230M720 62H870" stroke-dasharray="2 5"/></g><g fill="#e8f1ec" stroke="#cfe0d6"><rect x="250" y="10" width="90" height="28" rx="14"/><rect x="420" y="10" width="90" height="28" rx="14"/><rect x="590" y="10" width="90" height="28" rx="14"/><rect x="760" y="10" width="90" height="28" rx="14"/><rect x="325" y="62" width="110" height="32" rx="16"/><rect x="665" y="62" width="110" height="32" rx="16"/><rect x="150" y="62" width="80" height="32" rx="16" stroke-dasharray="3 4" fill="none"/><rect x="870" y="62" width="80" height="32" rx="16" stroke-dasharray="3 4" fill="none"/></g><rect x="490" y="112" width="120" height="34" rx="17" fill="#fff6d1" stroke="#f2c014" stroke-width="2"/><g fill="#a9c2b5"><circle cx="266" cy="24" r="8"/><circle cx="436" cy="24" r="8"/><circle cx="606" cy="24" r="8"/><circle cx="776" cy="24" r="8"/><circle cx="343" cy="78" r="9"/><circle cx="683" cy="78" r="9"/></g><circle cx="510" cy="129" r="10" fill="#f2c014"/></svg>
+ <div class="st-main">
+  <div class="st-txt">
+   <h1 data-i="st-h">De tu árbol a una pregunta de historia</h1>
+   <p class="lead" data-i="st-p">Construye tu árbol, recoge testimonios y explica en tu cuaderno lo que descubres y cómo lo sabes.</p>
+   <div class="pcards">
+    <button class="pcard ex" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Lucía</b><span data-i="st-exs">Investiga a Rosario, su abuela, en cinco pasos. Puedes probar sin miedo: es una familia inventada.</span></button>
+    <button class="pcard" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
+    <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Generaciones o de «Mi árbol de familia».</span></button>
+   </div>
+  </div>
+  <div class="st-side">
+   <fieldset class="opt"><legend data-i="st-dev">Tu privacidad</legend><div class="dev" id="st-devs"></div></fieldset>
+   <fieldset class="opt"><legend data-i="st-lv">Tu nivel</legend><div class="seg" id="st-lvs"></div><p class="hint" data-i="st-lvh">Cambia la pregunta, la ayuda y las preguntas de entrevista. Puedes cambiarlo cuando quieras.</p></fieldset>
+  </div>
+ </div>
+ <p class="fine" data-i="st-fine">Prototipo con datos ficticios. Sin cuentas ni registro: tu trabajo no sale de este navegador.</p>
+</div>
+
+<dialog id="addD" aria-labelledby="ad-h"><form id="ad-form" novalidate>
+ <h2 id="ad-h" data-i="ad-h">Añadir persona</h2>
+ <label class="f"><span data-i="ad-anchor">¿Con quién está relacionada?</span><select id="ad-anchor"></select></label>
+ <fieldset id="ad-types"><legend data-i="ad-type">Es su…</legend>
+  <label class="rad"><input type="radio" name="ad-t" value="parent" checked><span><b data-i="ty-parent">Madre, padre o progenitor</b></span></label>
+  <label class="rad"><input type="radio" name="ad-t" value="care"><span><b data-i="ty-care">Referente de cuidado</b><small data-i="ty-cares">Alguien que le cuida o le cuidó: abuela, tutor, vecina, familia de acogida…</small></span></label>
+  <label class="rad"><input type="radio" name="ad-t" value="sib"><span><b data-i="ty-sib">Hermana o hermano</b></span></label>
+  <label class="rad"><input type="radio" name="ad-t" value="partner"><span><b data-i="ty-partner">Pareja</b></span></label>
+  <label class="rad"><input type="radio" name="ad-t" value="child"><span><b data-i="ty-child">Hija o hijo</b></span></label>
+ </fieldset>
+ <div class="seg"><label><input type="radio" name="ad-m" value="new" checked><span data-i="ad-new">Persona nueva</span></label><label><input type="radio" name="ad-m" value="old"><span data-i="ad-old">Ya está en el árbol</span></label></div>
+ <div id="ad-newf" style="display:grid;gap:10px">
+  <div class="f2"><label class="f"><span data-i="f-name">Nombre</span><input type="text" id="ad-name" autocomplete="off"></label><label class="f"><span data-i="f-nick">Apodo o cómo le llamáis</span><input type="text" id="ad-nick" autocomplete="off"></label></div>
+  <div class="f2"><label class="f"><span data-i="f-by">Año de nacimiento</span><input type="number" id="ad-by" inputmode="numeric" min="1800" max="2100"></label><label class="f"><span data-i="f-bq">¿Es seguro?</span><select id="ad-bq"><option value="exact" data-i="q-exact">Sí, es exacto</option><option value="approx" data-i="q-approx">Aproximado</option><option value="unknown" data-i="q-unknown">No lo sabemos</option></select></label></div>
+  <label class="f"><span data-i="f-g">Palabra para nombrarle</span><select id="ad-g"><option value="f" data-i="g-f">Femenina (abuela, tía…)</option><option value="m" data-i="g-m">Masculina (abuelo, tío…)</option><option value="x" data-i="g-x">Sin especificar</option></select></label>
+ </div>
+ <label class="f" id="ad-oldf" hidden><span data-i="ad-who">¿Quién?</span><select id="ad-other"></select></label>
+ <div id="ad-extra" style="display:grid;gap:2px"></div>
+ <p class="err" id="ad-err" role="alert" hidden></p>
+ <p class="hint" data-i="ad-hint">No hace falta saberlo todo: puedes dejar huecos y completarlos cuando lo averigües.</p>
+ <div class="act"><button type="button" class="btn" id="ad-cancel" data-i="cancel">Cancelar</button><button type="submit" class="btn pri" data-i="ad-ok">Añadir al árbol</button></div>
+</form></dialog>
+
+<dialog id="evD" aria-labelledby="ev-h"><form id="ev-form" novalidate>
+ <h2 id="ev-h" data-i="ev-h">Situar un momento en la cronología</h2>
+ <p class="relline" id="ev-who"></p>
+ <label class="f"><span data-i="ev-src">¿De dónde sale el dato?</span><select id="ev-src"></select></label>
+ <div class="quote" id="ev-quote" hidden></div>
+ <label class="f"><span data-i="ev-what">¿Qué pasó?</span><input type="text" id="ev-what" autocomplete="off" placeholder="Por ejemplo: se muda para trabajar" data-ip="ev-whatp"></label>
+ <fieldset><legend data-i="ev-mk">¿Qué se recuerda de la fecha?</legend>
+  <div class="seg"><label><input type="radio" name="ev-mk" value="age" checked><span data-i="mk-age">Una edad</span></label><label><input type="radio" name="ev-mk" value="year"><span data-i="mk-year">Un año</span></label><label><input type="radio" name="ev-mk" value="none"><span data-i="mk-none">No se recuerda</span></label></div>
+  <label class="f" id="ev-nl"><span id="ev-nlt"></span><input type="number" id="ev-n" inputmode="numeric" min="0" max="2100"></label>
+ </fieldset>
+ <div class="estbox" id="ev-est" aria-live="polite"></div>
+ <label class="f"><span data-i="ev-place">Lugar, tal como se cuenta</span><input type="text" id="ev-place" autocomplete="off" placeholder="Por ejemplo: al norte" data-ip="ev-placep"></label>
+ <label class="chk"><input type="checkbox" id="ev-pu"><span data-i="ev-pu">No sabemos la localidad exacta</span></label>
+ <button type="button" class="btn q" id="ev-sim" hidden><span data-i="ev-sim">Rellenar con lo que dice el testimonio</span><span class="tag" data-i="simTag">Simulado</span></button>
+ <div class="act"><button type="button" class="btn" id="ev-cancel" data-i="cancel">Cancelar</button><button type="submit" class="btn pri" data-i="ev-ok">Situar en la cronología</button></div>
+</form></dialog>
+
+<dialog id="openD" aria-labelledby="op-h"><div class="dd">
+ <h2 id="op-h" data-i="op-h">Abrir una copia</h2>
+ <p data-i="op-p">Elige el archivo .json que descargaste con «Guardar para continuar» o pega aquí su contenido.</p>
+ <p class="note" id="op-warn" hidden data-i="op-warn">Se abrirá como «Mi árbol» y sustituirá al árbol propio que tienes en este equipo. Si quieres conservarlo, descarga antes una copia.</p>
+ <label class="f"><span data-i="op-file">Archivo</span><input type="file" id="op-file" accept=".json,application/json,text/plain"></label>
+ <label class="f"><span data-i="op-paste">O pega el contenido</span><textarea id="op-text" spellcheck="false"></textarea></label>
+ <div class="err" id="op-err" role="alert" hidden></div>
+ <div class="act"><button type="button" class="btn q" id="op-bad"><span data-i="op-bad">Probar con un archivo dañado</span><span class="tag" data-i="simTag">Simulado</span></button><span class="sp"></span><button type="button" class="btn" id="op-cancel" data-i="cancel">Cancelar</button><button type="button" class="btn pri" id="op-go" data-i="op-go">Abrir</button></div>
+</div></dialog>
+
+<dialog id="imgD" aria-labelledby="im-h"><div class="dd">
+ <h2 id="im-h" data-i="im-h">El árbol como imagen</h2>
+ <div class="pvo"><label class="chk"><input type="checkbox" id="im-ph" checked><span data-i="im-ph">Incluir las fotos</span></label><label class="chk"><input type="checkbox" id="im-nm"><span data-i="im-nm">Ocultar los nombres</span></label></div>
+ <div class="shot"><img id="im-img" alt="Árbol de familia" data-ia="a-img"></div>
+ <p class="hint" data-i="im-hint">También puedes guardar la imagen con el botón derecho o manteniéndola pulsada.</p>
+ <div class="act"><button type="button" class="btn" id="im-copy" data-i="copyImg">Copiar imagen</button><button type="button" class="btn" id="im-print" data-i="print">Imprimir</button><button type="button" class="btn pri" id="im-save" data-i="im-save">Descargar imagen</button><button type="button" class="btn" id="im-close" data-i="close">Cerrar</button></div>
+</div></dialog>
+
+<dialog id="prevD" aria-labelledby="pv-h"><div class="dd">
+ <h2 id="pv-h" data-i="pv-h">Vista previa de la entrega</h2>
+ <p data-i="pv-p">Así la verá quien la reciba. Antes de compartirla, decide qué datos personales quieres ocultar.</p>
+ <div class="pvo"><label class="chk"><input type="checkbox" id="pv-nm" checked><span data-i="pv-nm">Ocultar nombres</span></label><label class="chk"><input type="checkbox" id="pv-ph" checked><span data-i="pv-ph">Ocultar fotos</span></label><label class="chk"><input type="checkbox" id="pv-ts" checked><span data-i="pv-ts">Ocultar testimonios</span></label></div>
+ <div class="pv" id="pv"></div>
+ <p class="hint" data-i="pv-hint">Ocultar los nombres cambia los nombres de tu árbol por el parentesco. Revisa también lo que has escrito: puede haber otros datos personales.</p>
+ <div class="act"><button type="button" class="btn" id="pv-copy" data-i="pv-copy">Copiar texto</button><button type="button" class="btn" id="pv-print" data-i="print">Imprimir</button><button type="button" class="btn" id="pv-dl" data-i="pv-dl">Descargar entrega</button><button type="button" class="btn pri" id="pv-send"><span data-i="pv-send">Entregar al profesorado</span><span class="tag" data-i="simTag">Simulado</span></button><button type="button" class="btn" id="pv-close" data-i="close">Cerrar</button></div>
+</div></dialog>
+
+<dialog id="privD" aria-labelledby="pr-h"><div class="dd">
+ <h2 id="pr-h" data-i="pr-h">Privacidad</h2>
+ <p data-i="pr-p">Generaciones no tiene cuentas y no envía nada: tu trabajo se queda en el navegador de tu equipo.</p>
+ <div class="dev" id="pr-devs"></div>
+ <div class="act"><button type="button" class="btn" id="pr-dl" data-i="sh-dl">Descargar copia</button><button type="button" class="btn pri" id="pr-close" data-i="close">Cerrar</button></div>
+</div></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isTop=(()=>{try{return window.self===window.top}catch(e){return false}})();
+const mq=matchMedia('(max-width:759px)');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CW=184,CH=76,GX=22,GY=58,SW=CW+GX,RH=CH+GY,PAD=36;
+let lang='es';
+const tx=v=>v&&typeof v==='object'?(v[lang]??v.es??''):(v??'');
+const L2=p=>p[lang==='es'?0:1];
+
+/* ---------- textos ---------- */
+const HES={};
+const HEU={
+'a-home':'Proiektuz aldatu','a-views':'Ikuspegiak','v-tree':'Zuhaitza','v-time':'Kronologia','v-nb':'Koadernoa','v-words':'Hitzak eta tokiak',
+'a-undo':'Desegin','undo':'Desegin','menu':'Menua','a-menu':'Menua',
+'sh-t':'<b>Ekipo partekatua.</b> Behin-behineko saioa: fitxa hau ixtean, zure lana ekipo honetatik ezabatzen da.','sh-dl':'Deskargatu kopia',
+'tour-k':'Ibilbidea','tour-go':'Joan hara','a-tourx':'Ezkutatu ibilbidea',
+'lg-p':'Ama, aita edo gurasoa','lg-c':'Zaintza','a-zout':'Urrundu','a-zfit':'Egokitu zuhaitza pantailara','a-zin':'Hurbildu','add':'Gehitu pertsona',
+'tl-h':'Kronologia','tl-p':'Familiako bizitzak eta gertaera historikoak lerro berean. Bereizi norbaitek gogoratzen duena, oroitzapen horretatik abiatuta kalkulatzen dena eta beste iturri batzuei esker dakiguna.',
+'tl-f':'Erakutsi','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
+'nb-h':'Ikerketa-koadernoa','nb-p':'Hemen jasotzen duzu zer aurkitzen duzun eta nola dakizun. Aurrerapena zure lanaren araberakoa da, ez ezagutzen duzun familia kopuruaren araberakoa: amaitu dezakezu birraitona-birramonei buruz ezer ez jakin arren, edo zure familia osoa toki berekoa izan arren.',
+'w-h':'Familiako hitzak','w-p':'Lotura bakoitzaren izena, zure zuhaitzeko izenekin, euskaraz eta gaztelaniaz.',
+'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arreben izena nork hitz egiten duen araberakoa da: nesken artean <i>ahizpa</i> esaten da; neska batek <i>neba</i> deitzen dio bere anaiari; mutil batek <i>arreba</i> bere ahizpari; eta mutilen artean <i>anaia</i>.',
+'pl-h':'Tokiak','pl-p':'Pertsona bakoitza nondik datorren eta non gertatu ziren gauzak. Zehaztu gabeko toki bat ere datu bat da: idatzi kontatzen duten bezala.',
+'pl-note':'Zure familia osoa toki berekoa bada, hori ere aurkikuntza bat da: noiztik bizi da han? Zer aldatu da toki horretan bere bizitzan zehar?',
+'m-save':'Gorde jarraitzeko','m-saves':'Deskargatu zure lanaren kopia bat (.json)','m-open':'Ireki kopia bat','m-img':'Ikusi zuhaitza irudi gisa','m-imgs':'Gordetzeko, inprimatzeko edo dokumentu batean itsasteko',
+'m-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
+'st-h':'Zure zuhaitzetik historiako galdera batera','st-p':'Eraiki zure zuhaitza, jaso testigantzak eta azaldu zure koadernoan zer aurkitzen duzun eta nola dakizun.',
+'exTag':'Adibide fikziozkoa','st-ex':'Arakatu Lucíaren familia','st-exs':'Ikertu Rosario, haren amona, bost urratsetan. Lasai probatu dezakezu: asmatutako familia bat da.',
+'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Generaciones-ekoa edo «Nire familia-zuhaitza»-koa.',
+'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Galdera, laguntza eta elkarrizketako galderak aldatzen ditu. Nahi duzunean alda dezakezu.',
+'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe: zure lana ez da nabigatzaile honetatik ateratzen.',
+'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama, aita edo gurasoa','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Ahizpa, arreba, neba edo anaia','ty-partner':'Bikotekidea','ty-child':'Alaba edo semea',
+'ad-new':'Pertsona berria','ad-old':'Zuhaitzean dago jada','f-name':'Izena','f-nick':'Ezizena edo nola deitzen diozuen','f-by':'Jaiotze-urtea','f-bq':'Ziurra da?','q-exact':'Bai, zehatza da','q-approx':'Gutxi gorabeherakoa','q-unknown':'Ez dakigu',
+'f-g':'Nola izendatu','g-f':'Emakumezkoa (amona, izeba…)','g-m':'Gizonezkoa (aitona, osaba…)','g-x':'Zehaztu gabe','ad-who':'Nor?','ad-hint':'Ez da dena jakin behar: hutsuneak utz ditzakezu eta jakitean bete.','cancel':'Utzi','ad-ok':'Gehitu zuhaitzera',
+'ev-h':'Kokatu une bat kronologian','ev-src':'Nondik dator datua?','ev-what':'Zer gertatu zen?','ev-whatp':'Adibidez: lanera joaten da beste toki batera','ev-mk':'Zer gogoratzen da datari buruz?','mk-age':'Adin bat','mk-year':'Urte bat','mk-none':'Ez da gogoratzen',
+'ev-place':'Tokia, kontatzen den bezala','ev-placep':'Adibidez: iparraldera','ev-pu':'Ez dakigu herri edo hiri zehatza','ev-sim':'Bete testigantzak dioenarekin','simTag':'Simulatua','ev-ok':'Kokatu kronologian',
+'op-h':'Ireki kopia bat','op-p':'Aukeratu «Gorde jarraitzeko» botoiarekin deskargatu zenuen .json fitxategia, edo itsatsi hemen bere edukia.','op-warn':'«Nire zuhaitza» gisa irekiko da, eta ekipo honetan duzun zuhaitz propioa ordezkatuko du. Gorde nahi baduzu, deskargatu kopia bat lehenago.',
+'op-file':'Fitxategia','op-paste':'Edo itsatsi edukia','op-bad':'Probatu fitxategi hondatu batekin','op-go':'Ireki',
+'im-h':'Zuhaitza irudi gisa','im-ph':'Sartu argazkiak','im-nm':'Ezkutatu izenak','a-img':'Familia-zuhaitza','im-hint':'Irudia saguaren eskuineko botoiarekin edo sakatuta mantenduz ere gorde dezakezu.','copyImg':'Kopiatu irudia','print':'Inprimatu','im-save':'Deskargatu irudia','close':'Itxi',
+'pv-h':'Entregaren aurrebista','pv-p':'Hala ikusiko du jasotzen duenak. Partekatu aurretik, erabaki zer datu pertsonal ezkutatu nahi dituzun.','pv-nm':'Ezkutatu izenak','pv-ph':'Ezkutatu argazkiak','pv-ts':'Ezkutatu testigantzak',
+'pv-hint':'Izenak ezkutatzean, zure zuhaitzeko izenen ordez ahaidetasuna agertzen da. Berrikusi idatzi duzuna ere: beste datu pertsonal batzuk egon daitezke.','pv-copy':'Kopiatu testua','pv-dl':'Deskargatu entrega','pv-send':'Irakasleari entregatu',
+'pr-h':'Pribatutasuna','pr-p':'Generaciones-ek ez du konturik eta ez du ezer bidaltzen: zure lana zure ekipoko nabigatzailean geratzen da.'
+};
+const D={
+me:['Yo','Ni'],noname:['Sin nombre','Izenik gabe'],refPerson:['Persona de referencia del árbol','Zuhaitzaren erreferentziazko pertsona'],
+pendShort:['Testimonio pendiente','Testigantza zain'],projEx:['Ejemplo · Familia de Lucía','Adibidea · Lucíaren familia'],projEx2:['Ejemplo ficticio','Adibidea'],projOwn:['Mi árbol','Nire zuhaitza'],
+langBtn:['EU','ES'],langAria:['Ver en euskera','Ikusi gaztelaniaz'],langLong:['Euskaraz','En castellano'],
+backTo:[n=>`Volver a ${n}`,n=>`Itzuli: ${n}`],ghostAdd:['Añadir madre, padre o quien te cuida','Gehitu ama, aita edo zu zaintzen zaituena'],
+ownNew:['Crear mi árbol','Sortu nire zuhaitza'],ownNewS:['Tu familia, tal como es. Empieza por quien conoces y añade ramas a medida que las descubras.','Zure familia, den bezalakoa. Hasi ezagutzen duzunarekin eta gehitu adarrak aurkitu ahala.'],
+ownCont:['Continuar mi árbol','Jarraitu nire zuhaitzarekin'],ownContS:[(n,p)=>`${n} personas · cuaderno ${p} de 4`,(n,p)=>`${n} pertsona · koadernoa: ${p}/4`],
+resetOwn:['Empezar mi árbol de cero','Hasi nire zuhaitza hutsetik'],resetEx:['Reiniciar el ejemplo','Berrabiarazi adibidea'],sure:['Pulsa otra vez para confirmar','Sakatu berriro baieztatzeko'],
+privS:['Qué se guarda y qué podría perderse','Zer gordetzen den eta zer gal litekeen'],devP:['Equipo personal','Ekipo pertsonala'],devPs:['Tu ordenador, tablet o móvil.','Zure ordenagailua, tableta edo mugikorra.'],
+devPk:['<b>Se conserva:</b> tu árbol y tu cuaderno, en este navegador. Nadie más lo ve.','<b>Gordetzen da:</b> zure zuhaitza eta koadernoa, nabigatzaile honetan. Beste inork ez du ikusten.'],
+devPl:['<b>Podría perderse:</b> si borras los datos del navegador, usas el modo privado o cambias de equipo. Descarga una copia de vez en cuando.','<b>Gal liteke:</b> nabigatzaileko datuak ezabatzen badituzu, modu pribatua erabiltzen baduzu edo ekipoz aldatzen bazara. Deskargatu kopia bat noizean behin.'],
+devS:['Equipo compartido','Ekipo partekatua'],devSs:['Un ordenador del aula o de la biblioteca.','Ikasgelako edo liburutegiko ordenagailu bat.'],
+devSk:['<b>Se conserva:</b> solo mientras esta pestaña siga abierta. Al cerrarla se borra, para que la siguiente persona no vea tu familia.','<b>Gordetzen da:</b> fitxa hau irekita dagoen bitartean bakarrik. Ixtean ezabatu egiten da, hurrengo pertsonak zure familia ikus ez dezan.'],
+devSl:['<b>Podría perderse:</b> todo lo que no descargues. Antes de salir, pulsa «Descargar copia».','<b>Gal liteke:</b> deskargatzen ez duzun guztia. Irten aurretik, sakatu «Deskargatu kopia».'],
+devMoved:['Hecho. Lo que tenías guardado se ha movido a la sesión temporal.','Eginda. Gordeta zenuena behin-behineko saiora eraman da.'],devToP:['Ahora se guarda en este navegador.','Orain nabigatzaile honetan gordetzen da.'],
+shDirty:['Hay cambios sin descargar.','Deskargatu gabeko aldaketak daude.'],shClean:['Copia descargada.','Kopia deskargatuta.'],
+saved:['Guardado en este navegador. Para seguir en otro equipo, descarga una copia desde el menú.','Nabigatzaile honetan gordeta. Beste ekipo batean jarraitzeko, deskargatu kopia bat menutik.'],
+noStore:['Este navegador no deja guardar. Descarga una copia para no perder el trabajo.','Nabigatzaile honek ez du gordetzen uzten. Deskargatu kopia bat lana ez galtzeko.'],
+noSave:['No se puede descargar desde aquí. Usa «Copiar» o abre la página en su propia pestaña.','Ezin da hemendik deskargatu. Erabili «Kopiatu» edo ireki orria bere fitxan.'],
+copied:['Copiado.','Kopiatuta.'],noCopy:['No se ha podido copiar.','Ezin izan da kopiatu.'],undone:['Deshecho.','Desegina.'],
+tour:[['Elige un proyecto','Ya estás en la familia de Lucía, un ejemplo inventado.'],['Conoce a Rosario','Selecciónala en el árbol: relación con Lucía, nacimiento, oficio e historia.'],['Recoge un testimonio','Responde la pregunta pendiente y anota quién lo cuenta y cuándo.'],['Sitúa la mudanza','Separa el recuerdo («a los 16 años»), la estimación y los hechos históricos.'],['Prepara la entrega','Conclusión, fuente y duda abierta. Revisa la vista previa antes de compartir.']],
+tourEu:[['Aukeratu proiektu bat','Lucíaren familian zaude jada, asmatutako adibide batean.'],['Ezagutu Rosario','Hautatu zuhaitzean: Lucíarekin duen lotura, jaiotza, lanbidea eta historia.'],['Jaso testigantza bat','Erantzun zain dagoen galdera eta idatzi nork kontatzen duen eta noiz.'],['Kokatu lekualdatzea','Bereizi oroitzapena («16 urterekin»), kalkulua eta gertaera historikoak.'],['Prestatu entrega','Ondorioa, iturria eta zalantza irekia. Berrikusi aurrebista partekatu aurretik.']],
+tourN:[(i)=>`Paso ${i} de 5:`,(i)=>`${i}. urratsa (5etik):`],tourDone:['Recorrido completado. Puedes seguir explorando o crear tu árbol.','Ibilbidea osatuta. Arakatzen jarraitu edo zure zuhaitza sor dezakezu.'],
+ficha:['Ficha','Fitxa'],close:['Cerrar','Itxi'],born:['Nacimiento','Jaiotza'],died:['Fallecimiento','Heriotza'],place:['Lugar de nacimiento','Jaioterria'],job:['Oficio','Lanbidea'],story:['Historia','Historia'],nick:['Apodo','Ezizena'],
+qx:['exacto','zehatza'],qa:['aproximado','gutxi gorabehera'],qu:['desconocido','ezezaguna'],unk:['No lo sabemos','Ez dakigu'],none:['—','—'],
+edit:['Editar','Editatu'],answer:['Responder','Erantzun'],editData:['Editar datos','Editatu datuak'],save:['Guardar','Gorde'],cancel:['Cancelar','Utzi'],photoAdd:['Añadir foto','Gehitu argazkia'],photoCh:['Cambiar foto','Aldatu argazkia'],photoRm:['Quitar foto','Kendu argazkia'],
+photoAria:[n=>`Foto de ${n}. Pulsa para cambiarla`,n=>`${n}: argazkia. Sakatu aldatzeko`],
+fDied:['Año de fallecimiento','Heriotza-urtea'],fDq:['Fallecimiento','Heriotza'],dqNo:['No ha fallecido o no consta','Ez da hil edo ez dago jasota'],fPlace:['Lugar de nacimiento','Jaioterria'],fJob:['Oficio o a qué se dedica','Lanbidea edo zertan aritzen den'],fStory:['Historia o recuerdos','Historia edo oroitzapenak'],
+tests:['Testimonios','Testigantzak'],testNew:['Nueva pregunta de entrevista','Elkarrizketako galdera berria'],testQ:['Pregunta','Galdera'],testA:['Respuesta','Erantzuna'],testAh:['Escribe lo que te contaron, con sus palabras si puedes.','Idatzi kontatu zizutena, ahal baduzu bere hitzekin.'],
+testFrom:['¿Quién lo cuenta?','Nork kontatzen du?'],testOther:['Otra persona','Beste pertsona bat'],testOtherN:['Nombre de esa persona','Pertsona horren izena'],testWhen:['¿Cuándo se recogió?','Noiz jaso zen?'],
+sugQ:['Preguntas sugeridas para tu nivel','Zure mailarako galdera iradokiak'],pending:['Pendiente: falta la respuesta','Zain: erantzuna falta da'],pendFrom:['Falta anotar quién lo cuenta o cuándo','Falta da nork kontatzen duen edo noiz idaztea'],
+saveTest:['Guardar testimonio','Gorde testigantza'],simAns:['Rellenar con la respuesta de ejemplo','Bete adibideko erantzunarekin'],
+toldBy:[(w,d)=>`Lo cuenta ${w}${d?` · recogido el ${d}`:''}`,(w,d)=>`Kontatzailea: ${w}${d?` · jasoa: ${d}`:''}`],
+situar:['Situar en la cronología','Kokatu kronologian'],evs:['Momentos de su vida','Bere bizitzako uneak'],evAdd:['Situar un momento','Kokatu une bat'],evNone:['Todavía no hay momentos situados en la cronología.','Oraindik ez dago unerik kronologian kokatuta.'],
+links:['Vínculos','Loturak'],linkAdd:['Añadir vínculo con alguien del árbol','Gehitu lotura zuhaitzeko norbaitekin'],addRel:[n=>`Añadir familiar de ${n}`,n=>`Gehitu ${n}(r)en senide bat`],
+del:['Eliminar persona','Ezabatu pertsona'],delT:['Eliminar','Ezabatu'],delEgo:['La persona de referencia no se puede eliminar.','Erreferentziazko pertsona ezin da ezabatu.'],
+delBlock:[n=>`Antes hay que eliminar o volver a vincular a: ${n}.`,n=>`Lehenik ezabatu edo lotu berriro: ${n}.`],linkBlock:['Si quitas este vínculo, alguien quedaría fuera del árbol.','Lotura hau kentzen baduzu, norbait zuhaitzetik kanpo geratuko litzateke.'],
+needName:['Escribe un nombre o un apodo.','Idatzi izen bat edo ezizen bat.'],needOther:['Elige a una persona.','Aukeratu pertsona bat.'],dupLink:['Ese vínculo ya existe.','Lotura hori badago jada.'],
+alsoChild:[n=>`También es hija o hijo de ${n}`,n=>`${n}(r)en alaba edo semea ere bada`],shareP:[n=>`Comparte madre o padre: ${n}`,n=>`Guraso bera du: ${n}`],
+lk_parent:[n=>`Madre, padre o progenitor de ${n}`,n=>`${n}: haren gurasoa`],lk_child:[n=>`Hija o hijo de ${n}`,n=>`${n}: haren seme-alaba`],lk_care:[n=>`Cuida o cuidó de ${n}`,n=>`${n} zaintzen du edo zaindu zuen`],lk_cared:[n=>`Le cuida o le cuidó ${n}`,n=>`${n}: zaintzailea`],lk_partner:[n=>`Pareja de ${n}`,n=>`${n}: bikotekidea`],lk_sib:[n=>`Hermana o hermano de ${n}`,n=>`${n}: anai-arreba`],
+rmLink:['Quitar vínculo','Kendu lotura'],
+evWho:[n=>`Persona: ${n}`,n=>`Pertsona: ${n}`],srcNone:['Otra fuente o no lo sé','Beste iturri bat edo ez dakit'],
+nlAge:['¿Cuántos años tenía?','Zenbat urte zituen?'],nlYear:['¿Qué año?','Zein urte?'],
+memAge:[n=>`a los ${n} años`,n=>`${n} urterekin`],memYear:[n=>`en ${n}`,n=>`${n}. urtean`],memNone:['no se recuerda la fecha','ez da data gogoratzen'],
+estAbout:[y=>`hacia ${y}`,y=>`${y} inguruan`],estRange:[(a,b)=>`entre ${a} y ${b}`,(a,b)=>`${a} eta ${b} artean`],
+estHowAge:[(b,n,y,y2)=>`${b} + ${n} = ${y}. Puede ser ${y} o ${y2}, según el mes de su cumpleaños.`,(b,n,y,y2)=>`${b} + ${n} = ${y}. ${y} edo ${y2} izan daiteke, urtebetetzearen hilabetearen arabera.`],
+estHowApx:[(b,n,y)=>`Nació hacia ${b} (fecha aproximada), así que solo podemos decir que fue hacia ${y}.`,(b,n,y)=>`${b} inguruan jaio zen (gutxi gorabeherako data); beraz, ${y} inguruan izan zela bakarrik esan dezakegu.`],
+estNoBorn:['No se puede estimar: falta su año de nacimiento.','Ezin da kalkulatu: jaiotze-urtea falta da.'],estYear:['El año lo da el propio recuerdo: sigue siendo un recuerdo, conviene comprobarlo.','Urtea oroitzapenak berak ematen du: oroitzapena da oraindik, egiaztatzea komeni da.'],estNone:['Sin fecha: aparecerá al final de la cronología.','Datarik gabe: kronologiaren amaieran agertuko da.'],
+estL:['Estimación','Kalkulua'],memL:['Recuerdo','Oroitzapena'],plL:['Lugar','Tokia'],missL:['Falta','Falta da'],histL:['Contexto','Testuingurua'],
+plUnk:['localidad sin confirmar','herria edo hiria baieztatu gabe'],
+missYear:['año exacto','urte zehatza'],missPlace:['localidad','herria edo hiria'],missSrc:['fuente','iturria'],missAns:['respuesta del testimonio','testigantzaren erantzuna'],
+toNb:['Llevar al cuaderno','Eraman koadernora'],inNb:['En tu cuaderno','Zure koadernoan'],
+bornEv:[(n,p)=>`Nace ${n}${p?` (${p})`:''}.`,(n,p)=>`${n} jaiotzen da${p?` (${p})`:''}.`],diedEv:[n=>`Muere ${n}.`,n=>`${n} hiltzen da.`],
+ageY:[(n,a)=>`${n}: ${a} ${a==1?'año':'años'}`,(n,a)=>`${n}: ${a} urte`],
+all:['Toda la familia','Familia osoa'],only:[n=>`Solo ${n}`,n=>`${n} bakarrik`],noDate:['Sin fecha','Datarik gabe'],
+histSrc:['Hecho histórico · referencia general','Gertaera historikoa · erreferentzia orokorra'],
+situarMud:['Situar la mudanza','Kokatu lekualdatzea'],goNb:['Ir al cuaderno','Joan koadernora'],goTl:['Ver en la cronología','Ikusi kronologian'],
+nbWho:['¿A quién investigas?','Nor ikertzen ari zara?'],nbQ:['Tu pregunta de investigación','Zure ikerketa-galdera'],nbQh:['Una pregunta que puedas responder con lo que averigües.','Aurkitzen duzunarekin erantzun dezakezun galdera bat.'],
+useQ:['Usar esta pregunta','Erabili galdera hau'],forLv:[n=>`Nivel: ${n}`,n=>`Maila: ${n}`],
+s1:['Tu pregunta','Zure galdera'],s2:['Tus fuentes','Zure iturriak'],s3:['Lo que descubres','Zer aurkitzen duzun'],s4:['Conclusión y entrega','Ondorioa eta entrega'],
+srcTests:['Testimonios recogidos en las fichas','Fitxetan jasotako testigantzak'],srcOther:['Otras fuentes','Beste iturri batzuk'],srcNoT:['Aún no hay testimonios. Añádelos desde la ficha de cada persona.','Oraindik ez dago testigantzarik. Gehitu pertsona bakoitzaren fitxatik.'],
+srcAdd:['Añadir fuente','Gehitu iturria'],srcType:['Tipo','Mota'],srcTitle:['¿Qué es?','Zer da?'],srcTitleP:['Por ejemplo: carta de 1975, foto, censo…','Adibidez: 1975eko gutuna, argazkia, errolda…'],srcDet:['¿Quién la hizo, cuándo y dónde la encontraste?','Nork egin zuen, noiz, eta non aurkitu duzu?'],
+st_doc:['Documento o foto','Dokumentua edo argazkia'],st_stat:['Estadística','Estatistika'],st_ctx:['Libro o web de contexto','Testuinguruko liburua edo webgunea'],st_oth:['Otra','Beste bat'],st_test:['Testimonio oral','Ahozko testigantza'],
+openFicha:['Abrir ficha','Ireki fitxa'],sugSrc:['Sugerencia para tu nivel','Zure mailarako iradokizuna'],addAsSrc:['Añadir como fuente','Gehitu iturri gisa'],added:['Añadida.','Gehituta.'],
+finds:['Tus hallazgos','Zure aurkikuntzak'],findNone:['Todavía no has anotado ningún hallazgo. Puedes traerlos desde la cronología con «Llevar al cuaderno».','Oraindik ez duzu aurkikuntzarik idatzi. Kronologiatik ekar ditzakezu «Eraman koadernora» botoiarekin.'],
+findAdd:['Anotar un hallazgo','Idatzi aurkikuntza bat'],findText:['¿Qué descubres?','Zer aurkitzen duzu?'],findKind:['¿Cómo lo sabes?','Nola dakizu?'],findRef:['¿En qué se basa?','Zertan oinarritzen da?'],refNone:['—','—'],
+k_mem:['Recuerdo','Oroitzapena'],k_inf:['Inferencia','Inferentzia'],k_chk:['Comprobado','Egiaztatua'],
+kd_mem:['Alguien lo recuerda y lo cuenta. Es valioso, pero la memoria puede fallar.','Norbaitek gogoratzen eta kontatzen du. Baliotsua da, baina oroimenak huts egin dezake.'],
+kd_inf:['Lo deduces tú a partir de otros datos. Explica cómo llegas a ello.','Zuk ondorioztatzen duzu beste datu batzuetatik. Azaldu nola iristen zaren hara.'],
+kd_chk:['Un documento o una estadística lo confirma.','Dokumentu batek edo estatistika batek baieztatzen du.'],
+st0_mem:['Según el testimonio, ','Testigantzaren arabera, '],st0_inf:['Deduzco que … porque …','… ondorioztatzen dut, … delako.'],st0_chk:['La fuente confirma que ','Iturriak baieztatzen du '],
+starter:['Empezar con:','Hasteko:'],needKind:['Elige cómo lo sabes: recuerdo, inferencia o comprobado.','Aukeratu nola dakizun: oroitzapena, inferentzia edo egiaztatua.'],needText:['Escribe qué descubres.','Idatzi zer aurkitzen duzun.'],
+concl:['Conclusión breve','Ondorio laburra'],conclH:['Dos o tres frases: lo que puedes afirmar con lo que sabes.','Bizpahiru esaldi: dakizunarekin baieztatu dezakezuna.'],csrc:['Su fuente principal','Bere iturri nagusia'],doubt:['Una duda abierta','Zalantza ireki bat'],doubtH:['¿Qué queda por comprobar o te gustaría saber?','Zer dago egiaztatzeko edo zer jakin nahiko zenuke?'],
+saveCont:['Guardar para continuar','Gorde jarraitzeko'],prepare:['Preparar entrega','Prestatu entrega'],
+missing:[l=>`Te falta: ${l}.`,l=>`Falta zaizu: ${l}.`],
+pvTitle:['Investigación','Ikerketa'],pvWho:['Persona investigada','Ikertutako pertsona'],pvQ:['Pregunta','Galdera'],pvTl:['En la cronología','Kronologian'],pvFinds:['Lo que descubro','Zer aurkitzen dudan'],pvConcl:['Conclusión','Ondorioa'],pvCsrc:['Fuente principal','Iturri nagusia'],pvDoubt:['Duda abierta','Zalantza irekia'],pvSrcs:['Fuentes','Iturriak'],
+pvHidT:['Testimonio oral de un familiar (contenido oculto)','Senide baten ahozko testigantza (edukia ezkutatuta)'],pvAuthor:[n=>`Autoría: ${n}`,n=>`Egilea: ${n}`],pvLevel:[(l,d)=>`${l} · ${d}`,(l,d)=>`${l} · ${d}`],pvFoot:['Preparado con Generaciones (prototipo).','Generaciones-ekin prestatua (prototipoa).'],
+pvSent:['Simulado: en este prototipo no se envía nada. Descarga o copia la entrega para dársela a tu profesorado.','Simulatua: prototipo honek ez du ezer bidaltzen. Deskargatu edo kopiatu entrega irakasleari emateko.'],
+pvNoQ:['(sin pregunta todavía)','(galderarik gabe oraindik)'],
+opErr:['No se ha podido abrir.','Ezin izan da ireki.'],opErrD:['El contenido no es una copia de Generaciones o está incompleto. Tu trabajo actual sigue igual: no se ha cambiado nada.','Edukia ez da Generaciones-en kopia bat, edo osatu gabe dago. Zure oraingo lana bere horretan dago: ez da ezer aldatu.'],
+opEmpty:['Elige un archivo o pega su contenido.','Aukeratu fitxategi bat edo itsatsi edukia.'],opened:['Copia abierta.','Kopia irekita.'],
+imgTitle:[n=>`El árbol de familia de ${n}`,n=>`${n}(r)en familia-zuhaitza`],imgTitleA:['Árbol de familia','Familia-zuhaitza'],imgErr:['No se ha podido crear la imagen.','Ezin izan da irudia sortu.'],
+file:['generaciones','generaciones'],
+w_self:['Persona de referencia','Erreferentziazko pertsona'],wEmpty:['Añade personas al árbol para ver aquí sus palabras.','Gehitu pertsonak zuhaitzera hemen haien hitzak ikusteko.'],
+plEmpty:['Todavía no hay lugares. Añádelos en las fichas.','Oraindik ez dago tokirik. Gehitu fitxetan.'],plVague:['lugar sin precisar','zehaztu gabeko tokia'],plBorn:[n=>`${n} ${n==1?'nacimiento':'nacimientos'}`,n=>`${n} jaiotza`],plEv:[n=>`${n} ${n==1?'momento':'momentos'}`,n=>`${n} une`],
+progress:[n=>`Cuaderno: ${n} de 4 pasos`,n=>`Koadernoa: 4 urratsetik ${n}`]
+};
+function t(k,...a){const d=D[k];let v=d?d[lang==='es'?0:1]:(lang==='es'?HES[k]:(HEU[k]??HES[k]));if(typeof v==='function')v=v(...a);return v??k}
+const gn=n=>{n=String(n);return /[aeiouáéíóúr]$/i.test(n)?n+'ren':n+'en'};
+function fixRen(s){return s.replace(/(\S+)\(r\)en/g,(m,w)=>gn(w))}
+
+/* niveles */
+const LV={
+'12':{n:['1.º y 2.º de ESO','DBHko 1. eta 2. maila'],
+ qEx:['¿Qué edad tenía Rosario al mudarse?','Zenbat urte zituen Rosariok etxez aldatu zenean?'],
+ taskEx:['Sitúa la mudanza en la línea del tiempo y señala qué dato falta.','Kokatu lekualdatzea denbora-lerroan eta adierazi zein datu falta den.'],
+ qOwn:['¿Qué edad tenía esa persona cuando cambió algo importante en su vida?','Zenbat urte zituen pertsona horrek bere bizitzan zerbait garrantzitsua aldatu zenean?'],
+ taskOwn:['Sitúa ese momento en la línea del tiempo y señala qué dato falta.','Kokatu une hori denbora-lerroan eta adierazi zein datu falta den.'],
+ iq:[['¿Cuántos años tenías cuando te mudaste?','¿A qué ciudad o pueblo llegaste?','¿Con quién viajaste?','¿Qué te llevaste?'],['Zenbat urte zenituen etxez aldatu zinenean?','Zein hiri edo herritara iritsi zinen?','Norekin bidaiatu zenuen?','Zer eraman zenuen zurekin?']],
+ hSrc:['La fuente puede ser el propio testimonio y los datos de la ficha.','Iturria testigantza bera eta fitxako datuak izan daitezke.'],
+ hFind:['Calcula con los datos: año de nacimiento + edad = año aproximado.','Kalkulatu datuekin: jaiotze-urtea + adina = gutxi gorabeherako urtea.'],
+ hConcl:['Una o dos frases: qué sabes y cómo lo sabes.','Esaldi bat edo bi: zer dakizun eta nola dakizun.'],
+ sug:{type:'doc',title:{es:'Ficha de Rosario: año de nacimiento',eu:'Rosarioren fitxa: jaiotze-urtea'},detail:{es:'Dato de la familia: nació en 1958 en Badajoz.',eu:'Familiako datua: 1958an jaio zen, Badajozen.'}}},
+'34':{n:['3.º y 4.º de ESO','DBHko 3. eta 4. maila'],
+ qEx:['¿Qué relación pudo tener el traslado de Rosario con las migraciones interiores?','Zer lotura izan zezakeen Rosarioren lekualdatzeak barne-migrazioekin?'],
+ taskEx:['¿Qué le preguntarías para averiguarlo?','Zer galdetuko zenioke hori jakiteko?'],
+ qOwn:['¿Qué relación pudo tener un cambio en su vida con lo que pasaba en su época?','Zer lotura izan zezakeen bere bizitzako aldaketa batek bere garaian gertatzen zenarekin?'],
+ taskOwn:['¿Qué le preguntarías para averiguarlo?','Zer galdetuko zenioke hori jakiteko?'],
+ iq:[['¿Por qué te fuiste? ¿Había trabajo en tu pueblo?','¿Se fue más gente de tu pueblo en esos años? ¿Adónde?','¿Conocías a alguien allí antes de llegar?','¿En qué trabajaste al llegar?'],['Zergatik joan zinen? Ba al zegoen lanik zure herrian?','Zure herriko jende gehiago joan zen urte haietan? Nora?','Ezagutzen al zenuen inor han, iritsi aurretik?','Zertan aritu zinen lanean iritsi zinenean?']],
+ hSrc:['Además del testimonio, usa una fuente de contexto: tu libro de texto o una enciclopedia.','Testigantzaz gain, erabili testuinguruko iturri bat: zure testu-liburua edo entziklopedia bat.'],
+ hFind:['Relaciona su caso con la cronología: ¿qué pasaba en esos años?','Lotu bere kasua kronologiarekin: zer gertatzen zen urte haietan?'],
+ hConcl:['Di si su caso encaja con lo que pasaba en su época y por qué.','Esan bere kasua bere garaian gertatzen zenarekin bat datorren eta zergatik.'],
+ sug:{type:'ctx',title:{es:'Libro de texto: las migraciones interiores en España (1960-1975)',eu:'Testu-liburua: barne-migrazioak Espainian (1960-1975)'},detail:{es:'Anota la editorial, el curso y la página de tu libro.',eu:'Idatzi zure liburuaren argitaletxea, maila eta orrialdea.'}}},
+'b':{n:['Bachillerato','Batxilergoa'],
+ qEx:['Contrasta el testimonio de Rosario con una fuente estadística de la época. ¿Qué puedes concluir y qué queda por comprobar?','Alderatu Rosarioren testigantza garai hartako iturri estatistiko batekin. Zer ondoriozta dezakezu, eta zer dago egiaztatzeko?'],
+ taskEx:null,
+ qOwn:['Contrasta un testimonio familiar con una fuente de la época. ¿Qué puedes concluir y qué queda por comprobar?','Alderatu familiako testigantza bat garai hartako iturri batekin. Zer ondoriozta dezakezu, eta zer dago egiaztatzeko?'],
+ taskOwn:null,
+ iq:[['¿En qué año exacto llegaste? ¿Lo recuerdas por algo concreto?','¿Guardas algún documento de entonces: contrato, carta, padrón, foto?','¿Cuánta gente de tu pueblo se fue? ¿Volvió alguien?','¿Tu experiencia fue parecida a la de otras personas que conocías?'],['Zein urtetan iritsi zinen zehazki? Zerbait zehatzengatik gogoratzen duzu?','Gordetzen al duzu garai hartako agiriren bat: kontratua, gutuna, errolda, argazkia?','Zure herriko zenbat jende joan zen? Inor itzuli zen?','Zure esperientzia ezagutzen zenituen beste pertsona batzuen antzekoa izan zen?']],
+ hSrc:['Busca una fuente estadística de la época (por ejemplo, los censos de población del INE) y anota de dónde la sacas.','Bilatu garai hartako iturri estatistiko bat (adibidez, INEren biztanleria-erroldak) eta idatzi nondik atera duzun.'],
+ hFind:['Distingue lo que dice el testimonio, lo que dice la estadística y lo que deduces tú.','Bereizi testigantzak dioena, estatistikak dioena eta zuk ondorioztatzen duzuna.'],
+ hConcl:['Separa lo que puedes concluir de lo que queda por comprobar.','Bereizi ondoriozta dezakezuna eta egiaztatzeko geratzen dena.'],
+ sug:{type:'stat',title:{es:'Censos de población de 1960 y 1970 (INE): provincia de Badajoz',eu:'1960ko eta 1970eko biztanleria-erroldak (INE): Badajozko probintzia'},detail:{es:'Dato aproximado para el prototipo: la provincia pasó de unos 834.000 a unos 688.000 habitantes. Compruébalo en ine.es antes de usarlo.',eu:'Prototiporako gutxi gorabeherako datua: probintziak 834.000 biztanle inguru izatetik 688.000 inguru izatera igaro zen. Egiaztatu ine.es webgunean erabili aurretik.'}}},
+'pro':{n:['Modo profesional (personas adultas)','Modu profesionala (helduak)'],
+ qEx:['Reconstruye el traslado de Rosario cruzando su testimonio con registros y estadísticas. ¿Qué grado de certeza tiene cada dato?','Berreraiki Rosarioren lekualdatzea, bere testigantza erregistroekin eta estatistikekin gurutzatuz. Zenbateko ziurtasuna du datu bakoitzak?'],
+ taskEx:['Indica la fuente y el grado de certeza de cada dato, y qué archivo consultarías para confirmar lo que falta.','Adierazi datu bakoitzaren iturria eta ziurtasun-maila, eta zein artxibotan begiratuko zenukeen falta dena baieztatzeko.'],
+ qOwn:['Reconstruye un momento clave de una vida de tu familia cruzando testimonio, documentos y contexto. ¿Qué grado de certeza tiene cada dato?','Berreraiki zure familiako bizitza bateko une garrantzitsu bat, testigantza, dokumentuak eta testuingurua gurutzatuz. Zenbateko ziurtasuna du datu bakoitzak?'],
+ taskOwn:['Indica la fuente y el grado de certeza de cada dato, y qué archivo consultarías para confirmar lo que falta.','Adierazi datu bakoitzaren iturria eta ziurtasun-maila, eta zein artxibotan begiratuko zenukeen falta dena baieztatzeko.'],
+ iq:[['Cuéntame cómo fue el día que te fuiste.','¿Qué papeles tuviste que hacer al llegar: empadronarte, un contrato…?','¿Cómo te enteraste del trabajo? ¿Quién te ayudó?','Mirando atrás, ¿qué piensas de aquella decisión?'],['Kontatu nolakoa izan zen joan zinen eguna.','Zer paper egin behar izan zenituen iristean: erroldatzea, kontratu bat…?','Nola jakin zenuen lanaren berri? Nork lagundu zizun?','Atzera begiratuta, zer pentsatzen duzu erabaki hari buruz?']],
+ hSrc:['Cita cada fuente con autor, fecha y archivo o dirección web. Para fechar un traslado, el padrón del municipio de llegada puede ser clave.','Aipatu iturri bakoitza egilearekin, datarekin eta artxiboarekin edo web-helbidearekin. Lekualdatze bat datatzeko, iritsierako udalerriko errolda funtsezkoa izan daiteke.'],
+ hFind:['Asigna a cada afirmación su tipo y su fuente, y señala si las fuentes se contradicen.','Esleitu baieztapen bakoitzari bere mota eta iturria, eta adierazi iturriek elkar kontraesaten duten.'],
+ hConcl:['Formula la conclusión con la certeza que permiten las fuentes y propón la siguiente comprobación.','Idatzi ondorioa iturriek ahalbidetzen duten ziurtasunarekin, eta proposatu hurrengo egiaztapena.'],
+ sug:{type:'doc',title:{es:'Padrón municipal de habitantes (archivo municipal)',eu:'Biztanleen udal-errolda (udal-artxiboa)'},detail:{es:'Las altas en el padrón del municipio de llegada pueden fechar el traslado. Se puede pedir la consulta en el archivo municipal o en el ayuntamiento.',eu:'Iritsierako udalerriko erroldako altek lekualdatzea data dezakete. Kontsulta udal-artxiboan edo udalean eska daiteke.'}}}
+};
+const GENQ=[['¿Dónde y cuándo naciste?','¿Cómo era tu casa de pequeño o pequeña?','¿Qué trabajos has tenido?','¿Qué noticia de tu juventud recuerdas?'],['Non eta noiz jaio zinen?','Nolakoa zen zure etxea txikitan?','Zer lan izan dituzu?','Zure gaztaroko zer albiste gogoratzen duzu?']];
+
+/* hechos históricos */
+const EV=[
+[1936,0,'Empieza la Guerra Civil española (1936-1939).','Espainiako Gerra Zibila hasten da (1936-1939).'],
+[1937,0,'Bombardeo de Gernika.','Gernikako bonbardaketa.'],
+[1939,0,'Termina la Guerra Civil y empieza la dictadura de Franco. Empieza la Segunda Guerra Mundial.','Gerra Zibila amaitu eta Francoren diktadura hasten da. Bigarren Mundu Gerra hasten da.'],
+[1959,0,'Plan de Estabilización: la economía española se abre y crece la industria.','Egonkortze Plana: Espainiako ekonomia irekitzen da eta industria hazten da.'],
+[1960,1975,'Grandes migraciones interiores: varios millones de personas dejan el campo (Andalucía, Extremadura, las dos Castillas…) para trabajar en Madrid, Cataluña o el País Vasco.','Barne-migrazio handiak: milioika lagunek landa uzten dute (Andaluzia, Extremadura, bi Gaztelak…) Madrilen, Katalunian edo Euskadin lan egiteko.'],
+[1969,0,'El ser humano pisa la Luna por primera vez.','Gizakiak Ilargia zapaltzen du lehen aldiz.'],
+[1973,0,'Crisis del petróleo: la energía se encarece en todo el mundo.','Petrolioaren krisia: energia garestitzen da mundu osoan.'],
+[1975,0,'Muere Franco y termina la dictadura.','Franco hil eta diktadura amaitzen da.'],
+[1977,0,'Primeras elecciones democráticas desde 1936.','1936tik lehen hauteskunde demokratikoak.'],
+[1978,0,'Se aprueba la Constitución española.','Espainiako Konstituzioa onartzen da.'],
+[1979,0,'Se aprueba el Estatuto de Autonomía del País Vasco (Estatuto de Gernika).','Euskal Autonomia Erkidegoko Estatutua (Gernikako Estatutua) onartzen da.'],
+[1986,0,'España entra en la Comunidad Económica Europea, hoy Unión Europea.','Espainia Europako Ekonomia Erkidegoan sartzen da, gaur egungo Europar Batasunean.'],
+[1992,0,'Juegos Olímpicos de Barcelona y Exposición Universal de Sevilla.','Bartzelonako Joko Olinpikoak eta Sevillako Erakusketa Unibertsala.'],
+[1997,0,'Se inaugura el Museo Guggenheim Bilbao.','Bilboko Guggenheim museoa inauguratzen da.'],
+[2002,0,'Empiezan a usarse los billetes y monedas de euro.','Euroaren billeteak eta txanponak erabiltzen hasten dira.'],
+[2008,0,'Empieza una gran crisis económica mundial.','Mundu mailako krisi ekonomiko handi bat hasten da.'],
+[2020,0,'Pandemia de COVID-19: escuelas cerradas y confinamiento.','COVID-19 pandemia: eskolak itxita eta konfinamendua.']];
+
+/* parentesco */
+const WD={es:{self:['Yo','Yo','Yo'],parent:['Madre','Padre','Madre o padre'],carer:['Referente de cuidado','Referente de cuidado','Referente de cuidado'],grand:['Abuela','Abuelo','Abuela o abuelo'],great:['Bisabuela','Bisabuelo','Bisabuela o bisabuelo'],anc:['Antepasada','Antepasado','Antepasado'],sib:['Hermana','Hermano','Hermana o hermano'],uncle:['Tía','Tío','Tía o tío'],guncle:['Tía abuela','Tío abuelo','Tía o tío abuelo'],cousin:['Prima','Primo','Prima o primo'],nephew:['Sobrina','Sobrino','Sobrina o sobrino'],child:['Hija','Hijo','Hija o hijo'],gchild:['Nieta','Nieto','Nieta o nieto'],partner:['Pareja','Pareja','Pareja'],other:['Familiar','Familiar','Familiar']},
+eu:{self:['Ni','Ni','Ni'],parent:['Ama','Aita','Gurasoa'],carer:['Zaintzailea','Zaintzailea','Zaintzailea'],grand:['Amona','Aitona','Amona edo aitona'],great:['Birramona','Birraitona','Birramona edo birraitona'],anc:['Arbasoa','Arbasoa','Arbasoa'],sib:null,uncle:['Izeba','Osaba','Izeba edo osaba'],guncle:['Aitona-amonen anai-arreba','Aitona-amonen anai-arreba','Aitona-amonen anai-arreba'],cousin:['Lehengusina','Lehengusua','Lehengusua'],nephew:['Iloba','Iloba','Iloba'],child:['Alaba','Semea','Seme-alaba'],gchild:['Biloba','Biloba','Biloba'],partner:['Bikotekidea','Bikotekidea','Bikotekidea'],other:['Senidea','Senidea','Senidea']}};
+const SIBEU={f:['Ahizpa','Neba','Neba edo ahizpa'],m:['Arreba','Anaia','Anaia edo arreba'],x:['Ahizpa edo arreba','Anaia edo neba','Anai-arreba']};
+const gi=g=>g==='f'?0:g==='m'?1:2;
+function word(c,g,refG,lg=lang){if(lg==='eu'&&c==='sib')return SIBEU[refG==='f'||refG==='m'?refG:'x'][gi(g)];return(WD[lg][c]||WD[lg].other)[gi(g)]}
+const CAT={'':'self',u:'parent',uu:'grand',uuu:'great',s:'sib',ud:'sib',us:'uncle',uud:'uncle',uus:'guncle',uuud:'guncle',usd:'cousin',uudd:'cousin',d:'child',dd:'gchild',sd:'nephew',udd:'nephew',p:'partner'};
+
+/* ---------- ejemplo ---------- */
+const TM={es:'Tánger, Marruecos',eu:'Tanger, Maroko'};
+const EXAMPLE={app:'generaciones',v:1,kind:'example',ego:'p1',
+people:{
+p1:{name:'Lucía',g:'f',born:{y:2014,q:'exact'},place:'Bilbao',story:{es:'Estudia en un instituto de Bilbao. Le encanta dibujar y está investigando la historia de su familia.',eu:'Bilboko institutu batean ikasten du. Marraztea asko gustatzen zaio, eta bere familiaren historia ikertzen ari da.'}},
+p2:{name:'Carmen',g:'f',born:{y:1984,q:'exact'},place:'Bilbao',job:{es:'Enfermera',eu:'Erizaina'},story:{es:'Trabaja en un centro de salud. De pequeña pasaba los veranos en el pueblo de su madre, en Badajoz.',eu:'Osasun-zentro batean egiten du lan. Txikitan, udak amaren herrian ematen zituen, Badajozen.'}},
+p3:{name:'Youssef',g:'m',born:{y:1982,q:'exact'},place:TM,job:{es:'Mecánico',eu:'Mekanikaria'},story:{es:'Llegó a Bilbao en 2003. Habla árabe, castellano y un poco de euskera.',eu:'2003an iritsi zen Bilbora. Arabieraz, gaztelaniaz eta euskara pixka batean hitz egiten du.'}},
+p4:{name:'Rosario',nick:'Charo',g:'f',born:{y:1958,q:'exact'},place:'Badajoz',job:{es:'Costurera',eu:'Jostuna'},story:{es:'Nació en Badajoz. Siempre cuenta que se fue «al norte» muy joven, a trabajar, y que allí conoció a Juan.',eu:'Badajozen jaio zen. Beti kontatzen du oso gazte joan zela «iparraldera», lanera, eta han ezagutu zuela Juan.'}},
+p5:{name:'Juan',g:'m',born:{y:1955,q:'exact'},died:{y:2019,q:'exact'},place:'Barakaldo',job:{es:'Soldador',eu:'Soldatzailea'},story:{es:'Trabajó toda su vida en la industria de la ría.',eu:'Bizitza osoan itsasadarreko industrian aritu zen lanean.'}},
+p6:{name:'Fátima',g:'f',born:{y:1960,q:'approx'},place:{es:'Tetuán, Marruecos',eu:'Tetuan, Maroko'},job:{es:'Cocinera',eu:'Sukaldaria'},story:{es:'No tiene partida de nacimiento: la familia calcula que nació hacia 1960.',eu:'Ez du jaiotza-agiririk: familiak uste du 1960 inguruan jaio zela.'}},
+p7:{name:'Ahmed',g:'m',born:{y:1957,q:'exact'},place:TM,job:{es:'Pescador',eu:'Arrantzalea'}},
+p8:{name:'Pablo',g:'m',born:{y:2017,q:'exact'},place:'Bilbao'},
+p9:{name:'Ana',g:'f',born:{y:1987,q:'exact'},place:'Barakaldo',job:{es:'Profesora',eu:'Irakaslea'}},
+p10:{name:'Karim',g:'m',born:{y:1985,q:'exact'},place:TM,job:{es:'Camionero',eu:'Kamioi-gidaria'}},
+p11:{name:'Amparo',nick:'Ampi',g:'f',born:{y:null,q:'unknown'},story:{es:'Vecina del portal. Cuidó de Lucía y de Pablo al salir del colegio durante años. No sabemos cuándo nació.',eu:'Atariko bizilaguna. Urte askoan zaindu zituen Lucía eta Pablo eskolatik irtetean. Ez dakigu noiz jaio zen.'}}},
+links:[['p2','p1','parent'],['p3','p1','parent'],['p2','p8','parent'],['p3','p8','parent'],['p4','p2','parent'],['p5','p2','parent'],['p4','p9','parent'],['p5','p9','parent'],['p6','p3','parent'],['p7','p3','parent'],['p6','p10','parent'],['p7','p10','parent'],['p11','p1','care']].map(([a,b,t],i)=>({id:'l'+i,a,b,t})),
+tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo te fuiste de Badajoz y por qué?',eu:'Noiz joan zinen Badajoztik, eta zergatik?'},a:'',from:'p4',when:''},
+ {id:'t2',about:'p5',q:{es:'¿Dónde trabajaba el abuelo Juan?',eu:'Non egiten zuen lan Juan aitonak?'},a:{es:'En un taller de Barakaldo, de soldador, hasta que se jubiló.',eu:'Barakaldoko lantegi batean, soldatzaile, erretiratu zen arte.'},from:'p2',when:'2026-11-18'}],
+events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}};
+const SIM_A={es:'Me fui al norte con 16 años, a trabajar. Una prima mía ya estaba allí y me buscó trabajo.',eu:'Hamasei urterekin joan nintzen iparraldera, lanera. Lehengusina bat han zegoen jada, eta lana bilatu zidan.'};
+const SIM_E={what:{es:'Se va al norte a trabajar',eu:'Iparraldera joaten da lanera'},place:{es:'al norte',eu:'iparraldera'}};
+const fresh=()=>({app:'generaciones',v:1,kind:'own',ego:'p1',people:{p1:{name:'',g:'x',born:{y:null,q:'unknown'}}},links:[],tests:[],events:[],sources:[],nb:{who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}});
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- estado ---------- */
+const KP='generaciones.prefs',KO='generaciones.own',KE='generaciones.example';
+let A={lang:'es',level:'34',device:'personal',tour:true,last:null,visited:false};
+let cur=null,P=null,hist=[],view='tree',dirty=false,warned=false;
+let R={},ORD=[],Lay=null,z=1,sel=null,panelOpen=false,editing=false,testEdit=null,findEdit=null,srcForm=false,tlWho='all',fitted=false;
+const safeSt=n=>{try{const s=window[n];s.getItem('x');return s}catch(e){return null}};
+const LS=safeSt('localStorage'),SS=safeSt('sessionStorage');
+const store=()=>A.device==='shared'?SS:LS;
+function rd(s,k){if(!s)return null;try{return JSON.parse(s.getItem(k))}catch(e){return null}}
+function wr(s,k,v){if(!s)return false;try{s.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function rm(s,k){if(!s)return;try{s.removeItem(k)}catch(e){}}
+function savePrefs(){wr(LS,KP,A)}
+function persist(){if(!P)return;if(!wr(store(),cur==='example'?KE:KO,P)&&!warned){warned=true;toast(t('noStore'))}}
+function change(fn,keep){hist.push(JSON.stringify(P));if(hist.length>60)hist.shift();fn();dirty=true;persist();if(!keep)render();else{renderHeader();renderTour()}}
+function undo(){if(!hist.length)return;P=JSON.parse(hist.pop());persist();dirty=true;if(sel&&!P.people[sel]){sel=null;panelOpen=false}editing=false;testEdit=null;findEdit=null;render();toast(t('undone'))}
+const uid=p=>p+Date.now().toString(36).slice(-4)+Math.random().toString(36).slice(2,6);
+
+/* ---------- utilidades de datos ---------- */
+const per=id=>P.people[id];
+const egoName=()=>{const n=tx(per(P.ego)?.name).trim();return n||null};
+function nm(id){const p=per(id);if(!p)return'';const n=tx(p.name).trim()||tx(p.nick).trim();return n||(id===P.ego?t('me'):t('noname'))}
+function yr(b,long){if(!b||b.q==='unknown'||!b.y)return long?t('unk'):'¿?';return b.q==='approx'?(long?`${b.y} (${t('qa')})`:`≈${b.y}`):String(b.y)}
+function lifeYears(p){const b=yr(p.born);if(p.died&&(p.died.y||p.died.q==='unknown'))return`${b}–${yr(p.died)}`;return b}
+function initials(s){return String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?'}
+function portrait(id,hidePhoto,cls='pt'){const p=per(id);const ph=!hidePhoto&&typeof p.photo==='string'&&p.photo.startsWith('data:image/')?p.photo:'';return ph?`<span class="${cls}"><img src="${esc(ph)}" alt=""></span>`:`<span class="${cls}" aria-hidden="true">${esc(initials(nm(id)))}</span>`}
+function rels(){
+ const adj={};for(const id in P.people)adj[id]=[];
+ for(const l of P.links){if(!adj[l.a]||!adj[l.b])continue;
+  if(l.t==='parent'||l.t==='care'){const c=l.t==='care';adj[l.b].push([l.a,'u',c]);adj[l.a].push([l.b,'d',c])}
+  else{const s=l.t==='sib'?'s':'p';adj[l.a].push([l.b,s]);adj[l.b].push([l.a,s])}}
+ for(const k in adj)adj[k].sort((a,b)=>(a[2]?1:0)-(b[2]?1:0));
+ R={};ORD=[P.ego];R[P.ego]={path:'',via:null,step:'',g:0,care:false,ca:false,first:null};
+ for(let i=0;i<ORD.length;i++){const c=ORD[i],r=R[c];for(const[to,s,care]of adj[c]){if(R[to])continue;
+  R[to]={path:r.path+s,via:c,step:s,care:!!care,ca:r.ca||!!care,g:r.g+(s==='u'?1:s==='d'?-1:0),first:c===P.ego?(s==='u'?to:null):r.first};ORD.push(to)}}
+}
+function cat(id){const r=R[id];if(!r)return'other';if(r.path==='u'&&r.care)return'carer';if(r.ca)return'other';return CAT[r.path]||(/^u{4,}$/.test(r.path)?'anc':'other')}
+function stepCat(r){return r.step==='u'?(r.care?'carer':'parent'):{d:'child',s:'sib',p:'partner'}[r.step]||'other'}
+function cardWord(id){if(id===P.ego)return t('me');const c=cat(id),p=per(id);if(c==='other'){const r=R[id];return word(stepCat(r),p.g,per(r.via)?.g)}return word(c,p.g,per(P.ego).g)}
+function relLabel(id,anon){
+ if(id===P.ego)return t('refPerson');const r=R[id];if(!r)return'';const c=cat(id),p=per(id);
+ const nmF=anon?(x=>word(x===P.ego?'self':cat(x),per(x).g,per(P.ego).g).toLowerCase()):nm;
+ if(c==='other'){const w=word(stepCat(r),p.g,per(r.via)?.g);const v=nmF(r.via);return lang==='es'?`${w} de ${v}`:`${gn(v)} ${w.toLowerCase()}`}
+ const w=word(c,p.g,per(P.ego).g),en=anon?null:egoName();
+ let s=lang==='es'?(en?`${w} de ${en}`:(anon?w:`Tu ${w.toLowerCase()}`)):(en?`${gn(en)} ${w.toLowerCase()}`:(anon?w:`Zure ${w.toLowerCase()}`));
+ if(r.first&&r.path.length>1&&['grand','great','anc','uncle','guncle','cousin'].includes(c)){const f=nmF(r.first);s+=lang==='es'?` · por parte de ${f}`:` · ${gn(f)} aldetik`}
+ return s}
+function parentsOf(id){return P.links.filter(l=>l.t==='parent'&&l.b===id&&P.people[l.a]).map(l=>l.a)}
+function connectedWithout(fn){const keep=clone(P);fn(keep);const seen=new Set([keep.ego]),q=[keep.ego];
+ while(q.length){const c=q.shift();for(const l of keep.links){const o=l.a===c?l.b:l.b===c?l.a:null;if(o&&keep.people[o]&&!seen.has(o)){seen.add(o);q.push(o)}}}
+ return Object.keys(keep.people).filter(id=>!seen.has(id))}
+function fmtDate(s){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return'';const[y,m,d]=s.split('-');return lang==='es'?`${+d}/${+m}/${y}`:`${y}/${m}/${d}`}
+function today(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fromName(f){if(!f)return'';if(f.startsWith('x:'))return f.slice(2);return per(f)?nm(f):''}
+const answered=x=>!!tx(x.a).trim();
+const testOk=x=>answered(x)&&!!x.from&&!!x.when;
+
+/* estimación */
+function est(ev){const b=per(ev.who)?.born,n=ev.n===''||ev.n==null?null:+ev.n;
+ if(ev.mk==='year'&&n)return{y:n,a:n,b:n,how:'year'};
+ if(ev.mk==='age'&&n!=null&&!isNaN(n)){if(!b||b.q==='unknown'||!b.y)return{y:null,how:'noborn'};const y=b.y+n;return b.q==='approx'?{y,a:y-2,b:y+3,how:'approx',by:b.y,n}:{y,a:y,b:y+1,how:'age',by:b.y,n}}
+ return{y:null,how:'none'}}
+function memText(ev){const n=ev.n;return ev.mk==='age'&&n!==''&&n!=null?t('memAge',n):ev.mk==='year'&&n?t('memYear',n):t('memNone')}
+function estText(e){return e.how==='age'?t('estHowAge',e.by,e.n,e.y,e.y+1):e.how==='approx'?t('estHowApx',e.by,e.n,e.y):e.how==='year'?t('estYear'):e.how==='noborn'?t('estNoBorn'):t('estNone')}
+function estShort(e){return e.y==null?t('noDate'):e.how==='year'?String(e.y):t('estAbout',e.y)}
+function evMissing(ev){const e=est(ev),m=[];if(e.how!=='year')m.push(t('missYear'));if(ev.pu||!tx(ev.place).trim())m.push(t('missPlace'));const s=P.tests.find(x=>x.id===ev.src);if(!ev.src)m.push(t('missSrc'));else if(s&&!answered(s))m.push(t('missAns'));return m}
+
+/* ---------- interfaz general ---------- */
+const toastEl=$('#toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3200)}
+function twice(btn,fn){if(btn.dataset.armed){delete btn.dataset.armed;btn.innerHTML=btn.dataset.lbl;fn();return}
+ btn.dataset.lbl=btn.innerHTML;btn.dataset.armed=1;btn.textContent=t('sure');setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.innerHTML=btn.dataset.lbl}},4000)}
+$$('[data-i]').forEach(e=>HES[e.dataset.i]=e.innerHTML);
+$$('[data-ip]').forEach(e=>HES[e.dataset.ip]=e.placeholder);
+$$('[data-ia]').forEach(e=>HES[e.dataset.ia]=e.getAttribute('aria-label'));
+function applyLang(){document.documentElement.lang=lang;
+ $$('[data-i]').forEach(e=>e.innerHTML=lang==='es'?HES[e.dataset.i]:(HEU[e.dataset.i]??HES[e.dataset.i]));
+ $$('[data-ip]').forEach(e=>e.placeholder=lang==='es'?HES[e.dataset.ip]:(HEU[e.dataset.ip]??HES[e.dataset.ip]));
+ $$('[data-ia]').forEach(e=>e.setAttribute('aria-label',lang==='es'?HES[e.dataset.ia]:(HEU[e.dataset.ia]??HES[e.dataset.ia])));
+ for(const b of [$('#h-lang'),$('#st-lang')]){b.setAttribute('lang',lang==='es'?'eu':'es');b.setAttribute('aria-label',t('langAria'))}
+ $('#h-lang').textContent=t('langBtn');$('#st-lang').textContent=t('langLong')}
+function setLang(l){lang=l;A.lang=l;savePrefs();applyLang();if(!$('#start').hidden)renderStart();if(P)render()}
+
+/* ---------- inicio ---------- */
+function devHTML(){return`<div class="keep"><span>${t('devPk')}</span><span>${t('devPl')}</span></div>`}
+function renderStart(){
+ const own=rd(store(),KO);const has=own&&validate(own)&&(Object.keys(own.people).length>1||tx(own.people[own.ego]?.name));
+ $('#st-own-t').textContent=t(has?'ownCont':'ownNew');$('#st-own-s').textContent=has?t('ownContS',Object.keys(own.people).length,progOf(own)):t('ownNewS');
+ $('#st-devs').innerHTML=devHTML();
+ $('#st-lvs').innerHTML=['12','34','b','pro'].map(l=>`<label><input type="radio" name="slv" value="${l}"${A.level===l?' checked':''}>${esc(L2(LV[l].n))}</label>`).join('');}
+function showStart(){$('#start').hidden=false;renderStart();setTimeout(()=>$('#st-ex').focus(),30)}
+function setDevice(d){if(d===A.device)return;const from=store();const o=rd(from,KO),e=rd(from,KE);A.device=d;savePrefs();const to=store();
+ if(o)wr(to,KO,o);if(e)wr(to,KE,e);rm(from,KO);rm(from,KE);if(P)persist();dirty=d==='shared';toast(t(d==='shared'?'devMoved':'devToP'));renderHeader()}
+$('#st-devs').addEventListener('change',e=>{if(e.target.name==='sdev')setDevice(e.target.value)});
+$('#st-lvs').addEventListener('change',e=>{if(e.target.name==='slv'){A.level=e.target.value;savePrefs()}});
+$('#st-lang').addEventListener('click',()=>setLang(lang==='es'?'eu':'es'));
+$('#st-ex').addEventListener('click',()=>enter('example'));
+$('#st-own').addEventListener('click',()=>enter('own'));
+$('#st-open').addEventListener('click',()=>openOpen());
+function enter(kind,obj){
+ cur=kind;P=obj||rd(store(),kind==='example'?KE:KO);if(!validate(P))P=kind==='example'?clone(EXAMPLE):fresh();P.kind=kind;
+ hist=[];sel=null;panelOpen=false;editing=false;testEdit=null;findEdit=null;tlWho=kind==='example'?'p4':'all';fitted=false;
+ A.last=kind;A.visited=true;savePrefs();persist();$('#start').hidden=true;setView('tree');render();
+}
+
+/* ---------- cabecera, recorrido, menú ---------- */
+function progOf(p){const n=p.nb||{};let k=0;if(tx(n.q).trim())k++;if((p.sources||[]).length||(p.tests||[]).some(x=>tx(x.a).trim()&&(!n.who||x.about===n.who)))k++;if((n.finds||[]).some(f=>tx(f.text).trim()&&f.kind))k++;if(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())k++;return k}
+function renderHeader(){
+ const ex=cur==='example',ch=$('#h-proj');ch.className='chip'+(ex?' ex':'');ch.textContent=ex?t(mq.matches?'projEx2':'projEx'):t('projOwn');ch.setAttribute('aria-label',(ex?t('projEx'):t('projOwn'))+'. '+t('m-proj'));
+ $('#h-undo').disabled=!hist.length;const pg=progOf(P);$('#pg').textContent=pg+'/4';$('#pg').setAttribute('aria-label',t('progress',pg));
+ $('#shband').hidden=A.device!=='shared';$('#sh-st').textContent=dirty?t('shDirty'):t('shClean');
+ $('#m-dev').textContent=t('privS');
+ $$('#m-lv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===A.level));
+ $('#m-tour').hidden=!ex;$('#m-reset-t').textContent=t(ex?'resetEx':'resetOwn');
+ $('#z-home-t').textContent=t('backTo',nm(P.ego));$('#z-home').setAttribute('aria-label',t('backTo',nm(P.ego)));
+}
+function tourDone(){return[true,!!P.seen?.ros,P.tests.some(x=>x.about==='p4'&&testOk(x)),P.events.some(e=>e.who==='p4'),!!P.seen?.prev]}
+function renderTour(){
+ const show=cur==='example'&&A.tour;$('#tour').hidden=!show;if(!show)return;
+ const d=tourDone(),i=d.indexOf(false),S=lang==='es'?D.tour:D.tourEu;
+ if(i<0){$('#tour-n').textContent='';$('#tour-cur').textContent=t('tourDone');$('#tour-go').hidden=true}
+ else{$('#tour-n').textContent=t('tourN',i+1);$('#tour-cur').textContent=S[i][0];$('#tour-go').hidden=false}
+ $('#tour-list').innerHTML=S.map((s,k)=>`<li class="${d[k]?'ok':''}${k===i?' now':''}"><b>${k+1}. ${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+}
+$('#tour-tg').addEventListener('click',()=>{const l=$('#tour-list');l.hidden=!l.hidden;$('#tour-tg').setAttribute('aria-expanded',!l.hidden)});
+$('#tour-x').addEventListener('click',()=>{A.tour=false;savePrefs();renderTour()});
+$('#tour-go').addEventListener('click',()=>{const i=tourDone().indexOf(false);
+ if(i===1){setView('tree');openPanel('p4')}
+ else if(i===2){setView('tree');const x=P.tests.find(x=>x.about==='p4'&&!testOk(x));openPanel('p4',false);testEdit=x?x.id:'new';renderPanel();setTimeout(()=>{const f=$('#tf-a')||$('#tf-q');f?.scrollIntoView({block:'center'});f?.focus()},60)}
+ else if(i===3){const x=P.tests.find(x=>x.about==='p4');openEv('p4',x?.id||'')}
+ else if(i===4){setView('nb');setTimeout(()=>$('#nbs4')?.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}),40)}});
+const menu=$('#menu');
+function toggleMenu(open){menu.hidden=!open;$('#h-menu').setAttribute('aria-expanded',open);if(open)setTimeout(()=>menu.querySelector('button').focus(),10)}
+$('#h-menu').addEventListener('click',e=>{e.stopPropagation();toggleMenu(menu.hidden)});
+document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==$('#h-menu'))toggleMenu(false)});
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);$('#h-menu').focus()}});
+$('#m-save').addEventListener('click',()=>{toggleMenu(false);saveCopy()});
+$('#m-open').addEventListener('click',()=>{toggleMenu(false);openOpen()});
+$('#m-img').addEventListener('click',()=>{toggleMenu(false);openImg()});
+$('#m-lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A.level=b.dataset.lv;savePrefs();render()});
+$('#m-priv').addEventListener('click',()=>{toggleMenu(false);$('#pr-devs').innerHTML=devHTML();$('#privD').showModal()});
+$('#pr-devs').addEventListener('change',e=>{if(e.target.name==='pdev')setDevice(e.target.value)});
+$('#pr-close').addEventListener('click',()=>$('#privD').close());
+$('#pr-dl').addEventListener('click',()=>saveCopy());
+$('#m-tour').addEventListener('click',()=>{toggleMenu(false);A.tour=true;savePrefs();renderTour();$('#tour-list').hidden=false;$('#tour-tg').setAttribute('aria-expanded',true)});
+$('#m-proj').addEventListener('click',()=>{toggleMenu(false);showStart()});
+$('#h-home').addEventListener('click',()=>showStart());
+$('#h-proj').addEventListener('click',()=>showStart());
+$('#m-reset').addEventListener('click',e=>twice(e.currentTarget,()=>{toggleMenu(false);change(()=>{P=cur==='example'?clone(EXAMPLE):fresh()});sel=null;panelOpen=false;fitted=false;render()}));
+$('#h-undo').addEventListener('click',undo);
+$('#h-lang').addEventListener('click',()=>setLang(lang==='es'?'eu':'es'));
+$('#sh-dl').addEventListener('click',()=>saveCopy());
+
+/* ---------- vistas ---------- */
+const scr={};
+function setView(v){const old=$('#v-'+view);if(old)scr[view]=old.scrollTop;view=v;
+ for(const k of['tree','time','nb','words']){$('#v-'+k).hidden=k!==v;$('#tb-'+k).setAttribute('aria-selected',k===v);$('#tb-'+k).tabIndex=k===v?0:-1}
+ render();if(v!=='tree')$('#v-'+v).scrollTop=scr[v]||0}
+$$('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+$('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const b=$$('.tabs [role=tab]'),i=b.indexOf(document.activeElement);if(i<0)return;const n=b[(i+(e.key==='ArrowRight'?1:-1)+b.length)%b.length];n.focus();n.click()});
+function render(){if(!P)return;rels();renderHeader();renderTour();
+ if(view==='tree'){renderTree();renderPanel()}else if(view==='time')renderTime();else if(view==='nb')renderNb();else renderWords()}
+
+/* ---------- árbol ---------- */
+const stage=$('#stage'),wrap=$('#wrap'),plane=$('#plane'),panel=$('#panel');
+function layout(){
+ const ids=ORD.slice(),x={},ped=new Set();
+ function tidy(id,left,d){ped.add(id);const ps=parentsOf(id).filter(p=>R[p]&&!ped.has(p)&&R[p].g===R[id].g+1);
+  if(!ps.length||d>9){x[id]=left;return 1}let c=left;for(const p of ps)c+=tidy(p,c,d+1);x[id]=ps.reduce((s,p)=>s+x[p],0)/ps.length;return c-left}
+ tidy(P.ego,0,0);const x0=x[P.ego],out=v=>v>=x0?1:-1;
+ for(const id of ids){if(x[id]!=null)continue;const r=R[id],v=r.via;
+  if(r.step==='d'){const ps=P.links.filter(l=>(l.t==='parent'||l.t==='care')&&l.b===id&&x[l.a]!=null).map(l=>x[l.a]);x[id]=ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:x[v]}
+  else if(r.step==='u')x[id]=x[v]+(r.care?1.2:0.5)*(v===P.ego?1:out(x[v]));
+  else if(r.step==='s')x[id]=x[v]+(v===P.ego?1:out(x[v]))*1.01;
+  else x[id]=x[v]+(v===P.ego?-1:out(x[v]))*1.02}
+ const ghosts=[];
+ if(cur==='own'&&!P.links.some(l=>(l.t==='parent'||l.t==='care')&&l.b===P.ego)){ghosts.push({id:'#g1',g:1,x:x0-.5},{id:'#g2',g:1,x:x0+.5})}
+ const rows={};for(const id of ids)(rows[R[id].g]??=[]).push({id,x:x[id],p:ped.has(id),o:ORD.indexOf(id)});for(const g of ghosts)(rows[g.g]??=[]).push({id:g.id,x:g.x,p:false,o:999});
+ for(const g in rows){const it=rows[g].sort((a,b)=>a.x-b.x||(b.p-a.p)||(a.o-b.o));
+  const rt=it.filter(a=>a.x>=x0),lf=it.filter(a=>a.x<x0).sort((a,b)=>b.x-a.x||(b.p-a.p)||(a.o-b.o));
+  for(let i=1;i<rt.length;i++)if(rt[i].x<rt[i-1].x+1)rt[i].x=rt[i-1].x+1;
+  let lim=rt.length?rt[0].x:Infinity;for(const a of lf){if(a.x>lim-1)a.x=lim-1;lim=a.x}
+  for(const a of it){if(a.id[0]==='#')ghosts.find(g=>g.id===a.id).x=a.x;else x[a.id]=a.x}}
+ const all=[...ids.map(i=>x[i]),...ghosts.map(g=>g.x)],mn=Math.min(...all),mx=Math.max(...all);
+ const gs=[...ids.map(i=>R[i].g),...ghosts.map(g=>g.g)],maxG=Math.max(...gs),minG=Math.min(...gs);
+ const pos={};for(const id of ids)pos[id]={X:(x[id]-mn)*SW+PAD,Y:(maxG-R[id].g)*RH+PAD+20};
+ for(const g of ghosts){g.X=(g.x-mn)*SW+PAD;g.Y=(maxG-g.g)*RH+PAD+20}
+ const W=(mx-mn)*SW+CW+PAD*2,H=(maxG-minG)*RH+CH+PAD*2+20;
+ const segs=[],groups={};
+ for(const c of ids){const ps=parentsOf(c).filter(p=>pos[p]&&R[p].g===R[c].g+1).sort();if(!ps.length)continue;const k=ps.join(',');(groups[k]??={ps,ch:[]}).ch.push(c)}
+ for(const k in groups){const{ps,ch}=groups[k];const cx=i=>pos[i].X+CW/2;
+  if(ps.length===1){for(const c of ch)segs.push({k:'par',x1:cx(ps[0]),y1:pos[ps[0]].Y+CH,x2:cx(c),y2:pos[c].Y});continue}
+  const jx=ps.reduce((s,p)=>s+cx(p),0)/ps.length,jy=pos[ch[0]].Y-GY/2+6;
+  for(const p of ps)segs.push({k:'par',x1:cx(p),y1:pos[p].Y+CH,x2:jx,y2:jy,j:1});
+  for(const c of ch)segs.push({k:'par',x1:jx,y1:jy,x2:cx(c),y2:pos[c].Y,j:2})}
+ for(const l of P.links){if(!pos[l.a]||!pos[l.b])continue;const A_=pos[l.a],B=pos[l.b];
+  if(l.t==='care')segs.push({k:'care',x1:A_.X+CW/2,y1:A_.Y+CH,x2:B.X+CW/2,y2:B.Y});
+  else if(l.t==='partner'&&A_.Y===B.Y){const[L_,Rr]=A_.X<B.X?[A_,B]:[B,A_];segs.push({k:'pair',x1:L_.X+CW,y1:L_.Y+CH/2,x2:Rr.X,y2:Rr.Y+CH/2,s:1})}
+  else if(l.t==='sib'&&A_.Y===B.Y){const pa=parentsOf(l.a),pb=parentsOf(l.b);if(!pa.some(p=>pb.includes(p)))segs.push({k:'sib',x1:A_.X+CW/2,y1:A_.Y,x2:B.X+CW/2,y2:B.Y,b:1})}}
+ return{ids,pos,W,H,segs,ghosts}
+}
+function segD(s){if(s.s)return`M${s.x1} ${s.y1}H${s.x2}`;if(s.b)return`M${s.x1} ${s.y1}v-14H${s.x2}v14`;const ym=(s.y1+s.y2)/2;return`M${s.x1} ${s.y1}C${s.x1} ${ym} ${s.x2} ${ym} ${s.x2} ${s.y2}`}
+function cardHTML(id){const p=per(id),{X,Y}=Lay.pos[id],pend=P.tests.some(x=>x.about===id&&!answered(x)),pl=tx(p.place);
+ const aria=`${nm(id)}${p.nick&&tx(p.name)?` «${tx(p.nick)}»`:''}. ${id===P.ego?t('refPerson'):relLabel(id)}. ${yr(p.born,true)}${pl?', '+pl:''}${pend?'. '+t('pendShort'):''}`;
+ return`<button class="card${id===sel?' sel':''}${id===P.ego?' ego':''}" data-id="${esc(id)}" style="left:${X}px;top:${Y}px" aria-label="${esc(aria)}" aria-pressed="${id===sel}"${pend?` title="${esc(t('pendShort'))}"`:''}>${portrait(id)}<span class="tx"><span class="rw">${esc(cardWord(id))}</span><span class="nm">${esc(nm(id))}${p.nick&&tx(p.name)?` <i>«${esc(tx(p.nick))}»</i>`:''}</span><span class="yr">${esc(lifeYears(p))}${pl?' · '+esc(pl):''}</span></span>${pend?'<span class="pd"></span>':''}</button>`}
+function renderTree(){
+ const hadFocus=document.activeElement?.closest?.('.card')?.dataset.id;
+ Lay=layout();plane.style.width=Lay.W+'px';plane.style.height=Lay.H+'px';
+ plane.innerHTML=`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
+ $('#v-tree').classList.toggle('open',panelOpen);
+ if(!fitted){fitted=true;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||P.ego)})}else applyZoom();
+ if(hadFocus)plane.querySelector(`.card[data-id="${CSS.escape(hadFocus)}"]`)?.focus({preventScroll:true});
+}
+function applyZoom(){if(!Lay)return;plane.style.transform=`scale(${z})`;wrap.style.width=Lay.W*z+'px';wrap.style.height=Lay.H*z+'px';$('#z-val').textContent=Math.round(z*100)+'%'}
+function setZoom(nz){const cx=(stage.scrollLeft+stage.clientWidth/2-wrap.offsetLeft)/z,cy=(stage.scrollTop+stage.clientHeight/2)/z;z=Math.max(.4,Math.min(1.6,nz));applyZoom();stage.scrollLeft=cx*z-stage.clientWidth/2+wrap.offsetLeft;stage.scrollTop=cy*z-stage.clientHeight/2}
+function fitZoom(init){if(!Lay)return;const w=stage.clientWidth-16,h=stage.clientHeight-70;let f=Math.min(1,w/Lay.W,init&&mq.matches?1:h/Lay.H);if(init&&mq.matches)f=Math.max(f,.82);z=Math.max(.4,f);applyZoom()}
+function centerOn(id,smooth){const p=Lay?.pos[id];if(!p)return;let vh=stage.clientHeight;
+ if(mq.matches&&panelOpen&&!panel.hidden){const pr=panel.getBoundingClientRect(),sr=stage.getBoundingClientRect();vh=Math.max(140,pr.top-sr.top)}
+ stage.scrollTo({left:wrap.offsetLeft+(p.X+CW/2)*z-stage.clientWidth/2,top:(p.Y+CH/2)*z-vh/2,behavior:smooth&&!reduce?'smooth':'auto'})}
+$('#z-in').addEventListener('click',()=>setZoom(z+.15));
+$('#z-out').addEventListener('click',()=>setZoom(z-.15));
+$('#z-fit').addEventListener('click',()=>{fitZoom();centerOn(sel||P.ego)});
+$('#z-home').addEventListener('click',()=>{centerOn(P.ego,true);plane.querySelector(`.card[data-id="${CSS.escape(P.ego)}"]`)?.focus({preventScroll:true})});
+$('#add').addEventListener('click',()=>openAdd(sel||P.ego,'parent'));
+plane.addEventListener('click',e=>{const g=e.target.closest('.ghost');if(g){openAdd(P.ego,'parent');return}const c=e.target.closest('.card');if(c)openPanel(c.dataset.id)});
+plane.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(!c||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
+ const id=c.dataset.id,p=Lay.pos[id];let best=null,bd=1e9;
+ for(const o of Lay.ids){if(o===id)continue;const q=Lay.pos[o],dx=q.X-p.X,dy=q.Y-p.Y;let ok=false,d=0;
+  if(e.key==='ArrowUp'){ok=dy<0;d=-dy*3+Math.abs(dx)}else if(e.key==='ArrowDown'){ok=dy>0;d=dy*3+Math.abs(dx)}else if(e.key==='ArrowLeft'){ok=dy===0&&dx<0;d=-dx}else{ok=dy===0&&dx>0;d=dx}
+  if(ok&&d<bd){bd=d;best=o}}
+ if(best){const b=plane.querySelector(`.card[data-id="${CSS.escape(best)}"]`);b.focus({preventScroll:true});const r=b.getBoundingClientRect(),s=stage.getBoundingClientRect();if(r.left<s.left||r.right>s.right||r.top<s.top||r.bottom>s.bottom)centerOn(best,true)}});
+new ResizeObserver(()=>{if(view==='tree'&&Lay)applyZoom()}).observe(stage);
+mq.addEventListener('change',()=>{if(P)render()});
+
+/* ---------- ficha ---------- */
+function openPanel(id,focus=true){sel=id;panelOpen=true;editing=false;testEdit=null;
+ if(cur==='example'&&id==='p4'&&!P.seen?.ros){P.seen={...P.seen,ros:1};persist()}
+ renderTree();renderPanel();renderTour();if(focus)setTimeout(()=>$('#pn-name')?.focus({preventScroll:true}),20);setTimeout(()=>centerOn(id,true),mq.matches?60:0)}
+function closePanel(){const id=sel;panelOpen=false;panel.hidden=true;editing=false;testEdit=null;$('#v-tree').classList.remove('open');
+ requestAnimationFrame(()=>{centerOn(id,false);plane.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})})}
+function selOpts(list,val,extra=''){return extra+list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('')}
+const peopleOpts=(excl)=>ORD.filter(i=>i!==excl).map(i=>[i,`${nm(i)} · ${cardWord(i)}`]);
+function linkText(l,id){const o=l.a===id?l.b:l.a,n=nm(o);if(l.t==='parent')return t(l.a===id?'lk_parent':'lk_child',n);if(l.t==='care')return t(l.a===id?'lk_care':'lk_cared',n);return t(l.t==='partner'?'lk_partner':'lk_sib',n)}
+function renderPanel(){
+ if(!panelOpen||!sel||!per(sel)){panel.hidden=true;$('#v-tree').classList.remove('open');return}
+ panel.hidden=false;$('#v-tree').classList.add('open');
+ const id=sel,p=per(id),ts=P.tests.filter(x=>x.about===id),evs=P.events.filter(e=>e.who===id),lks=P.links.filter(l=>l.a===id||l.b===id),lv=LV[A.level];
+ const iq=cur==='example'&&id==='p4'?lv.iq[lang==='es'?0:1]:[...lv.iq[lang==='es'?0:1].slice(0,2),...GENQ[lang==='es'?0:1].slice(0,2)];
+ let h=`<div class="pn-h"><span class="k">${t('ficha')}</span><button class="btn sm q" data-act="lang" lang="${lang==='es'?'eu':'es'}">${t('langLong')}</button><button class="x" data-act="close" aria-label="${t('close')}">×</button></div><div class="pn-b">`;
+ h+=`<div class="idc"><button class="pt" data-act="photo" aria-label="${esc(t('photoAria',nm(id)))}">${p.photo&&String(p.photo).startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="">`:esc(initials(nm(id)))}</button><div><h2 id="pn-name" tabindex="-1">${esc(nm(id))}${p.nick&&tx(p.name)?` <i>«${esc(tx(p.nick))}»</i>`:''}</h2><p class="relline">${esc(relLabel(id))}</p></div></div>`;
+ if(!editing){
+  h+=`<dl class="facts"><div><dt>${t('born')}</dt><dd>${esc(yr(p.born,true))}</dd></div><div><dt>${t('place')}</dt><dd>${esc(tx(p.place)||'—')}</dd></div><div><dt>${t('job')}</dt><dd>${esc(tx(p.job)||'—')}</dd></div>${p.died&&(p.died.y||p.died.q==='unknown')?`<div><dt>${t('died')}</dt><dd>${esc(yr(p.died,true))}</dd></div>`:''}</dl>`;
+  if(tx(p.story))h+=`<p class="story">${esc(tx(p.story))}</p>`;
+  h+=`<div class="row"><button class="btn sm" data-act="edit">${t('editData')}</button><button class="btn sm q" data-act="photo">${t(p.photo?'photoCh':'photoAdd')}</button>${p.photo?`<button class="btn sm q dan" data-act="rmphoto">${t('photoRm')}</button>`:''}</div>`;
+ }else{
+  const b=p.born||{},d=p.died||{};
+  h+=`<form class="frm" id="pf"><div class="f2"><label class="f">${t('f-name')}<input type="text" id="pf-name" value="${esc(tx(p.name))}"></label><label class="f">${t('f-nick')}<input type="text" id="pf-nick" value="${esc(tx(p.nick))}"></label></div>
+  <div class="f2"><label class="f">${t('f-by')}<input type="number" id="pf-by" min="1800" max="2100" value="${b.y??''}"></label><label class="f">${t('f-bq')}<select id="pf-bq">${selOpts([['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],b.y?b.q:'unknown')}</select></label></div>
+  <div class="f2"><label class="f">${t('fDq')}<select id="pf-dq">${selOpts([['',t('dqNo')],['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],p.died?(p.died.y?p.died.q:'unknown'):'')}</select></label><label class="f">${t('fDied')}<input type="number" id="pf-dy" min="1800" max="2100" value="${d.y??''}"></label></div>
+  <label class="f">${t('fPlace')}<input type="text" id="pf-place" value="${esc(tx(p.place))}"></label><label class="f">${t('fJob')}<input type="text" id="pf-job" value="${esc(tx(p.job))}"></label>
+  <label class="f">${t('f-g')}<select id="pf-g">${selOpts([['f',t('g-f')],['m',t('g-m')],['x',t('g-x')]],p.g||'x')}</select></label>
+  <label class="f">${t('fStory')}<textarea id="pf-story">${esc(tx(p.story))}</textarea></label>
+  <div class="act"><button type="button" class="btn" data-act="cancel-edit">${t('cancel')}</button><button class="btn pri" type="submit">${t('save')}</button></div></form>`}
+ h+=`<section class="sec"><h3>${t('tests')} <span class="tag g">${ts.length}</span></h3>`;
+ for(const x of ts){if(testEdit===x.id){h+=testForm(x,iq);continue}
+  const ok=testOk(x);h+=`<article class="it${ok?'':' pend'}"><p class="q">${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»</blockquote>`:`<p class="pendl">${t('pending')}</p>`}${answered(x)&&!ok?`<p class="pendl">${t('pendFrom')}</p>`:''}${fromName(x.from)||x.when?`<p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:''}<div class="row"><button class="btn sm" data-act="edittest" data-x="${esc(x.id)}">${t(answered(x)?'edit':'answer')}</button>${answered(x)?`<button class="btn sm q" data-act="situar" data-x="${esc(x.id)}">${t('situar')}</button>`:''}<button class="btn sm q dan" data-act="deltest" data-x="${esc(x.id)}" aria-label="${t('delT')}">${t('delT')}</button></div></article>`}
+ if(testEdit==='new')h+=testForm(null,iq);else h+=`<button class="btn sm" data-act="addtest">${t('testNew')}</button>`;
+ h+=`</section><section class="sec"><h3>${t('evs')}</h3>`;
+ if(!evs.length)h+=`<p class="hint">${t('evNone')}</p>`;
+ for(const ev of evs){const e=est(ev);h+=`<article class="it"><p class="q">${esc(estShort(e))} · ${esc(tx(ev.what))}</p><p class="meta">${t('memL')}: «${esc(memText(ev))}»${tx(ev.place)?` · ${t('plL')}: «${esc(tx(ev.place))}»`:''}</p><div class="row"><button class="btn sm q" data-act="gotl">${t('goTl')}</button><button class="btn sm q" data-act="editev" data-x="${esc(ev.id)}">${t('edit')}</button><button class="btn sm q dan" data-act="delev" data-x="${esc(ev.id)}">${t('delT')}</button></div></article>`}
+ h+=`<button class="btn sm" data-act="addev">${t('evAdd')}</button></section><section class="sec"><h3>${t('links')}</h3><div>`;
+ h+=lks.map(l=>`<div class="lnk"><span>${esc(linkText(l,id))}</span><button data-act="dellink" data-x="${esc(l.id)}" aria-label="${esc(t('rmLink')+': '+linkText(l,id))}">×</button></div>`).join('');
+ h+=`</div><button class="btn sm" data-act="addlink">${t('linkAdd')}</button></section>`;
+ h+=`<div class="pn-f"><button class="btn pri" data-act="addrel">${esc(fixRen(t('addRel',nm(id))))}</button>${id!==P.ego?`<button class="btn q dan" data-act="del">${t('del')}</button>`:''}</div></div>`;
+ panel.innerHTML=h;
+}
+function testForm(x,iq){const from=x?.from||'',isX=from.startsWith('x:');const ex=cur==='example'&&x&&x.id==='t1';
+ return`<form class="frm" id="tf" data-x="${esc(x?.id||'')}"><div><p class="hint">${t('sugQ')}</p><div class="chips">${iq.map(q=>`<button type="button" data-act="chip">${esc(q)}</button>`).join('')}</div></div>
+ <label class="f">${t('testQ')}<input type="text" id="tf-q" value="${esc(tx(x?.q))}"></label>
+ <label class="f">${t('testA')}<small>${t('testAh')}</small><textarea id="tf-a">${esc(tx(x?.a))}</textarea></label>
+ ${ex?`<button type="button" class="btn sm q" data-act="simans">${t('simAns')} <span class="tag">${t('simTag')}</span></button>`:''}
+ <div class="f2"><label class="f">${t('testFrom')}<select id="tf-from">${selOpts([...peopleOpts(null).map(([v,l])=>[v,l]),['x',t('testOther')]],isX?'x':from,`<option value="">—</option>`)}</select></label><label class="f">${t('testWhen')}<input type="date" id="tf-when" value="${esc(x?.when||'')}"></label></div>
+ <label class="f" id="tf-xl"${isX?'':' hidden'}>${t('testOtherN')}<input type="text" id="tf-x" value="${esc(isX?from.slice(2):'')}"></label>
+ <p class="pendl" id="tf-st" aria-live="polite"></p>
+ <div class="act"><button type="button" class="btn" data-act="canceltest">${t('cancel')}</button><button class="btn pri" type="submit">${t('saveTest')}</button></div></form>`}
+function tfStatus(){const a=$('#tf-a')?.value.trim(),f=$('#tf-from')?.value,w=$('#tf-when')?.value;const s=$('#tf-st');if(!s)return;s.textContent=!a?t('pending'):(!f||!w)?t('pendFrom'):''}
+panel.addEventListener('input',e=>{if(e.target.closest('#tf'))tfStatus()});
+panel.addEventListener('change',e=>{if(e.target.id==='tf-from'){$('#tf-xl').hidden=e.target.value!=='x';tfStatus()}});
+const photoIn=document.createElement('input');photoIn.type='file';photoIn.accept='image/*';photoIn.hidden=true;document.body.appendChild(photoIn);
+photoIn.addEventListener('change',()=>{const f=photoIn.files[0];photoIn.value='';if(!f)return;const rdr=new FileReader();rdr.onload=()=>{const im=new Image();im.onload=()=>{const s=220,c=document.createElement('canvas');const r=Math.max(s/im.width,s/im.height);c.width=s;c.height=s;const g=c.getContext('2d');g.drawImage(im,(s-im.width*r)/2,(s-im.height*r)/2,im.width*r,im.height*r);const url=c.toDataURL('image/jpeg',.82);const id=sel;change(()=>{per(id).photo=url})};im.src=rdr.result};rdr.readAsDataURL(f)});
+panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest('form')){e.stopPropagation();closePanel()}});
+panel.addEventListener('submit',e=>{e.preventDefault();const id=sel;
+ if(e.target.id==='pf'){const v=k=>$('#pf-'+k).value;const by=parseInt(v('by')),bq=v('bq'),dq=v('dq'),dy=parseInt(v('dy'));
+  if(!v('name').trim()&&!v('nick').trim()&&id!==P.ego){toast(t('needName'));return}
+  editing=false;change(()=>{const p=per(id);p.name=v('name').trim();p.nick=v('nick').trim();p.born=bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq};p.died=dq?{y:dq==='unknown'?null:(dy||null),q:dq==='unknown'||!dy?'unknown':dq}:null;p.place=v('place').trim();p.job=v('job').trim();p.g=v('g');p.story=v('story').trim()});setTimeout(()=>$('#pn-name')?.focus(),20)}
+ else if(e.target.id==='tf'){const xid=e.target.dataset.x,q=$('#tf-q').value.trim(),a=$('#tf-a').value.trim(),fs=$('#tf-from').value,from=fs==='x'?($('#tf-x').value.trim()?'x:'+$('#tf-x').value.trim():''):fs,when=$('#tf-when').value;
+  if(!q){$('#tf-q').focus();return}
+  testEdit=null;change(()=>{if(xid){const x=P.tests.find(x=>x.id===xid);Object.assign(x,{q,a,from,when})}else P.tests.push({id:uid('t'),about:id,q,a,from,when})})}});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=sel,x=b.dataset.x;
+ if(a==='close')closePanel();
+ else if(a==='lang')setLang(lang==='es'?'eu':'es');
+ else if(a==='photo')photoIn.click();
+ else if(a==='rmphoto')change(()=>{delete per(id).photo});
+ else if(a==='edit'){editing=true;renderPanel();$('#pf-name')?.focus()}
+ else if(a==='cancel-edit'){editing=false;renderPanel()}
+ else if(a==='addtest'){testEdit='new';renderPanel();$('#tf-q')?.focus()}
+ else if(a==='edittest'){testEdit=x;renderPanel();const f=$('#tf-a');f?.focus();tfStatus()}
+ else if(a==='canceltest'){testEdit=null;renderPanel()}
+ else if(a==='chip'){$('#tf-q').value=b.textContent;$('#tf-a').focus()}
+ else if(a==='simans'){$('#tf-a').value=tx(SIM_A);$('#tf-from').value='p4';$('#tf-when').value=today();$('#tf-xl').hidden=true;tfStatus()}
+ else if(a==='deltest')twice(b,()=>change(()=>{P.tests=P.tests.filter(y=>y.id!==x);P.events.forEach(ev=>{if(ev.src===x)ev.src=''})}));
+ else if(a==='situar')openEv(id,x);
+ else if(a==='addev')openEv(id,P.tests.find(y=>y.about===id&&answered(y))?.id||'');
+ else if(a==='editev')openEv(id,null,x);
+ else if(a==='delev')twice(b,()=>change(()=>{P.events=P.events.filter(y=>y.id!==x);P.nb.finds.forEach(f=>{if(f.ref==='ev:'+x)f.ref=''})}));
+ else if(a==='gotl'){tlWho=id;setView('time')}
+ else if(a==='dellink'){const lost=connectedWithout(k=>{k.links=k.links.filter(l=>l.id!==x)});if(lost.length){toast(t('linkBlock'));return}change(()=>{P.links=P.links.filter(l=>l.id!==x)})}
+ else if(a==='addlink')openAdd(id,'parent','old');
+ else if(a==='addrel')openAdd(id,'parent');
+ else if(a==='del'){if(id===P.ego){toast(t('delEgo'));return}const lost=connectedWithout(k=>{delete k.people[id];k.links=k.links.filter(l=>l.a!==id&&l.b!==id)});if(lost.length){toast(t('delBlock',lost.map(nm).join(', ')));return}
+  twice(b,()=>{panelOpen=false;sel=null;change(()=>{delete P.people[id];P.links=P.links.filter(l=>l.a!==id&&l.b!==id);P.tests=P.tests.filter(y=>y.about!==id);P.events=P.events.filter(y=>y.who!==id);if(P.nb.who===id)P.nb.who=''})})}});
+
+/* ---------- añadir persona o vínculo ---------- */
+const addD=$('#addD');
+function openAdd(anchor,type,mode='new'){rels();$('#ad-anchor').innerHTML=selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),anchor);
+ $$('[name=ad-t]').forEach(r=>r.checked=r.value===type);$$('[name=ad-m]').forEach(r=>r.checked=r.value===mode);
+ for(const k of['name','nick','by'])$('#ad-'+k).value='';$('#ad-bq').value='exact';$('#ad-g').value='x';$('#ad-err').hidden=true;adRefresh();addD.showModal();(mode==='new'?$('#ad-name'):$('#ad-other')).focus()}
+function adRefresh(){const an=$('#ad-anchor').value,ty=$('[name=ad-t]:checked').value,mode=$('[name=ad-m]:checked').value;
+ $('#ad-newf').hidden=mode!=='new';$('#ad-oldf').hidden=mode!=='old';
+ if(mode==='old')$('#ad-other').innerHTML=selOpts(peopleOpts(an),$('#ad-other').value,`<option value="">—</option>`);
+ let ex='';
+ if(ty==='child'){const co=new Set();for(const l of P.links){if(l.t==='partner'&&(l.a===an||l.b===an))co.add(l.a===an?l.b:l.a)}
+  for(const l of P.links)if(l.t==='parent'&&l.a===an)for(const m of P.links)if(m.t==='parent'&&m.b===l.b&&m.a!==an)co.add(m.a);
+  ex=[...co].map(c=>`<label class="chk"><input type="checkbox" name="ad-x" value="${esc(c)}"${co.size===1?' checked':''}>${esc(t('alsoChild',nm(c)))}</label>`).join('')}
+ else if(ty==='sib'&&mode==='new'){ex=parentsOf(an).map(c=>`<label class="chk"><input type="checkbox" name="ad-x" value="${esc(c)}" checked>${esc(t('shareP',nm(c)))}</label>`).join('')}
+ $('#ad-extra').innerHTML=fixRen(ex)}
+addD.addEventListener('change',e=>{if(['ad-anchor'].includes(e.target.id)||['ad-t','ad-m'].includes(e.target.name))adRefresh()});
+$('#ad-cancel').addEventListener('click',()=>addD.close());
+$('#ad-form').addEventListener('submit',e=>{e.preventDefault();const an=$('#ad-anchor').value,ty=$('[name=ad-t]:checked').value,mode=$('[name=ad-m]:checked').value,err=$('#ad-err');
+ const xs=$$('[name=ad-x]:checked').map(c=>c.value);
+ let nid;
+ if(mode==='new'){const name=$('#ad-name').value.trim(),nick=$('#ad-nick').value.trim();if(!name&&!nick){err.textContent=t('needName');err.hidden=false;$('#ad-name').focus();return}
+  const by=parseInt($('#ad-by').value),bq=$('#ad-bq').value;nid=uid('p');
+  change(()=>{P.people[nid]={name,nick,g:$('#ad-g').value,born:bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq}};const L=(a,b,t)=>P.links.push({id:uid('l'),a,b,t});
+   if(ty==='parent')L(nid,an,'parent');else if(ty==='care')L(nid,an,'care');else if(ty==='child'){L(an,nid,'parent');xs.forEach(c=>L(c,nid,'parent'))}
+   else if(ty==='partner')L(an,nid,'partner');else if(ty==='sib'){if(xs.length)xs.forEach(c=>L(c,nid,'parent'));else L(an,nid,'sib')}},true)}
+ else{nid=$('#ad-other').value;if(!nid){err.textContent=t('needOther');err.hidden=false;return}
+  const pair=ty==='parent'?[nid,an,'parent']:ty==='care'?[nid,an,'care']:ty==='child'?[an,nid,'parent']:[an,nid,ty];
+  if(P.links.some(l=>l.t===pair[2]&&((l.a===pair[0]&&l.b===pair[1])||(['sib','partner'].includes(l.t)&&l.a===pair[1]&&l.b===pair[0])))){err.textContent=t('dupLink');err.hidden=false;return}
+  change(()=>{P.links.push({id:uid('l'),a:pair[0],b:pair[1],t:pair[2]});if(ty==='child')xs.forEach(c=>{if(!P.links.some(l=>l.t==='parent'&&l.a===c&&l.b===nid))P.links.push({id:uid('l'),a:c,b:nid,t:'parent'})})},true)}
+ addD.close();if(view!=='tree')setView('tree');rels();openPanel(mode==='new'?nid:an)});
+
+/* ---------- situar en la cronología ---------- */
+const evD=$('#evD');let evCtx=null;
+function openEv(who,src,evId){rels();const ev=evId?P.events.find(e=>e.id===evId):null;evCtx={who,id:evId||null};
+ $('#ev-who').textContent=t('evWho',`${nm(who)} · ${relLabel(who)}`);
+ const ts=P.tests.filter(x=>x.about===who||x.from===who);
+ $('#ev-src').innerHTML=selOpts(ts.map(x=>[x.id,`${t('st_test')}: ${tx(x.q)}`]),ev?ev.src:src,`<option value="">${t('srcNone')}</option>`);
+ $('#ev-what').value=tx(ev?.what);$$('[name=ev-mk]').forEach(r=>r.checked=r.value===(ev?.mk||'age'));$('#ev-n').value=ev?.n??'';$('#ev-place').value=tx(ev?.place);$('#ev-pu').checked=!!ev?.pu;
+ evRefresh();evD.showModal();$('#ev-what').focus()}
+function evRefresh(){const src=$('#ev-src').value,x=P.tests.find(y=>y.id===src),mk=$('[name=ev-mk]:checked').value;
+ $('#ev-quote').hidden=!(x&&answered(x));if(x&&answered(x))$('#ev-quote').textContent=`«${tx(x.a)}» — ${fromName(x.from)}`;
+ $('#ev-nl').hidden=mk==='none';$('#ev-nlt').textContent=t(mk==='year'?'nlYear':'nlAge');
+ const e=est({who:evCtx.who,mk,n:$('#ev-n').value});
+ $('#ev-est').innerHTML=`<b>${t('memL')}:</b> «${esc(memText({mk,n:$('#ev-n').value}))}»<br><b>${t('estL')}:</b> ${esc(e.y!=null?(e.how==='year'?String(e.y):`${t('estAbout',e.y)} (${t('estRange',e.a,e.b)})`):t('noDate'))}<br><span class="hint">${esc(estText(e))}</span>`;
+ $('#ev-sim').hidden=!(cur==='example'&&src==='t1'&&x&&answered(x))}
+evD.addEventListener('input',evRefresh);evD.addEventListener('change',evRefresh);
+$('#ev-cancel').addEventListener('click',()=>evD.close());
+$('#ev-sim').addEventListener('click',()=>{$('#ev-what').value=tx(SIM_E.what);$$('[name=ev-mk]').forEach(r=>r.checked=r.value==='age');$('#ev-n').value=16;$('#ev-place').value=tx(SIM_E.place);$('#ev-pu').checked=true;evRefresh()});
+$('#ev-form').addEventListener('submit',e=>{e.preventDefault();const what=$('#ev-what').value.trim();if(!what){$('#ev-what').focus();return}
+ const o={who:evCtx.who,what,mk:$('[name=ev-mk]:checked').value,n:$('#ev-n').value===''?'':+$('#ev-n').value,place:$('#ev-place').value.trim(),pu:$('#ev-pu').checked,src:$('#ev-src').value};
+ const id=evCtx.id;change(()=>{if(id)Object.assign(P.events.find(x=>x.id===id),o);else P.events.push({id:uid('e'),...o})},true);
+ evD.close();tlWho=evCtx.who;setView('time');setTimeout(()=>{const el=$('#v-time .k-life');el?.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});el?.querySelector('button')?.focus({preventScroll:true})},60)});
+
+/* ---------- cronología ---------- */
+function promptHTML(where){const lv=LV[A.level],ex=cur==='example';const q=ex?lv.qEx:lv.qOwn,task=ex?lv.taskEx:lv.taskOwn;
+ const mud=ex&&!P.events.some(e=>e.who==='p4');
+ return`<div class="prompt"><span class="tag">${esc(t('forLv',L2(lv.n)))}</span><p class="pq">${esc(L2(q))}</p>${task?`<p>${esc(L2(task))}</p>`:''}<div class="row">${mud?`<button class="btn pri" data-act="tl-situar">${t('situarMud')}</button>`:''}${where==='tl'?`<button class="btn" data-act="go-nb">${t('goNb')}</button>`:''}</div></div>`}
+function renderTime(){
+ $('#tl-prompt').innerHTML=promptHTML('tl');
+ if(tlWho!=='all'&&!per(tlWho))tlWho='all';
+ $('#tl-who').innerHTML=selOpts([['all',t('all')],...ORD.map(i=>[i,t('only',nm(i))])],tlWho);
+ const who=tlWho==='all'?null:tlWho,ppl=who?[who]:ORD,it=[],now=new Date().getFullYear();
+ for(const id of ppl){const p=per(id);if(p.born?.y)it.push({y:p.born.y,k:'fam',o:0,txt:t('bornEv',nm(id),tx(p.place)),q:p.born.q});if(p.died?.y)it.push({y:p.died.y,k:'fam',o:0,txt:t('diedEv',nm(id))})}
+ for(const ev of P.events){if(who&&ev.who!==who)continue;const e=est(ev);it.push({y:e.y,k:'life',o:1,ev,e})}
+ let lo=-1e9,hi=1e9;if(who){const b=per(who).born;if(b?.y){lo=b.y;hi=per(who).died?.y||now}}
+ for(const[y,y2,es,eu]of EV){if((y2||y)<lo||y>hi)continue;it.push({y,y2,k:'hist',o:2,txt:lang==='es'?es:eu})}
+ const dated=it.filter(a=>a.y!=null).sort((a,b)=>a.y-b.y||a.o-b.o),und=it.filter(a=>a.y==null);
+ const ages=y=>ppl.map(id=>{const b=per(id).born,d=per(id).died;if(!b?.y||b.y>y||(d?.y&&d.y<y))return'';const a=y-b.y;return b.q==='approx'?`${nm(id)}: ≈${a}`:t('ageY',nm(id),a)}).filter(Boolean).join(' · ');
+ const inNb=id=>P.nb.finds.some(f=>f.ref==='ev:'+id);
+ const row=a=>{if(a.k==='life'){const ev=a.ev,e=a.e,s=P.tests.find(x=>x.id===ev.src),miss=evMissing(ev);
+   return`<li class="k-life"><div class="ty">${esc(e.y==null?'?':e.how==='year'?e.y:'≈'+e.y)}${e.y!=null&&e.how!=='year'?`<small>${esc(t('estRange',e.a,e.b))}</small>`:''}</div><div class="tc"><h4>${esc(nm(ev.who))}: ${esc(tx(ev.what))}</h4><dl class="lay">
+   <div class="m"><dt>${t('memL')}</dt><dd>«${esc(memText(ev))}»${s?` <span class="hint">— ${esc(t('st_test'))}: ${esc(fromName(s.from)||'—')}${s.when?', '+esc(fmtDate(s.when)):''}</span>`:''}</dd></div>
+   <div class="e"><dt>${t('estL')}</dt><dd>${esc(estShort(e))}</dd></div><div><dt></dt><dd class="hint">${esc(estText(e))}</dd></div>
+   <div class="m"><dt>${t('plL')}</dt><dd>${tx(ev.place)?`«${esc(tx(ev.place))}»`:'—'}${ev.pu?` <span class="hint">· ${t('plUnk')}</span>`:''}</dd></div>
+   ${miss.length?`<div class="x"><dt>${t('missL')}</dt><dd>${esc(miss.join(' · '))}</dd></div>`:''}</dl>
+   <div class="row">${inNb(ev.id)?`<button class="btn sm" data-act="go-nb">✓ ${t('inNb')}</button>`:`<button class="btn sm pri" data-act="tonb" data-x="${esc(ev.id)}">${t('toNb')}</button>`}<button class="btn sm q" data-act="tl-edit" data-x="${esc(ev.id)}">${t('edit')}</button></div></div></li>`}
+  if(a.k==='hist'){const ag=ages(a.y);return`<li class="k-hist"><div class="ty">${a.y2?`${a.y}<small>–${a.y2}</small>`:a.y}</div><div class="tc"><p><b>${esc(a.txt)}</b></p>${ag?`<p class="ages">${esc(ag)}</p>`:''}<p class="hint">${t('histSrc')}</p></div></li>`}
+  return`<li class="k-fam"><div class="ty">${a.q==='approx'?'≈':''}${a.y}</div><div class="tc"><p>${esc(a.txt)}</p></div></li>`};
+ $('#tl').innerHTML=dated.map(row).join('')+(und.length?`<li class="k-fam"><div class="ty">?</div><div class="tc"><p><b>${t('noDate')}</b></p></div></li>`+und.map(row).join(''):'');
+}
+$('#tl-who').addEventListener('change',e=>{tlWho=e.target.value;renderTime()});
+$('#v-time').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='tl-situar'){const x=P.tests.find(x=>x.about==='p4');openEv('p4',x?.id||'')}
+ else if(a==='go-nb')setView('nb');
+ else if(a==='tl-edit'){const ev=P.events.find(x=>x.id===b.dataset.x);if(ev)openEv(ev.who,null,ev.id)}
+ else if(a==='tonb'){const fid=uid('f'),ev=P.events.find(x=>x.id===b.dataset.x);change(()=>{P.nb.finds.push({id:fid,kind:'',text:'',ref:'ev:'+b.dataset.x});if(!P.nb.who&&ev)P.nb.who=ev.who},true);findEdit=fid;setView('nb');setTimeout(()=>{const f=$('#ff');f?.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});f?.querySelector('input')?.focus({preventScroll:true})},60)}});
+
+/* ---------- cuaderno ---------- */
+function refList(){const o=[];for(const ev of P.events)o.push(['ev:'+ev.id,`${estShort(est(ev))} · ${nm(ev.who)}: ${tx(ev.what)}`]);
+ for(const x of P.tests)o.push(['ts:'+x.id,`${t('st_test')}: ${tx(x.q)}`]);for(const s of P.sources)o.push(['sr:'+s.id,`${t('st_'+s.type)}: ${tx(s.title)}`]);return o}
+function refCard(ref){if(!ref)return'';const[k,id]=ref.split(':');
+ if(k==='ev'){const ev=P.events.find(x=>x.id===id);if(!ev)return'';const e=est(ev);return`<div class="ref"><span class="rk">${t('v-time')}</span><br><b>${esc(estShort(e))} · ${esc(nm(ev.who))}: ${esc(tx(ev.what))}</b><br>${t('memL')}: «${esc(memText(ev))}» · ${t('estL')}: ${esc(estShort(e))}${tx(ev.place)?` · ${t('plL')}: «${esc(tx(ev.place))}»`:''}</div>`}
+ if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'';return`<div class="ref"><span class="rk">${t('st_test')}</span><br><b>${esc(tx(x.q))}</b>${answered(x)?`<br>«${esc(tx(x.a))}» — ${esc(fromName(x.from))}`:`<br>${t('pending')}`}</div>`}
+ const s=P.sources.find(y=>y.id===id);if(!s)return'';return`<div class="ref"><span class="rk">${t('st_'+s.type)}</span><br><b>${esc(tx(s.title))}</b>${tx(s.detail)?`<br>${esc(tx(s.detail))}`:''}</div>`}
+function renderNb(){const n=P.nb,lv=LV[A.level],ex=cur==='example',k=progOf(P);
+ const ok=[!!tx(n.q).trim(),P.sources.length>0||P.tests.some(x=>answered(x)&&(!n.who||x.about===n.who)),n.finds.some(f=>tx(f.text).trim()&&f.kind),!!(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())];
+ $('#nb-steps').innerHTML=['s1','s2','s3','s4'].map((s,i)=>`<li class="${ok[i]?'ok':''}"><a href="#nbs${i+1}" data-jump="nbs${i+1}">${ok[i]?'✓ ':''}${t(s)}</a></li>`).join('');
+ $('#nb-steps').setAttribute('aria-label',t('progress',k));
+ const q=ex?lv.qEx:lv.qOwn;
+ let h=`<section class="nbs${ok[0]?' ok':''}" id="nbs1"><h2><span class="n">1</span>${t('s1')}</h2>
+ <label class="f">${t('nbWho')}<select id="nb-who">${selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),n.who,'<option value="">—</option>')}</select></label>
+ <div class="sug"><span class="t">${esc(t('forLv',L2(lv.n)))}</span><p>${esc(L2(q))}</p><div><button class="btn sm" data-act="useq">${t('useQ')}</button></div></div>
+ <label class="f">${t('nbQ')}<small>${t('nbQh')}</small><textarea id="nb-q">${esc(tx(n.q))}</textarea></label></section>`;
+ h+=`<section class="nbs${ok[1]?' ok':''}" id="nbs2"><h2><span class="n">2</span>${t('s2')}</h2><p class="hint">${esc(L2(lv.hSrc))}</p><h3>${t('srcTests')}</h3>`;
+ h+=P.tests.length?P.tests.map(x=>`<div class="it${answered(x)?'':' pend'}"><p class="q">${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»</blockquote><p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:`<p class="pendl">${t('pending')}</p>`}<div><button class="btn sm q" data-act="ficha" data-x="${esc(x.about)}">${t('openFicha')}: ${esc(nm(x.about))}</button></div></div>`).join(''):`<p class="hint">${t('srcNoT')}</p>`;
+ h+=`<h3>${t('srcOther')}</h3>`+P.sources.map(s=>`<div class="it"><p class="q">${esc(tx(s.title))} ${s.sim?`<span class="tag">${t('simTag')}</span>`:''}</p><p class="meta">${esc(t('st_'+s.type))}${tx(s.detail)?' · '+esc(tx(s.detail)):''}</p><div><button class="btn sm q dan" data-act="delsrc" data-x="${esc(s.id)}">${t('delT')}</button></div></div>`).join('');
+ const sg=lv.sug;if(ex&&!P.sources.some(s=>s.sug===A.level))h+=`<div class="sug"><span class="t">${t('sugSrc')} <span class="tag">${t('simTag')}</span></span><p><b>${esc(tx(sg.title))}</b></p><p>${esc(tx(sg.detail))}</p>${A.level==='b'?`<p><a href="https://www.ine.es" target="_blank" rel="noopener">ine.es</a></p>`:''}<div><button class="btn sm" data-act="addsug">${t('addAsSrc')}</button></div></div>`;
+ h+=srcForm?`<form class="frm" id="sf"><label class="f">${t('srcType')}<select id="sf-type">${selOpts(['doc','stat','ctx','oth'].map(k=>[k,t('st_'+k)]),'doc')}</select></label><label class="f">${t('srcTitle')}<input type="text" id="sf-title" placeholder="${esc(t('srcTitleP'))}"></label><label class="f">${t('srcDet')}<textarea id="sf-det"></textarea></label><div class="act"><button type="button" class="btn" data-act="cancelsrc">${t('cancel')}</button><button class="btn pri" type="submit">${t('srcAdd')}</button></div></form>`:`<div><button class="btn sm" data-act="addsrc">${t('srcAdd')}</button></div>`;
+ h+=`</section><section class="nbs${ok[2]?' ok':''}" id="nbs3"><h2><span class="n">3</span>${t('s3')}</h2><p class="hint">${esc(L2(lv.hFind))}</p>`;
+ if(!n.finds.length&&!findEdit)h+=`<p class="hint">${t('findNone')}</p>`;
+ for(const f of n.finds){if(findEdit===f.id){h+=findForm(f);continue}
+  h+=`<div class="it">${f.kind?`<span class="kind ${f.kind}" style="justify-self:start">${t('k_'+f.kind)}</span>`:''}<p>${esc(tx(f.text))||`<span class="pendl">${t('needText')}</span>`}</p>${refCard(f.ref)}<div class="row"><button class="btn sm" data-act="editf" data-x="${esc(f.id)}">${t('edit')}</button><button class="btn sm q dan" data-act="delf" data-x="${esc(f.id)}">${t('delT')}</button></div></div>`}
+ if(findEdit==='new')h+=findForm(null);else if(!findEdit)h+=`<div><button class="btn sm" data-act="addf">${t('findAdd')}</button></div>`;
+ const srcs=[...P.tests.filter(answered).map(x=>['ts:'+x.id,`${t('st_test')}: ${tx(x.q)}`]),...P.sources.map(s=>['sr:'+s.id,`${t('st_'+s.type)}: ${tx(s.title)}`])];
+ h+=`</section><section class="nbs${ok[3]?' ok':''}" id="nbs4"><h2><span class="n">4</span>${t('s4')}</h2><p class="hint">${esc(L2(lv.hConcl))}</p>
+ <label class="f">${t('concl')}<small>${t('conclH')}</small><textarea id="nb-concl" maxlength="600">${esc(tx(n.concl))}</textarea></label><span class="cnt" id="nb-cc">${tx(n.concl).length}/600</span>
+ <label class="f">${t('csrc')}<select id="nb-csrc">${selOpts(srcs,n.csrc,'<option value="">—</option>')}</select></label>
+ <label class="f">${t('doubt')}<small>${t('doubtH')}</small><textarea id="nb-doubt" maxlength="400">${esc(tx(n.doubt))}</textarea></label>
+ <div class="row"><button class="btn" data-act="savecont">${t('saveCont')}</button><button class="btn pri" data-act="prepare">${t('prepare')}</button></div></section>`;
+ $('#nb').innerHTML=h}
+function findForm(f){const kinds=['mem','inf','chk'];return`<form class="frm" id="ff" data-x="${esc(f?.id||'')}">${f?.ref?refCard(f.ref):''}
+ <fieldset><legend>${t('findKind')}</legend>${kinds.map(k=>`<label class="rad"><input type="radio" name="ff-k" value="${k}"${f?.kind===k?' checked':''}><span><b>${t('k_'+k)}</b><small>${t('kd_'+k)}</small></span></label>`).join('')}</fieldset>
+ <label class="f">${t('findText')}<textarea id="ff-t">${esc(tx(f?.text))}</textarea></label>
+ <div class="row"><span class="hint">${t('starter')}</span>${kinds.map(k=>`<button type="button" class="btn sm q" data-act="starter" data-k="${k}">${esc(t('st0_'+k))}</button>`).join('')}</div>
+ <label class="f">${t('findRef')}<select id="ff-ref">${selOpts(refList(),f?.ref||'','<option value="">—</option>')}</select></label>
+ <p class="err" id="ff-err" role="alert" hidden></p>
+ <div class="act"><button type="button" class="btn" data-act="cancelf">${t('cancel')}</button><button class="btn pri" type="submit">${t('save')}</button></div></form>`}
+const nbEl=$('#nb');
+nbEl.addEventListener('change',e=>{const id=e.target.id;
+ if(id==='nb-who')change(()=>{P.nb.who=e.target.value},true);
+ else if(id==='nb-q')change(()=>{P.nb.q=e.target.value.trim()},true);
+ else if(id==='nb-concl')change(()=>{P.nb.concl=e.target.value.trim()},true);
+ else if(id==='nb-csrc')change(()=>{P.nb.csrc=e.target.value},true);
+ else if(id==='nb-doubt')change(()=>{P.nb.doubt=e.target.value.trim()},true);
+ else return;stepsOnly()});
+nbEl.addEventListener('input',e=>{if(e.target.id==='nb-concl')$('#nb-cc').textContent=e.target.value.length+'/600'});
+function stepsOnly(){const n=P.nb;const ok=[!!tx(n.q).trim(),P.sources.length>0||P.tests.some(x=>answered(x)&&(!n.who||x.about===n.who)),n.finds.some(f=>tx(f.text).trim()&&f.kind),!!(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())];
+ $$('#nb-steps li').forEach((li,i)=>{li.classList.toggle('ok',ok[i]);li.querySelector('a').textContent=(ok[i]?'✓ ':'')+t('s'+(i+1))});$$('.nbs').forEach((s,i)=>s.classList.toggle('ok',ok[i]))}
+$('#nb-steps').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const s=document.getElementById(a.dataset.jump);s?.scrollIntoView({behavior:reduce?'auto':'smooth'});s?.querySelector('h2')?.setAttribute('tabindex','-1');s?.querySelector('h2')?.focus({preventScroll:true})});
+nbEl.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='sf'){const title=$('#sf-title').value.trim();if(!title){$('#sf-title').focus();return}srcForm=false;change(()=>{P.sources.push({id:uid('s'),type:$('#sf-type').value,title,detail:$('#sf-det').value.trim()})})}
+ else if(e.target.id==='ff'){const k=$('[name=ff-k]:checked')?.value,txt=$('#ff-t').value.trim(),ref=$('#ff-ref').value,err=$('#ff-err');
+  if(!k){err.textContent=t('needKind');err.hidden=false;$('[name=ff-k]').focus();return}if(!txt){err.textContent=t('needText');err.hidden=false;$('#ff-t').focus();return}
+  const xid=e.target.dataset.x;findEdit=null;change(()=>{if(xid)Object.assign(P.nb.finds.find(f=>f.id===xid),{kind:k,text:txt,ref});else P.nb.finds.push({id:uid('f'),kind:k,text:txt,ref})})}});
+nbEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,x=b.dataset.x;
+ if(a==='useq'){const lv=LV[A.level];const v=L2(cur==='example'?lv.qEx:lv.qOwn);$('#nb-q').value=v;change(()=>{P.nb.q=v},true);stepsOnly();$('#nb-q').focus()}
+ else if(a==='ficha'){setView('tree');openPanel(x)}
+ else if(a==='addsrc'){srcForm=true;renderNb();$('#sf-type').focus()}
+ else if(a==='cancelsrc'){srcForm=false;renderNb()}
+ else if(a==='delsrc')twice(b,()=>change(()=>{P.sources=P.sources.filter(s=>s.id!==x);if(P.nb.csrc==='sr:'+x)P.nb.csrc='';P.nb.finds.forEach(f=>{if(f.ref==='sr:'+x)f.ref=''})}));
+ else if(a==='addsug'){const sg=LV[A.level].sug;change(()=>{P.sources.push({id:uid('s'),type:sg.type,title:clone(sg.title),detail:clone(sg.detail),sim:1,sug:A.level})});toast(t('added'))}
+ else if(a==='addf'){findEdit='new';renderNb();$('[name=ff-k]')?.focus()}
+ else if(a==='editf'){findEdit=x;renderNb();$('#ff')?.querySelector('input')?.focus()}
+ else if(a==='cancelf'){const f=P.nb.finds.find(f=>f.id===findEdit);if(f&&!f.kind&&!tx(f.text))P.nb.finds=P.nb.finds.filter(y=>y!==f);findEdit=null;persist();renderNb();renderHeader()}
+ else if(a==='delf')twice(b,()=>change(()=>{P.nb.finds=P.nb.finds.filter(f=>f.id!==x)}));
+ else if(a==='starter'){const ta=$('#ff-t');ta.value=(ta.value?ta.value.trim()+' ':'')+t('st0_'+b.dataset.k);ta.focus();$$('[name=ff-k]').forEach(r=>{if(r.value===b.dataset.k)r.checked=true})}
+ else if(a==='savecont'){$$('#nb textarea,#nb select').forEach(el=>el.blur());if(A.device==='shared')saveCopy();else{persist();toast(t('saved'))}}
+ else if(a==='prepare'){$$('#nb textarea,#nb select').forEach(el=>el.blur());openPrev()}});
+
+/* ---------- entrega ---------- */
+const prevD=$('#prevD');
+function openPrev(){if(cur==='example'&&!P.seen?.prev){P.seen={...P.seen,prev:1};persist();renderTour()}buildPrev();prevD.showModal()}
+function anonText(s,on){s=String(s||'');if(!on)return s;const list=Object.keys(P.people).flatMap(id=>[[tx(per(id).name),id],[tx(per(id).nick),id]]).filter(([n])=>n&&n.trim().length>1).sort((a,b)=>b[0].length-a[0].length);
+ for(const[n,id]of list){const w=id===P.ego?t('me').toLowerCase():word(cat(id),per(id).g,per(P.ego).g).toLowerCase();const art=lang==='es'&&id!==P.ego?(per(id).g==='m'?'el ':per(id).g==='f'?'la ':''):'';
+  const re=new RegExp(lang==='es'?`(^|[^\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![\\p{L}])`:`${n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`,'gu');const cap=(str,off,r)=>/^$|[.!?¿¡]\s*$/.test(str.slice(0,off).trimEnd())?r[0].toUpperCase()+r.slice(1):r;s=lang==='es'?s.replace(re,(m,pre,off,str)=>pre+cap(str,off+pre.length,art+w)):s.replace(re,(m,off,str)=>cap(str,off,w))}return s}
+function buildPrev(){rels();const hn=$('#pv-nm').checked,hp=$('#pv-ph').checked,hts=$('#pv-ts').checked,n=P.nb,lv=LV[A.level],who=per(n.who)?n.who:null;
+ const A_=s=>esc(anonText(s,hn));const miss=[];if(!tx(n.concl).trim())miss.push(t('concl').toLowerCase());if(!n.csrc)miss.push(t('csrc').toLowerCase());if(!tx(n.doubt).trim())miss.push(t('doubt').toLowerCase());
+ const srcTxt=ref=>{if(!ref)return'—';const[k,id]=ref.split(':');if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'—';return hts?t('pvHidT'):`${t('st_test')}: «${anonText(tx(x.a),hn)}» (${anonText(fromName(x.from),hn)}${x.when?', '+fmtDate(x.when):''})`}
+  if(k==='ev'){const ev=P.events.find(y=>y.id===id);return ev?`${t('v-time')}: ${estShort(est(ev))} · ${anonText(tx(ev.what),hn)}`:'—'}const s=P.sources.find(y=>y.id===id);return s?`${t('st_'+s.type)}: ${anonText(tx(s.title),hn)}${tx(s.detail)?' · '+anonText(tx(s.detail),hn):''}`:'—'};
+ let h=miss.length?`<p class="miss">${esc(t('missing',miss.join(', ')))}</p>`:'';
+ h+=`<h1>${t('pvTitle')}: ${A_(tx(n.q))||esc(t('pvNoQ'))}</h1><p class="m">${esc(t('pvLevel',L2(lv.n),fmtDate(today())))}${!hn&&egoName()?' · '+esc(t('pvAuthor',egoName())):''}</p>`;
+ if(who){const p=per(who);h+=`<h2>${t('pvWho')}</h2><div class="who">${hp?'':portrait(who)}<div><b>${hn?esc(relLabel(who,true)):esc(nm(who))+' · '+esc(relLabel(who))}</b><br>${t('born')}: ${esc(yr(p.born,true))}${tx(p.place)?' · '+esc(tx(p.place)):''}${tx(p.job)?' · '+esc(tx(p.job)):''}</div></div>`;
+  const evs=P.events.filter(e=>e.who===who);if(evs.length)h+=`<h2>${t('pvTl')}</h2><ul>${evs.map(ev=>{const e=est(ev);return`<li><b>${esc(estShort(e))}</b>: ${A_(tx(ev.what))}. ${t('memL')}: «${esc(memText(ev))}»; ${t('estL').toLowerCase()}: ${esc(e.y!=null&&e.how!=='year'?t('estRange',e.a,e.b):estShort(e))}${tx(ev.place)?`; ${t('plL').toLowerCase()}: «${A_(tx(ev.place))}»${ev.pu?' ('+t('plUnk')+')':''}`:''}.</li>`}).join('')}</ul>`}
+ const fs=n.finds.filter(f=>tx(f.text).trim()&&f.kind);if(fs.length)h+=`<h2>${t('pvFinds')}</h2><ul>${fs.map(f=>`<li><b>${t('k_'+f.kind)}.</b> ${A_(tx(f.text))}${f.ref?` <span class="m">(${esc(srcTxt(f.ref))})</span>`:''}</li>`).join('')}</ul>`;
+ h+=`<h2>${t('pvConcl')}</h2><p>${A_(tx(n.concl))||'—'}</p><h2>${t('pvCsrc')}</h2><p>${esc(srcTxt(n.csrc))}</p><h2>${t('pvDoubt')}</h2><p>${A_(tx(n.doubt))||'—'}</p>`;
+ const all=[...P.tests.filter(answered).map(x=>'ts:'+x.id),...P.sources.map(s=>'sr:'+s.id)];if(all.length)h+=`<h2>${t('pvSrcs')}</h2><ul>${all.map(r=>`<li>${esc(srcTxt(r))}</li>`).join('')}</ul>`;
+ h+=`<p class="m">${t('pvFoot')}</p>`;$('#pv').innerHTML=h;
+ $('#pv-dl').hidden=!(dl||isTop);$('#pv-print').hidden=!isTop}
+$$('#pv-nm,#pv-ph,#pv-ts').forEach(c=>c.addEventListener('change',buildPrev));
+$('#pv-close').addEventListener('click',()=>prevD.close());
+$('#pv-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#pv').innerText);toast(t('copied'))}catch(e){toast(t('noCopy'))}});
+$('#pv-send').addEventListener('click',()=>toast(t('pvSent')));
+$('#pv-print').addEventListener('click',()=>{const w=window.open('','_blank');if(!w){toast(t('noSave'));return}w.document.write(deliverDoc());w.document.close();w.focus();w.print()});
+$('#pv-dl').addEventListener('click',()=>saveFile(fname('entrega','html'),new Blob([deliverDoc()],{type:'text/html'})));
+function deliverDoc(){return`<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t('pvTitle'))}</title><style>body{font:16px/1.55 Georgia,serif;color:#1d2a23;max-width:760px;margin:30px auto;padding:0 18px}h1{color:#1e4a39}h2{color:#1e4a39;font-size:19px;margin-top:22px}.m{color:#55625a;font-size:14px}.who{display:flex;gap:12px;align-items:center}.pt{width:58px;height:70px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#b08a5e;color:#fff;flex:none}.pt img{width:100%;height:100%;object-fit:cover}.miss{border:2px solid #8b4a24;padding:8px}</style></head><body>${$('#pv').innerHTML}</body></html>`}
+
+/* ---------- guardar y abrir ---------- */
+let dl=null;
+try{const u=window.claude?.use?.('downloads');if(u&&u.then)u.then(d=>{dl=d}).catch(()=>{})}catch(e){}
+function slug(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+const fname=(what,ext)=>`${t('file')}-${slug(cur==='example'?'lucia':egoName()||'mi-arbol')||'arbol'}${what?'-'+what:''}.${ext}`;
+async function saveFile(filename,data){
+ if(dl){try{await dl.save({filename,data});return true}catch(e){if(e&&e.code==='declined')return false;if(!isTop){toast(t('noSave'));return false}}}
+ if(isTop){try{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){}}
+ toast(t('noSave'));return false}
+async function saveCopy(){if(!P)return;const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(P)],{type:'application/json'}));if(ok){dirty=false;renderHeader()}}
+function validate(o){return!!(o&&typeof o==='object'&&o.app==='generaciones'&&o.people&&typeof o.people==='object'&&o.ego&&o.people[o.ego]&&Array.isArray(o.links)&&o.links.every(l=>l&&l.a&&l.b&&['parent','care','sib','partner'].includes(l.t)))&&norm(o)}
+function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];o.seen=o.seen||{};
+ for(const id in o.people){const p=o.people[id];if(!p||typeof p!=='object')return false;if(!p.born||typeof p.born!=='object')p.born={y:null,q:'unknown'}}return true}
+function convertOld(o){if(!o||typeof o!=='object'||!o.people||typeof o.people!=='object'||!o.people[1])return null;
+ const n=fresh();n.people={};const id=k=>'h'+k;const fem=r=>/^(madre|ama|abuela|amona|bisabuela|birramona|tutora|harrerako ama)/i.test(r||'')?'f':/^(padre|aita|abuelo|aitona|bisabuelo|birraitona|tutor|harrerako aita)/i.test(r||'')?'m':'x';
+ for(const k in o.people){const p=o.people[k];if(!p)continue;n.people[id(k)]={name:String(p.name||''),g:fem(p.role),born:p.born?{y:+p.born,q:'exact'}:{y:null,q:'unknown'},died:p.died?{y:+p.died,q:'exact'}:null,place:String(p.place||''),job:String(p.job||''),story:String(p.story||''),photo:typeof p.photo==='string'&&p.photo.startsWith('data:image/')?p.photo:''}}
+ for(const k in o.people){const c=+k;for(const q of[2*c,2*c+1])if(n.people[id(q)])n.links.push({id:uid('l'),a:id(q),b:id(k),t:/tutor|harrera|acogida/i.test(o.people[q].role||'')?'care':'parent'});
+  for(const s of o.people[k].sibs||[]){if(!s||!s.name)continue;const sid=uid('p');n.people[sid]={name:String(s.name),g:'x',born:s.born?{y:+s.born,q:'exact'}:{y:null,q:'unknown'}};const ps=[2*c,2*c+1].filter(q=>n.people[id(q)]);if(ps.length)ps.forEach(q=>n.links.push({id:uid('l'),a:id(q),b:sid,t:'parent'}));else n.links.push({id:uid('l'),a:id(k),b:sid,t:'sib'})}}
+ n.ego='h1';return validate(n)?n:null}
+const openD=$('#openD');
+function openOpen(){const own=rd(store(),KO);$('#op-warn').hidden=!(own&&validate(own)&&Object.keys(own.people).length>1);$('#op-err').hidden=true;$('#op-text').value='';$('#op-file').value='';openD.showModal()}
+function opErr(m){const e=$('#op-err');e.innerHTML=`<b>${esc(t('opErr'))}</b>${esc(m||t('opErrD'))}`;e.hidden=false;e.scrollIntoView({block:'nearest'})}
+function tryOpen(text){let o=null;try{o=JSON.parse(text)}catch(e){}let p=o&&o.app==='generaciones'?(validate(o)?o:null):convertOld(o);
+ if(!p){opErr();return}p.kind='own';wr(store(),KO,p);openD.close();enter('own',p);toast(t('opened'))}
+$('#op-file').addEventListener('change',()=>{const f=$('#op-file').files[0];if(!f)return;f.text().then(s=>{$('#op-text').value=s.length>200000?'':s;$('#op-text').dataset.full=s;}).catch(()=>opErr())});
+$('#op-go').addEventListener('click',()=>{const s=$('#op-text').dataset.full||$('#op-text').value;delete $('#op-text').dataset.full;if(!s.trim()){opErr(t('opEmpty'));return}tryOpen(s)});
+$('#op-text').addEventListener('input',()=>{delete $('#op-text').dataset.full});
+$('#op-bad').addEventListener('click',()=>{$('#op-text').value='{"app":"generaciones","people":{"p1":{"name":"Ma';tryOpen($('#op-text').value)});
+$('#op-cancel').addEventListener('click',()=>openD.close());
+
+/* ---------- imagen ---------- */
+const imgD=$('#imgD');let shot=null;
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fit(c,s,w){s=String(s||'');if(c.measureText(s).width<=w)return s;while(s&&c.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
+async function drawShot(){rels();const L_=layout(),ph=$('#im-ph').checked,hn=$('#im-nm').checked,k=2,head=84,W=Math.max(L_.W,520),H=L_.H+head-20;
+ try{await document.fonts?.ready}catch(e){}
+ const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);
+ g.fillStyle='#f7f6f2';g.fillRect(0,0,W,H);g.fillStyle='#e5e2da';g.fillRect(0,64,W,1);
+ const ss='"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif';
+ g.textBaseline='middle';g.fillStyle='#1b2420';g.font=`700 22px ${ss}`;const en=egoName();g.fillText(fit(g,hn||!en?t('imgTitleA'):fixRen(t('imgTitle',en)),W-200),24,33);
+ g.fillStyle='#68716c';g.font=`15px ${ss}`;g.textAlign='right';g.fillText(fmtDate(today()),W-24,33);g.textAlign='left';
+ const ox=(W-L_.W)/2;g.translate(ox,head-PAD);
+ g.lineWidth=1.6;g.lineCap='round';
+ for(const s of L_.segs){g.strokeStyle=s.k==='care'?'#c08a6d':s.k==='par'?'#a9c2b5':'#68716c';g.setLineDash(s.k==='care'?[5,5]:s.k==='par'?[]:[2,4]);g.stroke(new Path2D(segD(s)))}
+ g.setLineDash([]);
+ for(const id of L_.ids){const{X,Y}=L_.pos[id],p=per(id);rr(g,X,Y,CW,CH,14);g.fillStyle=id===P.ego?'#fff6d1':'#ffffff';g.fill();g.strokeStyle=id===P.ego?'#23604a':'#e5e2da';g.lineWidth=1;g.stroke();
+  const cx=X+32,cy=Y+CH/2;g.save();g.beginPath();g.arc(cx,cy,22,0,7);g.fillStyle='#e8f1ec';g.fill();g.clip();
+  const im=ph&&p.photo?await loadImg(p.photo):null;
+  if(im){const r=Math.max(44/im.width,44/im.height);g.drawImage(im,cx-im.width*r/2,cy-im.height*r/2,im.width*r,im.height*r)}else if(!hn){g.fillStyle='#23604a';g.font=`700 15px ${ss}`;g.textAlign='center';g.fillText(initials(nm(id)),cx,cy+1);g.textAlign='left'}
+  g.restore();const tx0=X+64,tw=CW-74;
+  g.fillStyle='#68716c';g.font=`13px ${ss}`;g.fillText(fit(g,cardWord(id),tw),tx0,Y+20);
+  g.fillStyle='#1b2420';g.font=`700 16px ${ss}`;g.fillText(fit(g,hn?(id===P.ego?t('me'):cardWord(id)):nm(id)+(p.nick&&tx(p.name)?` «${tx(p.nick)}»`:''),tw),tx0,Y+39);
+  g.fillStyle='#68716c';g.font=`13px ${ss}`;g.fillText(fit(g,lifeYears(p)+(tx(p.place)?' · '+tx(p.place):''),tw),tx0,Y+58)}
+ return new Promise(r=>c.toBlob(b=>r({blob:b,w:c.width,h:c.height}),'image/png'))}
+async function refreshShot(){try{const s=await drawShot();if(!s.blob)throw 0;if(shot)URL.revokeObjectURL(shot.url);shot={...s,url:URL.createObjectURL(s.blob)};$('#im-img').src=shot.url}catch(e){toast(t('imgErr'))}}
+function openImg(){$('#im-save').hidden=!(dl||isTop);$('#im-print').hidden=!isTop;$('#im-copy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);imgD.showModal();refreshShot()}
+$$('#im-ph,#im-nm').forEach(c=>c.addEventListener('change',refreshShot));
+$('#im-close').addEventListener('click',()=>imgD.close());
+$('#im-save').addEventListener('click',()=>{if(shot)saveFile(fname('arbol','png'),shot.blob)});
+$('#im-copy').addEventListener('click',async()=>{if(!shot)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot.blob})]);toast(t('copied'))}catch(e){toast(t('noCopy'))}});
+$('#im-print').addEventListener('click',()=>{if(!shot)return;const w=window.open('','_blank');if(!w){toast(t('noSave'));return}w.document.write(`<!DOCTYPE html><title>${esc(t('imgTitleA'))}</title><style>body{margin:0}img{width:100%}</style><img src="${shot.url}" onload="print()">`);w.document.close()});
+
+/* ---------- palabras y lugares ---------- */
+function renderWords(){
+ const groups={};for(const id of ORD){if(id===P.ego)continue;let c=cat(id);const p=per(id),r=R[id];if(c==='other')c='o:'+stepCat(r)+':'+r.via;(groups[c+'|'+(p.g||'x')]??=[]).push(id)}
+ const ego=per(P.ego).g,keys=Object.keys(groups);
+ $('#words').innerHTML=keys.length?keys.map(k=>{const[c,g]=k.split('|');const ids=groups[k];let a,b;
+  if(c.startsWith('o:')){const[,sc,via]=c.split(':');a=word(sc,g,per(via)?.g,lang)+(lang==='es'?' de '+nm(via):'');b=word(sc,g,per(via)?.g,lang==='es'?'eu':'es');if(lang==='eu')a=gn(nm(via))+' '+a.toLowerCase()}
+  else{a=word(c,g,ego,lang);b=word(c,g,ego,lang==='es'?'eu':'es')}
+  return`<div class="wc"><b>${esc(a)}</b><i lang="${lang==='es'?'eu':'es'}">${esc(b)}</i><span>${esc(ids.map(nm).join(', '))}</span></div>`}).join(''):`<p class="hint">${t('wEmpty')}</p>`;
+ const pl={};const add=(s,k,vague)=>{s=String(s||'').trim();if(!s)return;const key=s.toLowerCase();(pl[key]??={name:s,b:0,e:0,v:false});pl[key][k]++;if(vague)pl[key].v=true};
+ for(const id of ORD)add(tx(per(id).place),'b');for(const ev of P.events)add(tx(ev.place),'e',ev.pu);
+ const L_=Object.values(pl).sort((a,b)=>(b.b+b.e)-(a.b+a.e)),mx=Math.max(1,...L_.map(p=>p.b+p.e));
+ $('#places').innerHTML=L_.length?L_.map(p=>`<div class="bar${p.v?' v':''}"><span><b>${esc(p.name)}</b><small>${[p.b?t('plBorn',p.b):'',p.e?t('plEv',p.e):'',p.v?t('plVague'):''].filter(Boolean).join(' · ')}</small></span><span class="b" style="width:${Math.round((p.b+p.e)/mx*100)}%">${p.b+p.e}</span></div>`).join(''):`<p class="hint">${t('plEmpty')}</p>`}
+
+/* ---------- arranque ---------- */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen&&!document.querySelector('dialog[open]')&&view==='tree'&&!menu.contains(e.target)){closePanel()}});
+window.addEventListener('beforeunload',e=>{if(A.device==='shared'&&dirty&&P){e.preventDefault();e.returnValue=''}});
+function start(data){
+ const pr=rd(LS,KP);if(pr&&typeof pr==='object')A={...A,...pr};if(A.device!=='personal'){for(const k of[KO,KE]){const v=rd(SS,k);if(v&&!rd(LS,k))wr(LS,k,v);rm(SS,k)}A.device='personal';savePrefs()}if(!LV[A.level])A.level='34';
+ lang=A.lang==='eu'?'eu':(A.lang==='es'?'es':(/^eu/i.test(navigator.language||'')?'eu':'es'));A.lang=lang;applyLang();
+ if(data&&data.P&&validate(data.P)){cur=data.cur||'own';P=data.P;$('#start').hidden=true;setView(data.view||'tree');return}
+ if(A.visited&&A.last&&rd(store(),A.last==='example'?KE:KO))enter(A.last);else showStart()}
+window.claude?.hot?.snapshot?.(()=>({cur,P,view}));
+const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
