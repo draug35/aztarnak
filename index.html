@@ -143,6 +143,8 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .card .pd{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--clay)}
 .pt{width:44px;height:44px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--gsoft);color:var(--green);font-weight:700;font-size:15px;border:0;padding:0}
 .pt img{width:100%;height:100%;object-fit:cover;display:block}
+.glab{position:absolute;left:12px;width:140px;transform:translateY(-50%);border-left:3px solid var(--line);padding:2px 0 2px 9px;font-size:13px;line-height:1.3;color:var(--mut);pointer-events:none}
+.glab b{display:block;color:var(--ink);font-size:13.5px;font-weight:700}
 .ghost{position:absolute;width:188px;height:88px;border:1.5px dashed var(--edge);border-radius:14px;background:transparent;color:var(--green);font-weight:600;font-size:14px;padding:8px 12px;display:flex;align-items:center;gap:8px;text-align:left;line-height:1.25}
 .ghost:hover{background:var(--gsoft)}
 .ghost::before{content:"+";font-size:24px;line-height:1;flex:none}
@@ -557,7 +559,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const isTop=(()=>{try{return window.self===window.top}catch(e){return false}})();
 const mq=matchMedia('(max-width:759px)');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CW=188,CH=88,GX=22,GY=58,SW=CW+GX,RH=CH+GY,PAD=36;
+const GUT=164,CW=188,CH=88,GX=22,GY=58,SW=CW+GX,RH=CH+GY,PAD=36;
 let lang='es';
 const tx=v=>v&&typeof v==='object'?(v[lang]??v.es??''):(v??'');
 const L2=p=>p[lang==='es'?0:1];
@@ -1035,9 +1037,10 @@ function layout(){
   for(const a of it){if(a.id[0]==='#')ghosts.find(g=>g.id===a.id).x=a.x;else x[a.id]=a.x}}
  const all=[...ids.map(i=>x[i]),...ghosts.map(g=>g.x)],mn=Math.min(...all),mx=Math.max(...all);
  const gs=[...ids.map(i=>R[i].g),...ghosts.map(g=>g.g)],maxG=Math.max(...gs),minG=Math.min(...gs);
- const pos={};for(const id of ids)pos[id]={X:(x[id]-mn)*SW+PAD,Y:(maxG-R[id].g)*RH+PAD+20};
- for(const g of ghosts){g.X=(g.x-mn)*SW+PAD;g.Y=(maxG-g.g)*RH+PAD+20}
- const W=(mx-mn)*SW+CW+PAD*2,H=(maxG-minG)*RH+CH+PAD*2+20;
+ const pos={};for(const id of ids)pos[id]={X:(x[id]-mn)*SW+PAD+GUT,Y:(maxG-R[id].g)*RH+PAD+20};
+ for(const g of ghosts){g.X=(g.x-mn)*SW+PAD+GUT;g.Y=(maxG-g.g)*RH+PAD+20}
+ const gl=[];for(const g in rows){const gg=+g,bs=ids.filter(i=>R[i].g===gg).map(i=>per(i).born).filter(b=>b&&b.y&&b.q!=='unknown').map(b=>b.y);gl.push({g:gg,Y:(maxG-gg)*RH+PAD+20,lo:bs.length?Math.min(...bs):null,hi:bs.length?Math.max(...bs):null})}
+ const W=(mx-mn)*SW+CW+PAD*2+GUT,H=(maxG-minG)*RH+CH+PAD*2+20;
  const segs=[],groups={};
  for(const c of ids){const ps=parentsOf(c).filter(p=>pos[p]&&R[p].g===R[c].g+1).sort();if(!ps.length)continue;const k=ps.join(',');(groups[k]??={ps,ch:[]}).ch.push(c)}
  for(const k in groups){const{ps,ch}=groups[k];const cx=i=>pos[i].X+CW/2;
@@ -1049,8 +1052,12 @@ function layout(){
   if(l.t==='care')segs.push({k:'care',x1:A_.X+CW/2,y1:A_.Y+CH,x2:B.X+CW/2,y2:B.Y});
   else if((l.t==='partner'||l.t==='ex')&&A_.Y===B.Y){const[L_,Rr]=A_.X<B.X?[A_,B]:[B,A_];segs.push({k:l.t==='ex'?'expair':'pair',x1:L_.X+CW,y1:L_.Y+CH/2,x2:Rr.X,y2:Rr.Y+CH/2,s:1})}
   else if(l.t==='sib'&&A_.Y===B.Y){const pa=parentsOf(l.a),pb=parentsOf(l.b);if(!pa.some(p=>pb.includes(p)))segs.push({k:'sib',x1:A_.X+CW/2,y1:A_.Y,x2:B.X+CW/2,y2:B.Y,b:1})}}
- return{ids,pos,W,H,segs,ghosts}
+ return{ids,pos,W,H,segs,ghosts,gl}
 }
+function genName(g,anon){const G=lang==='es'?{4:'Tatarabuelas y tatarabuelos',3:'Bisabuelas y bisabuelos',2:'Abuelas y abuelos',1:'Madres y padres','-1':'Hijas e hijos','-2':'Nietas y nietos'}:{4:'Herenaitona-amonak',3:'Birraitona-amonak',2:'Aitona-amonak',1:'Gurasoak','-1':'Seme-alabak','-2':'Bilobak'};
+ if(g===0){const en=egoName();return cur==='example'&&en&&!anon?(lang==='es'?`Generación de ${en}`:`${gn(en)} belaunaldia`):(lang==='es'?'Tu generación':'Zure belaunaldia')}
+ return G[g]||(g>0?(lang==='es'?'Antepasados':'Arbasoak'):(lang==='es'?'Descendientes':'Ondorengoak'))}
+function genRange(l){return l.lo==null?'':(lang==='es'?'Nacen: ':'Jaiotzak: ')+(l.lo===l.hi?l.lo:`${l.lo}–${l.hi}`)}
 function ringSVG(s){const x=(s.x1+s.x2)/2,y=s.y1;return s.k==='pair'
  ?`<g class="ring" transform="translate(${x} ${y})"><ellipse rx="12" ry="8.5" class="rb"/><circle cx="-4" r="5.6"/><circle cx="4" r="5.6"/></g>`
  :`<g class="ring ex" transform="translate(${x} ${y})"><ellipse rx="12" ry="8" class="rb"/><circle cx="-6.6" r="4.3"/><circle cx="6.6" r="4.3"/><path d="M-1.4 5 1.4-5"/></g>`}
@@ -1064,7 +1071,7 @@ function cardHTML(id){const p=per(id),{X,Y}=Lay.pos[id],pend=P.tests.some(x=>x.a
 function renderTree(){
  const hadFocus=document.activeElement?.closest?.('.card')?.dataset.id;
  Lay=layout();plane.style.width=Lay.W+'px';plane.style.height=Lay.H+'px';
- plane.innerHTML=`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}${Lay.segs.filter(s=>s.k==='pair'||s.k==='expair').map(ringSVG).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
+ plane.innerHTML=Lay.gl.map(l=>`<div class="glab" style="top:${l.Y+CH/2}px"><b>${esc(genName(l.g))}</b>${genRange(l)?`<span>${esc(genRange(l))}</span>`:''}</div>`).join('')+`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}${Lay.segs.filter(s=>s.k==='pair'||s.k==='expair').map(ringSVG).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
  $('#v-tree').classList.toggle('open',panelOpen);
  if(!fitted){fitted=true;const td=cur==='example'&&A.tour?tourDone():null,foc=td&&td.slice(1,4).includes(false)&&per('p4')?'p4':P.ego;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||foc)})}else applyZoom();
  if(hadFocus)plane.querySelector(`.card[data-id="${CSS.escape(hadFocus)}"]`)?.focus({preventScroll:true});
@@ -1427,6 +1434,9 @@ async function drawShot(){rels();const L_=layout(),ph=$('#im-ph').checked,hn=$('
  for(const s of L_.segs){g.strokeStyle=s.k==='care'?'#c08a6d':s.k==='par'?'#a9c2b5':'#68716c';g.setLineDash(s.k==='care'?[5,5]:s.k==='par'?[]:s.k==='expair'?[7,6]:[2,4]);g.stroke(new Path2D(segD(s)))}
  for(const s of L_.segs)if(s.k==='pair'||s.k==='expair')ringCanvas(g,s);
  g.setLineDash([]);
+ for(const l of L_.gl){const cy=l.Y+CH/2,rg=genRange(l);g.font=`700 13.5px ${ss}`;const ws=genName(l.g,hn).split(' '),ln=[''];for(const w of ws){const tr=(ln[ln.length-1]+' '+w).trim();if(g.measureText(tr).width>128&&ln[ln.length-1])ln.push(w);else ln[ln.length-1]=tr}
+  const L2=[...ln.slice(0,2).map(x=>[x,1]),...(rg?[[rg,0]]:[])],h=L2.length*17,y0=cy-h/2+8.5;g.fillStyle='#e5e2da';g.fillRect(14,cy-h/2-2,3,h+4);
+  L2.forEach(([x,b],i)=>{g.fillStyle=b?'#1b2420':'#68716c';g.font=b?`700 13.5px ${ss}`:`13px ${ss}`;g.fillText(fit(g,x,128),26,y0+i*17)})}
  for(const id of L_.ids){const{X,Y}=L_.pos[id],p=per(id);rr(g,X,Y,CW,CH,14);g.fillStyle=id===P.ego?'#fff6d1':'#ffffff';g.fill();g.strokeStyle=id===P.ego?'#23604a':'#e5e2da';g.lineWidth=1;g.stroke();
   const cx=X+32,cy=Y+CH/2;g.save();g.beginPath();g.arc(cx,cy,22,0,7);g.fillStyle='#e8f1ec';g.fill();g.clip();
   const im=ph&&p.photo?await loadImg(p.photo):null;
