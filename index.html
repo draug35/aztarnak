@@ -257,6 +257,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .wc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
 .wc b{font-size:19px;font-weight:700}
 .wc i{color:var(--clay);font-style:normal;font-weight:600}
+.wc .def{color:var(--mut);font-size:14.5px;margin-top:4px;line-height:1.4}
 .wc span{color:var(--mut);font-size:15px}
 .note{background:var(--sand);border-radius:12px;padding:12px 16px;color:var(--ink)}
 .bars{display:grid;gap:10px}
@@ -415,9 +416,12 @@ dialog h2{font-size:22px}
  </div></section>
  <section class="view doc" id="v-words" role="tabpanel" aria-labelledby="tb-words" hidden><div class="inner">
   <h1 data-i="w-h">Palabras de familia</h1>
-  <p class="lead" data-i="w-p">Cómo se llama cada vínculo, con los nombres de tu propio árbol, en castellano y en euskera.</p>
+  <p class="lead" data-i="w-p">Las palabras de parentesco menos habituales de tu árbol, en castellano y en euskera. No ponemos madre, padre o abuela: esas ya las sabes.</p>
   <div class="wgrid" id="words"></div>
   <p class="note" data-i="w-note"><b>¿Sabías que…?</b> En euskera, la palabra para hermana o hermano depende de quién habla: entre chicas se dice <i>ahizpa</i>; una chica llama <i>neba</i> a su hermano; un chico llama <i>arreba</i> a su hermana; y entre chicos se dice <i>anaia</i>.</p>
+  <h2 data-i="gl-h">Más palabras</h2>
+  <p data-i="gl-p">Aunque no aparezcan en tu árbol, merece la pena conocerlas.</p>
+  <div class="wgrid" id="gloss"></div>
   <h2 data-i="pl-h">Lugares</h2>
   <p data-i="pl-p">De dónde viene cada persona y dónde pasaron cosas. Un lugar sin precisar también es un dato: anótalo tal como lo cuentan.</p>
   <div class="bars" id="places"></div>
@@ -575,7 +579,7 @@ const HEU={
 'tl-h':'Kronologia','tl-p':'Familiako bizitzak eta gertaera historikoak lerro berean. Bereizi norbaitek gogoratzen duena, oroitzapen horretatik abiatuta kalkulatzen dena eta beste iturri batzuei esker dakiguna.',
 'tl-f':'Erakutsi','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
 'nb-h':'Ikerketa-koadernoa','nb-p':'Hemen jasotzen duzu zer aurkitzen duzun eta nola dakizun. Aurrerapena zure lanaren araberakoa da, ez ezagutzen duzun familia kopuruaren araberakoa: amaitu dezakezu birraitona-birramonei buruz ezer ez jakin arren, edo zure familia osoa toki berekoa izan arren.',
-'w-h':'Familiako hitzak','w-p':'Lotura bakoitzaren izena, zure zuhaitzeko izenekin, euskaraz eta gaztelaniaz.',
+'w-h':'Familiako hitzak','w-p':'Zure zuhaitzeko ahaidetasun-hitz ez hain ohikoak, euskaraz eta gaztelaniaz. Ama, aita edo amona bezalakoak ez ditugu jartzen: horiek badakizkizu.','gl-h':'Hitz gehiago','gl-p':'Zure zuhaitzean agertu ez arren, merezi du ezagutzea.',
 'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arrebak izendatzeko hitza nor ari den araberakoa da: neska batentzat, bere <i>ahizpa</i> eta bere <i>neba</i>; mutil batentzat, bere <i>arreba</i> eta bere <i>anaia</i>.',
 'pl-h':'Tokiak','pl-p':'Pertsona bakoitza nondik datorren eta non gertatu ziren gauzak. Zehaztu gabeko toki bat ere datu bat da: idatzi kontatzen duten bezala.',
 'pl-note':'Zure familia osoa toki berekoa bada, hori ere aurkikuntza bat da: noiztik bizi da han? Zer aldatu da toki horretan bere bizitzan zehar?',
@@ -681,7 +685,7 @@ opErr:['No se ha podido abrir.','Ezin izan da ireki.'],opErrD:['El contenido no 
 opEmpty:['Elige un archivo o pega su contenido.','Aukeratu fitxategi bat edo itsatsi edukia.'],opened:['Copia abierta.','Kopia irekita.'],
 imgTitle:[n=>`El árbol de familia de ${n}`,n=>`${n}(r)en familia-zuhaitza`],imgTitleA:['Árbol de familia','Familia-zuhaitza'],imgErr:['No se ha podido crear la imagen.','Ezin izan da irudia sortu.'],
 file:['aztarnak','aztarnak'],
-w_self:['Persona de referencia','Erreferentziazko pertsona'],wEmpty:['Añade personas al árbol para ver aquí sus palabras.','Gehitu pertsonak zuhaitzera hemen haien hitzak ikusteko.'],
+w_self:['Persona de referencia','Erreferentziazko pertsona'],wEmpty:['Por ahora tu árbol solo tiene palabras básicas. Añade bisabuelos, primas, sobrinos o una expareja y aparecerán aquí.','Oraingoz zure zuhaitzak oinarrizko hitzak baino ez ditu. Gehitu birraitona-amonak, lehengusuak, ilobak edo bikote ohi bat, eta hemen agertuko dira.'],
 plEmpty:['Todavía no hay lugares. Añádelos en las fichas.','Oraindik ez dago tokirik. Gehitu fitxetan.'],plVague:['lugar sin precisar','zehaztu gabeko tokia'],plBorn:[n=>`${n} ${n==1?'nacimiento':'nacimientos'}`,n=>`${n} jaiotza`],plEv:[n=>`${n} ${n==1?'momento':'momentos'}`,n=>`${n} une`],
 progress:[n=>`Cuaderno: ${n} de 4 pasos`,n=>`Koadernoa: 4 urratsetik ${n}`]
 };
@@ -1456,13 +1460,31 @@ $('#im-copy').addEventListener('click',async()=>{if(!shot)return;try{await navig
 $('#im-print').addEventListener('click',()=>{if(!shot)return;const w=window.open('','_blank');if(!w){toast(t('noSave'));return}w.document.write(`<!DOCTYPE html><title>${esc(t('imgTitleA'))}</title><style>body{margin:0}img{width:100%}</style><img src="${shot.url}" onload="print()">`);w.document.close()});
 
 /* ---------- palabras y lugares ---------- */
+const GLOSS=[
+['Iloba / biloba','Sobrina, sobrino / nieta, nieto','Kontuz, ez nahastu: iloba anai-arreben seme-alaba da; biloba, seme-alaben seme-alaba.','Ojo, en euskera se parecen: iloba es sobrina o sobrino; biloba, nieta o nieto.'],
+['Amaginarreba / aitaginarreba','Suegra / suegro','Bikotekidearen ama edo aita.','La madre o el padre de tu pareja.'],
+['Erraina / suhia','Nuera / yerno','Alaba edo seme baten bikotekidea: erraina emakumea bada, suhia gizona bada.','La pareja de una hija o un hijo: nuera si es mujer, yerno si es hombre.'],
+['Koinata / koinatua','Cuñada / cuñado','Bikotekidearen anai-arreba, edo anai-arreba baten bikotekidea.','La hermana o el hermano de tu pareja, o la pareja de tu hermana o hermano.'],
+['Ugazama / ugazaita','Madrastra / padrastro','Amaren edo aitaren bikotekide berria.','La nueva pareja de tu madre o de tu padre.'],
+['Ugazalaba / ugazasemea','Hijastra / hijastro','Bikotekidearen alaba edo semea, aurreko harreman batekoa.','La hija o el hijo de tu pareja, de una relación anterior.'],
+['Ahizpaorde, arrebaorde, nebaorde, anaiorde','Medio hermana, hermanastro…','Guraso bakarra partekatzen duten anai-arrebak, edo ugazama edo ugazaitaren seme-alabak.','Quienes comparten solo uno de los padres (medio hermanos) o los hijos de tu madrastra o padrastro (hermanastros).'],
+['Herenamona / herenaitona','Tatarabuela / tatarabuelo','Birramona edo birraitonaren ama edo aita.','La madre o el padre de tu bisabuela o bisabuelo.'],
+['Birbiloba','Bisnieta, bisnieto','Biloba baten alaba edo semea.','La hija o el hijo de una nieta o un nieto.'],
+['Bigarren lehengusua','Prima segunda, primo segundo','Zure gurasoen lehengusuen seme-alabak: birraitona-amona berak dituzue.','Hijas e hijos de los primos de tu madre o tu padre: compartís bisabuelos.'],
+['Amabitxi / aitabitxi','Madrina / padrino','Bataio edo konfirmazio batean haur baten babesle izendatutako pertsona.','La persona elegida para acompañar a una criatura en el bautizo o la confirmación.'],
+['Besoetakoa','Ahijada, ahijado','Amabitxi edo aitabitxi baten ikuspegitik, babesten duen haurra.','La niña o el niño del que alguien es madrina o padrino.'],
+['Alarguna','Viuda, viudo','Bikotekidea hil zaion pertsona.','Persona cuya pareja ha muerto.'],
+['Umezurtza','Huérfana, huérfano','Ama eta aita, edo bietako bat, hil zaizkion haurra.','Niña o niño que ha perdido a su madre y su padre, o a uno de los dos.'],
+['Harrera-familia','Familia de acogida','Haur bat aldi batez edo luzaroan zaintzen duen familia, bere jatorrizko familia ez dena.','Familia que cuida a una niña o un niño durante un tiempo, sin ser su familia de origen.']];
 function renderWords(){
  const groups={};for(const id of ORD){if(id===P.ego)continue;let c=cat(id);const p=per(id),r=R[id];if(c==='other')c='o:'+stepCat(r)+':'+r.via;(groups[c+'|'+(p.g||'x')]??=[]).push(id)}
+ const EXW=new Set(['parent','child','partner','grand','uncle']);for(const k of Object.keys(groups)){const c=k.split('|')[0];if(EXW.has(c)||(c.startsWith('o:')&&EXW.has(c.split(':')[1])))delete groups[k]}
  const ego=per(P.ego).g,keys=Object.keys(groups);
  $('#words').innerHTML=keys.length?keys.map(k=>{const[c,g]=k.split('|');const ids=groups[k];let a,b;
   if(c.startsWith('o:')){const[,sc,via]=c.split(':');a=word(sc,g,per(via)?.g,lang)+(lang==='es'?' de '+nm(via):'');b=word(sc,g,per(via)?.g,lang==='es'?'eu':'es');if(lang==='eu')a=gn(nm(via))+' '+a.toLowerCase()}
   else{a=word(c,g,ego,lang);b=word(c,g,ego,lang==='es'?'eu':'es')}
   return`<div class="wc"><b>${esc(a)}</b><i lang="${lang==='es'?'eu':'es'}">${esc(b)}</i><span>${esc(ids.map(nm).join(', '))}</span></div>`}).join(''):`<p class="hint">${t('wEmpty')}</p>`;
+ $('#gloss').innerHTML=GLOSS.map(([eu,es,deu,des])=>`<div class="wc"><b>${esc(lang==='es'?es:eu)}</b><i lang="${lang==='es'?'eu':'es'}">${esc(lang==='es'?eu:es)}</i><p class="def">${esc(lang==='es'?des:deu)}</p></div>`).join('');
  const pl={};const add=(s,k,vague)=>{s=String(s||'').trim();if(!s)return;const key=s.toLowerCase();(pl[key]??={name:s,b:0,e:0,v:false});pl[key][k]++;if(vague)pl[key].v=true};
  for(const id of ORD)add(tx(per(id).place),'b');for(const ev of P.events)add(tx(ev.place),'e',ev.pu);
  const L_=Object.values(pl).sort((a,b)=>(b.b+b.e)-(a.b+a.e)),mx=Math.max(1,...L_.map(p=>p.b+p.e));
