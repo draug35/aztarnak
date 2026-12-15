@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -807,7 +807,7 @@ function applyLang(){document.documentElement.lang=lang;
  $$('[data-ia]').forEach(e=>e.setAttribute('aria-label',lang==='es'?HES[e.dataset.ia]:(HEU[e.dataset.ia]??HES[e.dataset.ia])));
  for(const b of [$('#h-lang'),$('#st-lang')]){b.setAttribute('lang',lang==='es'?'eu':'es');b.setAttribute('aria-label',t('langAria'))}
  $('#h-lang').textContent=t('langBtn');$('#st-lang').textContent=t('langLong')}
-function setLang(l){lang=l;A.lang=l;savePrefs();applyLang();if(!$('#start').hidden)renderStart();if(P)render()}
+function setLang(l){lang=l;A.lang=l;A.langSet=true;savePrefs();applyLang();if(!$('#start').hidden)renderStart();if(P)render()}
 
 /* ---------- inicio ---------- */
 function devHTML(){return`<div class="keep"><span>${t('devPk')}</span><span>${t('devPl')}</span></div>`}
@@ -1314,7 +1314,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen&&!documen
 window.addEventListener('beforeunload',e=>{if(A.device==='shared'&&dirty&&P){e.preventDefault();e.returnValue=''}});
 function start(data){
  const pr=rd(LS,KP);if(pr&&typeof pr==='object')A={...A,...pr};if(A.device!=='personal'){for(const k of[KO,KE]){const v=rd(SS,k);if(v&&!rd(LS,k))wr(LS,k,v);rm(SS,k)}A.device='personal';savePrefs()}if(!LV[A.level])A.level='34';
- lang=A.lang==='eu'?'eu':(A.lang==='es'?'es':(/^eu/i.test(navigator.language||'')?'eu':'es'));A.lang=lang;applyLang();
+ lang=A.langSet&&A.lang==='es'?'es':'eu';A.lang=lang;applyLang();
  if(data&&data.P&&validate(data.P)){cur=data.cur||'own';P=data.P;$('#start').hidden=true;setView(data.view||'tree');return}
  if(A.visited&&A.last&&rd(store(),A.last==='example'?KE:KO))enter(A.last);else showStart()}
 window.claude?.hot?.snapshot?.(()=>({cur,P,view}));

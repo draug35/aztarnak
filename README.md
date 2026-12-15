@@ -14,7 +14,7 @@ Aplicación web para que el alumnado de ESO y Bachillerato (y personas adultas, 
 - **Cuaderno de investigación:** pregunta, fuentes, hallazgos (recuerdo, inferencia o comprobado) y entrega con conclusión, fuente y duda abierta. El progreso depende del trabajo hecho, no de cuánta familia se conoce.
 - **Entrega con privacidad:** vista previa en la que se pueden ocultar nombres, fotos y testimonios.
 - **Cuatro niveles:** 1.º-2.º ESO, 3.º-4.º ESO, Bachillerato y modo profesional (personas adultas).
-- **Castellano y euskera** en la misma página.
+- **Euskera y castellano** en la misma página: se abre en euskera y se cambia con un botón.
 - **Ejemplo ficticio:** la familia de Lucía y la investigación sobre su abuela Rosario, en cinco pasos guiados.
 
 ## Privacidad
