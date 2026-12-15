@@ -202,6 +202,9 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .prompt .pq{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
 .prompt p:not(.pq){color:var(--mut)}
 .tlbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tlf{display:grid;gap:12px}.tlf>summary{display:none}
+@media(max-width:759px){.tlf>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:700;cursor:pointer}.tlf>summary small{font-weight:400;color:var(--mut)}.tlf[open]>summary{margin-bottom:2px}}
+.tag.sim{font-style:normal;vertical-align:2px;margin-left:4px}
 .tlctl{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .tlpp{display:grid;gap:6px}
 .tl-lab{font-weight:600;font-size:15px}
@@ -274,7 +277,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,4vw);max-width:1180px;margin:0 auto}
 .st-top .brand{font-size:20px}
 .st-art{display:block;width:min(1180px,100%);height:auto;margin:6px auto 0;padding:0 max(16px,4vw)}
-.st-main{max-width:1180px;margin:0 auto;padding:12px max(16px,4vw) 16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
+.st-main{max-width:860px;margin:0 auto;padding:12px max(16px,4vw) 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
 .st-txt{display:grid;gap:14px;align-content:start}
 .pcards{display:grid;gap:10px;margin-top:8px}
 .pcard{display:grid;gap:4px;text-align:left;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--paper);min-height:44px}
@@ -283,7 +286,11 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .pcard:hover{border-color:var(--edge);box-shadow:0 6px 20px rgba(20,30,25,.07)}
 .pcard.ex{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
 .pcard .tag{justify-self:start}
-.stpriv{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink);background:var(--gsoft);border-radius:12px;padding:10px 14px}
+.stpriv{font-size:15px;color:var(--ink);background:var(--gsoft);border-radius:12px;padding:10px 14px}
+.stpriv summary{display:flex;gap:8px;align-items:flex-start;cursor:pointer;list-style:none}.stpriv summary::-webkit-details-marker{display:none}
+.stpriv summary::after{content:'';flex:none;width:8px;height:8px;margin:6px 2px 0 auto;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s}.stpriv[open] summary::after{transform:rotate(-135deg);margin-top:9px}
+.stpriv .keep{margin:8px 0 2px 26px}
+.stlv{border:0;padding:0;margin:0;display:grid;gap:6px}.stlv legend{font-weight:700;padding:0;margin-bottom:6px}.stlv .hint{margin:0;font-size:14px}
 .stpriv svg{flex:none;color:var(--green);margin-top:1px}
 .st-side{display:grid;gap:16px;align-content:start}
 .opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -306,7 +313,12 @@ dialog h2{font-size:22px}
 #imgD,#prevD{width:min(980px,calc(100vw - 20px))}
 .shot{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .shot img{display:block;max-width:none;width:100%}
-.pvo{display:flex;flex-wrap:wrap;gap:4px 16px}
+.pvm{border:0;padding:0;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pvm legend{font-weight:700;margin-bottom:6px;padding:0}
+.pvm label{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:var(--paper)}
+.pvm label:has(input:checked){border-color:var(--green);background:var(--gsoft)}.pvm input{margin-top:4px;accent-color:var(--green)}.pvm b{display:block}.pvm small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35;margin-top:2px}
+@media(max-width:560px){.pvm{grid-template-columns:1fr}}
+.pvmiss{border:2px solid var(--clay);background:var(--claybg);border-radius:12px;padding:10px 14px;margin:6px 0 10px}.pvmiss p{margin:0}.pvmiss .pmr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.pvmiss .hint{font-size:13.5px}
+.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px #f2c014;border-radius:10px}100%{box-shadow:0 0 0 0 transparent}}
 .pv{border:1px solid var(--line);border-radius:12px;background:#fff;color:#1b2420;padding:clamp(16px,3vw,32px);max-height:52vh;overflow:auto;font-size:16px}
 .pv h1{font-size:26px}
 .pv h2{font-size:17px;color:#23604a;margin-top:18px;margin-bottom:4px}
@@ -406,10 +418,12 @@ dialog h2{font-size:22px}
   <h1 data-i="tl-h">Cronología</h1>
   <p class="lead" data-i="tl-p">Las vidas de la familia y los hechos históricos en la misma línea. Distingue lo que alguien recuerda, lo que se estima a partir de ese recuerdo y lo que se sabe por otras fuentes.</p>
   <div id="tl-prompt"></div>
+  <details class="tlf" id="tl-fd" open><summary><span data-i="tlf-s">Filtros y leyenda</span> <small id="tl-fsum"></small></summary>
   <div class="tlctl"><div class="tlpp"><span class="tl-lab" id="tl-lab" data-i="tl-f">Mostrar</span><div class="pchips" id="tl-who" role="group" aria-labelledby="tl-lab"></div></div>
    <label class="chk tlh"><input type="checkbox" id="tl-hist" checked><span data-i="tl-hist">Ver hechos históricos</span></label></div>
   <div class="tlbar">
    <ul class="lgd" aria-label="Tipos de dato" data-ia="a-kinds"><li class="k-mem" data-i="k-mem">Recuerdo</li><li class="k-est" data-i="k-est">Estimación</li><li class="k-hist" data-i="k-hist">Hecho histórico</li><li class="k-fam" data-i="k-fam">Dato de la ficha</li></ul></div>
+  </details>
   <ol class="tl" id="tl"></ol>
  </div></section>
  <section class="view doc" id="v-nb" role="tabpanel" aria-labelledby="tb-nb" hidden><div class="inner">
@@ -455,7 +469,8 @@ dialog h2{font-size:22px}
   <div class="st-txt">
    <h1 data-i="st-h">De tu árbol a una pregunta de historia</h1>
    <p class="lead" data-i="st-p">Construye tu árbol, recoge testimonios y explica en tu cuaderno lo que descubres y cómo lo sabes.</p>
-   <p class="stpriv"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-i="st-priv">Tu trabajo se guarda solo en este navegador. Descarga una copia de vez en cuando para no perderlo.</span></p>
+   <details class="stpriv"><summary><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-i="st-priv">Tu trabajo se guarda solo en este navegador. Descarga una copia de vez en cuando para no perderlo.</span></summary><div id="st-devs"></div></details>
+   <fieldset class="stlv"><legend data-i="st-lv">Tu nivel</legend><div class="seg" id="st-lvs"></div><p class="hint" data-i="st-lvh">Cambia la pregunta, la ayuda y las preguntas de entrevista. Puedes cambiarlo cuando quieras.</p></fieldset>
    <div class="pcards">
     <button class="pcard ex" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
     <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Olatz</b><span data-i="st-exs">La familia de Olatz: investiga a su abuela Rosario en cinco pasos. Prueba sin miedo: es una familia inventada.</span></button>
@@ -463,12 +478,8 @@ dialog h2{font-size:22px}
     <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia».</span></button>
    </div>
   </div>
-  <div class="st-side">
-   <fieldset class="opt"><legend data-i="st-dev">Tu privacidad</legend><div class="dev" id="st-devs"></div></fieldset>
-   <fieldset class="opt"><legend data-i="st-lv">Tu nivel</legend><div class="seg" id="st-lvs"></div><p class="hint" data-i="st-lvh">Cambia la pregunta, la ayuda y las preguntas de entrevista. Puedes cambiarlo cuando quieras.</p></fieldset>
-  </div>
  </div>
- <p class="fine" data-i="st-fine">Prototipo con datos ficticios. Sin cuentas ni registro: tu trabajo no sale de este navegador.</p>
+ <p class="fine" data-i="st-fine">Prototipo con datos ficticios. Sin cuentas ni registro.</p>
 </div>
 
 <dialog id="addD" aria-labelledby="ad-h"><form id="ad-form" novalidate>
@@ -538,10 +549,11 @@ dialog h2{font-size:22px}
 
 <dialog id="prevD" aria-labelledby="pv-h"><div class="dd">
  <h2 id="pv-h" data-i="pv-h">Vista previa de la entrega</h2>
- <p data-i="pv-p">Así la verá quien la reciba. Antes de compartirla, decide qué datos personales quieres ocultar.</p>
- <div class="pvo"><label class="chk"><input type="checkbox" id="pv-nm" checked><span data-i="pv-nm">Ocultar nombres</span></label><label class="chk"><input type="checkbox" id="pv-ph" checked><span data-i="pv-ph">Ocultar fotos</span></label><label class="chk"><input type="checkbox" id="pv-ts" checked><span data-i="pv-ts">Ocultar testimonios</span></label></div>
+ <p data-i="pv-p">Así la verá quien la reciba. Antes de compartirla, elige qué datos se muestran.</p>
+ <fieldset class="pvm"><legend data-i="pvm-l">Qué datos se muestran</legend><label><input type="radio" name="pv-mode" id="pv-sch" value="school" checked><span><b data-i="pvm-sch">Para clase</b><small data-i="pvm-schs">Sin nombres, fotos, testimonios literales, oficios ni lugares concretos.</small></span></label><label><input type="radio" name="pv-mode" id="pv-full" value="full"><span><b data-i="pvm-full">Completo</b><small data-i="pvm-fulls">Todos los datos. Solo para ti o para tu familia.</small></span></label></fieldset>
+ <div id="pv-miss"></div>
  <div class="pv" id="pv"></div>
- <p class="hint" data-i="pv-hint">Ocultar los nombres cambia los nombres de tu árbol por el parentesco. Revisa también lo que has escrito: puede haber otros datos personales.</p>
+ <p class="hint" data-i="pv-hint">En el modo «Para clase», los nombres de tu árbol se cambian por el parentesco. Revisa también lo que has escrito: puede haber otros datos personales.</p>
  <div class="act"><button type="button" class="btn" id="pv-copy" data-i="pv-copy">Copiar texto</button><button type="button" class="btn" id="pv-print" data-i="print">Imprimir</button><button type="button" class="btn" id="pv-dl" data-i="pv-dl">Descargar entrega</button><button type="button" class="btn pri" id="pv-send"><span data-i="pv-send">Entregar al profesorado</span><span class="tag" data-i="simTag">Simulado</span></button><button type="button" class="btn" id="pv-close" data-i="close">Cerrar</button></div>
 </div></dialog>
 
@@ -566,6 +578,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isTop=(()=>{try{return window.self===window.top}catch(e){return false}})();
 const mq=matchMedia('(max-width:759px)');
+function syncTlF(){const d=document.getElementById('tl-fd');if(d)d.open=!mq.matches}
+let lastW=innerWidth,rzT=0;setTimeout(syncTlF,0);addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(innerWidth-lastW)<60)return;const wasM=lastW<760;lastW=innerWidth;if(wasM!==mq.matches)syncTlF();if(P&&view==='tree'){fitted=false;renderTree()}},180)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GUT=164,CW=188,CH=88,GX=22,GY=58,SW=CW+GX,RH=CH+GY,PAD=36;
 let lang='es';
@@ -581,7 +595,7 @@ const HEU={
 'tour-k':'Ibilbidea','tour-go':'Joan hara','a-tourx':'Ezkutatu ibilbidea',
 'tl-hist':'Erakutsi gertaera historikoak','lg-p':'Ama edo aita','lg-c':'Zaintza','a-zout':'Urrundu','a-zfit':'Egokitu zuhaitza pantailara','a-zin':'Hurbildu','add':'Gehitu pertsona',
 'tl-h':'Kronologia','tl-p':'Familiako gertakariak eta gertaera historikoak denbora-lerro berean ikusiko dituzu. Bereizi zer gogoratzen duen elkarrizketatuak, zer kalkula dezakezun oroitzapen horretatik abiatuta eta zer dakigun beste iturri batzuei esker.',
-'tl-f':'Erakutsi','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
+'tl-f':'Erakutsi','tlf-s':'Iragazkiak eta legenda','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
 'nb-h':'Ikerketa-koadernoa','nb-p':'Jaso hemen zer aurkitu duzun eta nola dakizun. Koadernoan aurrera egiteko, egiten duzun lanak du garrantzia, ez zenbat senide ezagutzen dituzun. Ikerketa amaitu dezakezu birraitona-amonei buruz ezer jakin gabe ere, baita senide guztiak herri berekoak badira ere.',
 'w-h':'Familiako hitzak','w-p':'Hemen dituzu zure zuhaitzean ageri diren ahaidetasun-hitz ezohikoenak, euskaraz eta gaztelaniaz. Ez ditugu sartu lehendik ezagutzen dituzun hitzak, hala nola ama, aita eta amona.','gl-h':'Hitz gehiago','gl-p':'Zure zuhaitzean agertu ez arren, merezi du ezagutzea.',
 'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arrebez hitz egitean, nork hitz egiten duen hartu behar da kontuan. Olatzek «Pablo nire neba da» esango du, eta Pablok, berriz, «Olatz nire arreba da». Bi neska ahizpak dira elkarren artean, eta bi mutil, anaiak.',
@@ -593,7 +607,7 @@ const HEU={
 'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza bost urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
 'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa.',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Aukeratutako mailaren arabera aldatuko dira ikerketa-galdera, laguntza eta elkarrizketarako galderak. Nahi duzunean alda dezakezu maila.',
-'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe: zure lana ez da nabigatzaile honetatik ateratzen.',
+'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe.',
 'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-ex':'Bikote ohia','ty-child':'Alaba edo semea',
 'ad-new':'Pertsona berria','ad-old':'Zuhaitzean dago jada','f-name':'Izena','f-place':'Jaioterria','f-sur':'Abizenak','f-nick':'Ezizena edo nola deitzen diozuen','f-by':'Jaiotze-urtea','f-bq':'Ziurra da?','q-exact':'Bai, zehatza da','q-approx':'Gutxi gorabeherakoa','q-unknown':'Ez dakigu',
 'f-g':'Nola izendatu','g-f':'Emakumezkoa (amona, izeba…)','g-m':'Gizonezkoa (aitona, osaba…)','g-x':'Zehaztu gabe','ad-who':'Nor?','ad-hint':'Ez da dena jakin behar: hutsuneak utz ditzakezu eta jakitean bete.','cancel':'Utzi','ad-ok':'Gehitu zuhaitzera',
@@ -602,8 +616,8 @@ const HEU={
 'op-h':'Ireki kopia bat','op-p':'Aukeratu «Gorde jarraitzeko» botoiarekin deskargatu zenuen .json fitxategia, edo itsatsi hemen bere edukia.','op-warn':'«Nire zuhaitza» gisa irekiko da, eta gailu honetan duzun zuhaitz propioa ordezkatuko du. Gorde nahi baduzu, deskargatu kopia bat lehenago.',
 'op-file':'Fitxategia','op-paste':'Edo itsatsi edukia','op-bad':'Probatu fitxategi hondatu batekin','op-go':'Ireki',
 'im-h':'Zuhaitza irudi gisa','im-ph':'Sartu argazkiak','im-nm':'Ezkutatu izenak','a-img':'Familia-zuhaitza','im-hint':'Irudia saguaren eskuineko botoiarekin edo sakatuta mantenduz ere gorde dezakezu.','copyImg':'Kopiatu irudia','print':'Inprimatu','im-save':'Deskargatu irudia','close':'Itxi',
-'pv-h':'Entregaren aurrebista','pv-p':'Hala ikusiko du jasotzen duenak. Partekatu aurretik, erabaki zer datu pertsonal ezkutatu nahi dituzun.','pv-nm':'Ezkutatu izenak','pv-ph':'Ezkutatu argazkiak','pv-ts':'Ezkutatu testigantzak',
-'pv-hint':'Izenak ezkutatzean, zure zuhaitzeko izenen ordez ahaidetasuna agertzen da. Berrikusi idatzi duzuna ere: beste datu pertsonal batzuk egon daitezke.','pv-copy':'Kopiatu testua','pv-dl':'Deskargatu lana','pv-send':'Irakasleari entregatu',
+'pv-h':'Entregaren aurrebista','pv-p':'Hala ikusiko du jasotzen duenak. Partekatu aurretik, aukeratu zer datu erakutsi.','pvm-l':'Zer datu erakusten diren','pvm-sch':'Eskolarako','pvm-schs':'Izenik, argazkirik, hitzez hitzeko testigantzarik, lanbiderik eta toki zehatzik gabe.','pvm-full':'Osoa','pvm-fulls':'Datu guztiak. Zuretzat edo zure familiarentzat bakarrik.',
+'pv-hint':'«Eskolarako» moduan, zure zuhaitzeko izenen ordez ahaidetasuna agertzen da. Berrikusi idatzi duzuna ere: beste datu pertsonal batzuk egon daitezke.','pv-copy':'Kopiatu testua','pv-dl':'Deskargatu lana','pv-send':'Irakasleari entregatu',
 'pr-h':'Pribatutasuna','pr-p':'Aztarnak aplikazioak ez du konturik eta ez du ezer bidaltzen: zure lana zure gailuko nabigatzailean geratzen da.'
 };
 const D={
@@ -616,7 +630,7 @@ ownCont:['Continuar mi árbol','Jarraitu nire zuhaitzarekin'],ownContS:[(n,p)=>`
 resetOwn:['Empezar mi árbol de cero','Hasi nire zuhaitza hutsetik'],resetEx:['Reiniciar el ejemplo','Berrabiarazi adibidea'],sure:['Pulsa otra vez para confirmar','Sakatu berriro baieztatzeko'],
 privS:['Qué se guarda y qué podría perderse','Zer gordetzen den eta zer gal litekeen'],devP:['Equipo personal','Norberaren gailua'],devPs:['Tu ordenador, tablet o móvil.','Zure ordenagailua, tableta edo mugikorra.'],
 devPk:['<b>Se conserva:</b> tu árbol y tu cuaderno, en este navegador.','<b>Gordetzen da:</b> zure zuhaitza eta koadernoa, nabigatzaile honetan.'],
-devPl:['<b>Podría perderse:</b> si borras los datos del navegador, usas el modo privado o cambias de equipo. Descarga una copia de vez en cuando.','<b>Gal liteke:</b> nabigatzaileko datuak ezabatzen badituzu, modu pribatuan aritzen bazara edo beste gailu batera aldatzen bazara. Deskargatu kopia bat noizean behin.'],
+devPl:['<b>Podría perderse:</b> si borras los datos del navegador, usas el modo privado o cambias de equipo.','<b>Gal liteke:</b> nabigatzaileko datuak ezabatzen badituzu, modu pribatuan aritzen bazara edo beste gailu batera aldatzen bazara.'],
 devS:['Equipo compartido','Gailu partekatua'],devSs:['Un ordenador del aula o de la biblioteca.','Ikasgelako edo liburutegiko ordenagailu bat.'],
 devSk:['<b>Se conserva:</b> solo mientras esta pestaña siga abierta. Al cerrarla se borra, para que la siguiente persona no vea tu familia.','<b>Gordetzen da:</b> fitxa hau irekita dagoen bitartean bakarrik. Ixtean ezabatu egiten da, hurrengo pertsonak zure familia ikus ez dezan.'],
 devSl:['<b>Podría perderse:</b> todo lo que no descargues. Antes de salir, pulsa «Descargar copia».','<b>Gal liteke:</b> deskargatzen ez duzun guztia. Irten aurretik, sakatu «Deskargatu kopia».'],
@@ -626,9 +640,9 @@ saved:['Guardado en este navegador. Para seguir en otro equipo, descarga una cop
 noStore:['Este navegador no deja guardar. Descarga una copia para no perder el trabajo.','Nabigatzaile honek ez du gordetzen uzten. Deskargatu kopia bat lana ez galtzeko.'],
 noSave:['No se puede descargar desde aquí. Usa «Copiar» o abre la página en su propia pestaña.','Ezin da hemendik deskargatu. Erabili «Kopiatu» edo ireki orria bere fitxan.'],
 copied:['Copiado.','Kopiatuta.'],noCopy:['No se ha podido copiar.','Ezin izan da kopiatu.'],undone:['Deshecho.','Desegina.'],
-tour:[['Elige un proyecto','Ya estás en la familia de Olatz, un ejemplo inventado.'],['Conoce a Rosario','Selecciónala en el árbol: relación con Olatz, nacimiento, oficio e historia.'],['Recoge un testimonio','Responde la pregunta pendiente y anota quién lo cuenta y cuándo.'],['Sitúa la mudanza','Separa el recuerdo («a los 16 años»), la estimación y los hechos históricos.'],['Prepara la entrega','Conclusión, fuente y duda abierta. Revisa la vista previa antes de compartir.']],
-tourEu:[['Aukeratu proiektu bat','Olatzen familian zaude jada, asmatutako adibide batean.'],['Ezagutu Rosario','Hautatu zuhaitzean: Olatzekin duen lotura, jaiotza, lanbidea eta historia.'],['Jaso testigantza bat','Erantzun zain dagoen galdera eta idatzi nork kontatzen duen eta noiz.'],['Kokatu lekualdatzea','Bereizi oroitzapena («16 urterekin»), kalkulua eta gertaera historikoak.'],['Prestatu entrega','Ondorioa, iturria eta zalantza irekia. Berrikusi aurrebista partekatu aurretik.']],
-tourN:[(i)=>`Paso ${i} de 5:`,(i)=>`${i}. urratsa (5etik):`],tourDone:['Recorrido completado. Puedes seguir explorando o crear tu árbol.','Ibilbidea osatuta. Arakatzen jarraitu edo zure zuhaitza sor dezakezu.'],
+tour:[['Conoce a la familia de Olatz','Es un ejemplo inventado. Mira el árbol: Olatz, sus padres, sus abuelas y abuelos…'],['Conoce a Rosario','Selecciónala en el árbol: relación con Olatz, nacimiento, oficio e historia.'],['Elige la pregunta','En el cuaderno, usa la pregunta sugerida o escribe la tuya.'],['Recoge un testimonio','Responde la pregunta pendiente y anota quién lo cuenta y cuándo.'],['Sitúa la mudanza','Separa el recuerdo («a los 16 años»), la estimación y los hechos históricos.'],['Escribe tu conclusión','Añade un descubrimiento, la conclusión, la fuente y la duda abierta. Mientras la vista previa diga «Borrador», el trabajo no está terminado.']],
+tourEu:[['Ezagutu Olatzen familia','Asmatutako adibide bat da. Begiratu zuhaitza: Olatz, haren gurasoak, aitona-amonak…'],['Ezagutu Rosario','Hautatu zuhaitzean: Olatzekin duen lotura, jaiotza, lanbidea eta historia.'],['Aukeratu galdera','Koadernoan, erabili iradokitako galdera edo idatzi zurea.'],['Jaso testigantza bat','Erantzun zain dagoen galdera eta idatzi nork kontatzen duen eta noiz.'],['Kokatu lekualdatzea','Bereizi oroitzapena («16 urterekin»), kalkulua eta gertaera historikoak.'],['Idatzi zure ondorioa','Gehitu aurkikuntza bat, ondorioa, iturria eta argitu gabeko zalantza. Aurrebistak «Zirriborroa» dioen bitartean, lana ez dago amaituta.']],
+tourN:[(i)=>`Paso ${i} de 6:`,(i)=>`${i}. urratsa (6tik):`],tourDone:['Recorrido completado. Puedes seguir explorando o crear tu árbol.','Ibilbidea osatuta. Arakatzen jarraitu edo zure zuhaitza sor dezakezu.'],
 ficha:['Ficha','Fitxa'],close:['Cerrar','Itxi'],born:['Nacimiento','Jaiotza'],died:['Fallecimiento','Heriotza'],place:['Lugar de nacimiento','Jaioterria'],job:['Oficio','Lanbidea'],story:['Historia','Historia'],nick:['Apodo','Ezizena'],
 qx:['exacto','zehatza'],qa:['aproximado','gutxi gorabehera'],qu:['desconocido','ezezaguna'],unk:['No lo sabemos','Ez dakigu'],none:['—','—'],
 edit:['Editar','Editatu'],answer:['Responder','Erantzun'],editData:['Editar datos','Editatu datuak'],save:['Guardar','Gorde'],cancel:['Cancelar','Utzi'],photoAdd:['Añadir foto','Gehitu argazkia'],photoCh:['Cambiar foto','Aldatu argazkia'],photoRm:['Quitar foto','Kendu argazkia'],
@@ -669,7 +683,8 @@ s1:['Tu pregunta','Zure galdera'],s2:['Tus fuentes','Zure iturriak'],s3:['Lo que
 srcTests:['Testimonios recogidos en las fichas','Fitxetan jasotako testigantzak'],srcOther:['Otras fuentes','Beste iturri batzuk'],srcNoT:['Aún no hay testimonios. Añádelos desde la ficha de cada persona.','Oraindik ez dago testigantzarik. Gehitu pertsona bakoitzaren fitxatik.'],
 srcAdd:['Añadir fuente','Gehitu iturria'],srcType:['Tipo','Mota'],srcTitle:['¿Qué es?','Zer da?'],srcTitleP:['Por ejemplo: carta de 1975, foto, censo…','Adibidez: 1975eko gutuna, argazkia, errolda…'],srcDet:['¿Quién la hizo, cuándo y dónde la encontraste?','Nork egin zuen, noiz, eta non aurkitu duzu?'],
 st_doc:['Documento o foto','Dokumentua edo argazkia'],st_stat:['Estadística','Estatistika'],st_ctx:['Libro o web de contexto','Testuinguruko liburua edo webgunea'],st_oth:['Otra','Beste bat'],st_test:['Testimonio oral','Ahozko testigantza'],
-openFicha:['Abrir ficha','Ireki fitxa'],sugSrc:['Sugerencia para tu nivel','Zure mailarako iradokizuna'],addAsSrc:['Añadir como fuente','Gehitu iturri gisa'],added:['Añadida.','Gehituta.'],
+openFicha:['Abrir ficha','Ireki fitxa'],sugSrc:['Sugerencia para tu nivel','Zure mailarako iradokizuna'],addAsSrc:['Añadir como fuente','Gehitu iturri gisa'],added:['Añadida.','Gehituta.'],agoNow:['hace un momento','oraintxe'],agoMin:[n=>`hace ${n} min`,n=>`duela ${n} min`],agoH:[n=>`hace ${n} h`,n=>`duela ${n} ordu`],agoD:[n=>`hace ${n} ${n===1?'día':'días'}`,n=>`duela ${n} egun`],bkNever:['nunca','inoiz ez'],
+svAt:[h=>`Guardado en este navegador a las ${h}`,h=>`Nabigatzaile honetan gordeta: ${h}`],bkAt:[b=>`Última copia descargada: ${b}`,b=>`Azken kopia deskargatua: ${b}`],bkRemind:[b=>`Última copia descargada: ${b}. Puedes descargar una en Menú › Guardar para continuar.`,b=>`Azken kopia deskargatua: ${b}. Menua › Gorde jarraitzeko aukeran deskarga dezakezu.`],evAdded:['Hecho añadido a la cronología.','Gertaera kronologiara gehitu da.'],tlAll:['todas las personas','pertsona guztiak'],tlHistOff:['sin hechos históricos','gertaera historikorik gabe'],
 finds:['Tus hallazgos','Zure aurkikuntzak'],findNone:['Todavía no has anotado ningún hallazgo. Puedes traerlos desde la cronología con «Llevar al cuaderno».','Oraindik ez duzu aurkikuntzarik idatzi. Kronologiatik ekar ditzakezu «Eraman koadernora» botoiarekin.'],
 findAdd:['Anotar un hallazgo','Idatzi aurkikuntza bat'],findText:['¿Qué descubres?','Zer aurkitu duzu?'],findKind:['¿Cómo lo sabes?','Nola dakizu?'],findRef:['¿En qué se basa?','Zertan oinarritzen da?'],refNone:['—','—'],
 k_mem:['Recuerdo','Oroitzapena'],k_inf:['Inferencia','Inferentzia'],k_chk:['Comprobado','Egiaztatutako datua'],
@@ -684,7 +699,8 @@ missing:[l=>`Te falta: ${l}.`,l=>`Falta zaizu: ${l}.`],
 pvTitle:['Investigación','Ikerketa'],pvWho:['Persona investigada','Ikertutako pertsona'],pvQ:['Pregunta','Galdera'],pvTl:['En la cronología','Kronologian'],pvFinds:['Lo que descubro','Zer aurkitu dudan'],pvConcl:['Conclusión','Ondorioa'],pvCsrc:['Fuente principal','Iturri nagusia'],pvDoubt:['Duda abierta','Argitu gabeko zalantza'],pvSrcs:['Fuentes','Iturriak'],
 pvHidT:['Testimonio oral de un familiar (contenido oculto)','Senide baten ahozko testigantza (edukia ezkutatuta)'],pvAuthor:[n=>`Autoría: ${n}`,n=>`Egilea: ${n}`],pvLevel:[(l,d)=>`${l} · ${d}`,(l,d)=>`${l} · ${d}`],pvFoot:['Preparado con Aztarnak (prototipo).','Aztarnak aplikazioarekin prestatua (prototipoa).'],
 pvSent:['Simulado: en este prototipo no se envía nada. Descarga o copia la entrega para dársela a tu profesorado.','Simulatua: prototipo honek ez du ezer bidaltzen. Deskargatu edo kopiatu entrega irakasleari emateko.'],
-pvNoQ:['(sin pregunta todavía)','(galderarik gabe oraindik)'],
+pvNoQ:['(sin pregunta todavía)','(galderarik gabe oraindik)'],draft:['Borrador','Zirriborroa'],missH:['Antes de entregar, te falta:','Entregatu aurretik, hau falta zaizu:'],missGo:['Pulsa en cada punto para ir a completarlo.','Sakatu puntu bakoitza hura osatzera joateko.'],
+missFind:['al menos un descubrimiento','aurkikuntza bat gutxienez'],missSrc:['al menos una fuente','iturri bat gutxienez'],missQ:['la pregunta de investigación','ikerketa-galdera'],missDoc:[l=>`Borrador. Falta: ${l}.`,l=>`Zirriborroa. Falta da: ${l}.`],pvDlD:['Descargar borrador','Deskargatu zirriborroa'],sendNo:['Completa lo que falta para poder entregar.','Osatu falta dena entregatu ahal izateko.'],
 opErr:['No se ha podido abrir.','Ezin izan da ireki.'],opErrD:['El contenido no es una copia de Aztarnak o está incompleto. Tu trabajo actual sigue igual: no se ha cambiado nada.','Edukia ez da Aztarnak aplikazioaren kopia bat, edo osatu gabe dago. Zure oraingo lana bere horretan dago: ez da ezer aldatu.'],
 opEmpty:['Elige un archivo o pega su contenido.','Aukeratu fitxategi bat edo itsatsi edukia.'],opened:['Copia abierta.','Kopia irekita.'],
 imgTitle:[n=>`El árbol de familia de ${n}`,n=>`${gn(n)} familia-zuhaitza`],imgTitleA:['Árbol de familia','Familia-zuhaitza'],imgErr:['No se ha podido crear la imagen.','Ezin izan da irudia sortu.'],
@@ -829,6 +845,7 @@ tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo te fuiste de Badajoz y por qué?',eu
 events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}};
 const SIM_A={es:'Me fui al norte con 16 años, a trabajar. Una prima mía ya estaba allí y me buscó trabajo.',eu:'Hamasei urterekin joan nintzen iparraldera, lanera. Lehengusina bat han zegoen jada, eta lana bilatu zidan.'};
 const SIM_E={what:{es:'Se va al norte a trabajar',eu:'Iparraldera joaten da lanera'},place:{es:'al norte',eu:'iparraldera'}};
+const simT=x=>!!x&&(!!x.sim||[SIM_A.es,SIM_A.eu].includes(tx(x.a).trim())),simE=ev=>!!ev&&(!!ev.sim||[SIM_E.what.es,SIM_E.what.eu].includes(tx(ev.what).trim())||simT(P.tests.find(x=>x.id===ev.src))),simH=()=>` <span class="tag sim">${t('simTag')}</span>`;
 const fresh=()=>({app:'generaciones',v:1,kind:'own',ego:'p1',people:{p1:{name:'',g:'x',born:{y:null,q:'unknown'}}},links:[],tests:[],events:[],sources:[],nb:{who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}});
 const clone=o=>JSON.parse(JSON.stringify(o));
 
@@ -844,7 +861,11 @@ function rd(s,k){if(!s)return null;try{return JSON.parse(s.getItem(k))}catch(e){
 function wr(s,k,v){if(!s)return false;try{s.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function rm(s,k){if(!s)return;try{s.removeItem(k)}catch(e){}}
 function savePrefs(){wr(LS,KP,A)}
-function persist(){if(!P)return;if(!wr(store(),cur==='example'?KE:KO,P)&&!warned){warned=true;toast(t('noStore'))}}
+function persist(){if(!P)return;if(!wr(store(),cur==='example'?KE:KO,P)){if(!warned){warned=true;toast(t('noStore'))}return}A.sv={...A.sv,[cur]:Date.now()};savePrefs();showSaveSt()}
+function ago(ts){if(!ts)return t('bkNever');const m=Math.floor((Date.now()-ts)/60000);return m<1?t('agoNow'):m<60?t('agoMin',m):m<1440?t('agoH',Math.floor(m/60)):t('agoD',Math.floor(m/1440))}
+function hhmm(ts){return new Date(ts).toLocaleTimeString(lang==='es'?'es-ES':'eu-ES',{hour:'2-digit',minute:'2-digit'})}
+function saveStTxt(){const sv=A.sv?.[cur],bk=A.bk?.[cur];return(sv?t('svAt',hhmm(sv))+' · ':'')+t('bkAt',ago(bk))}
+function showSaveSt(){const e=document.getElementById('nb-savest');if(e)e.textContent=saveStTxt();const m=document.querySelector('#m-save small');if(m&&P)m.textContent=t('bkAt',ago(A.bk?.[cur]))}
 function change(fn,keep){hist.push(JSON.stringify(P));if(hist.length>60)hist.shift();fn();dirty=true;persist();if(!keep)render();else{renderHeader();renderTour()}}
 function undo(){if(!hist.length)return;P=JSON.parse(hist.pop());persist();dirty=true;if(sel&&!P.people[sel]){sel=null;panelOpen=false}editing=false;testEdit=null;findEdit=null;render();toast(t('undone'))}
 const uid=p=>p+Date.now().toString(36).slice(-4)+Math.random().toString(36).slice(2,6);
@@ -917,7 +938,7 @@ function evMissing(ev){const e=est(ev),m=[];if(e.how!=='year')m.push(t('missYear
 
 /* ---------- interfaz general ---------- */
 const toastEl=$('#toast');let tt;
-function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),3200)}
+function toast(m,ms=3200){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),ms)}
 function twice(btn,fn){if(btn.dataset.armed){delete btn.dataset.armed;btn.innerHTML=btn.dataset.lbl;fn();return}
  btn.dataset.lbl=btn.innerHTML;btn.dataset.armed=1;btn.textContent=t('sure');setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.innerHTML=btn.dataset.lbl}},4000)}
 $$('[data-i]').forEach(e=>HES[e.dataset.i]=e.innerHTML);
@@ -966,6 +987,7 @@ function enter(kind,obj){
  if(kind==='example')migEx(P);
  hist=[];sel=null;panelOpen=false;editing=false;testEdit=null;findEdit=null;tlWho=kind==='example'?'p4':'all';fitted=false;
  A.last=kind;A.visited=true;savePrefs();persist();$('#start').hidden=true;setView('tree');render();
+ if(kind==='own'&&A.device!=='shared'&&Object.keys(P.people).length>=3){const bk=A.bk?.own;if(!bk||Date.now()-bk>7*864e5)setTimeout(()=>toast(t('bkRemind',ago(bk)),8000),900)}
 }
 
 /* ---------- cabecera, recorrido, menú ---------- */
@@ -974,12 +996,13 @@ function renderHeader(){
  const ex=cur==='example',ch=$('#h-proj');ch.className='chip'+(ex?' ex':'');ch.textContent=ex?t('projEx2'):t('projOwn');ch.setAttribute('aria-label',(ex?t('projEx'):t('projOwn'))+'. '+t('m-proj'));
  $('#h-undo').disabled=!hist.length;const pg=progOf(P);$('#pg').textContent=pg+'/4';$('#pg').setAttribute('aria-label',t('progress',pg));
  $('#shband').hidden=A.device!=='shared';$('#sh-st').textContent=dirty?t('shDirty'):t('shClean');
- $('#m-dev').textContent=t('privS');
+ $('#m-dev').textContent=t('privS');showSaveSt();
  $$('#m-lv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===A.level));
  $('#m-tour').hidden=!ex;$('#m-reset-t').textContent=t(ex?'resetEx':'resetOwn');
  $('#z-home-t').textContent=t('backTo',nm(P.ego));$('#z-home').setAttribute('aria-label',t('backTo',nm(P.ego)));
 }
-function tourDone(){return[true,!!P.seen?.ros,P.tests.some(x=>x.about==='p4'&&testOk(x)),P.events.some(e=>e.who==='p4'),!!P.seen?.prev]}
+function tourDone(){return[true,!!P.seen?.ros,!!tx(P.nb.q).trim(),P.tests.some(x=>x.about==='p4'&&testOk(x)),P.events.some(e=>e.who==='p4'),progOf(P)===4]}
+function goNb(id){setView('nb');setTimeout(()=>{const el=$('#'+id);if(!el)return;el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});const f=el.matches('input,select,textarea')?el:el.querySelector('textarea,input,select');f?.focus({preventScroll:true});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},60)}
 function renderTour(){
  const show=cur==='example'&&A.tour;$('#tour').hidden=!show;if(!show)return;
  const d=tourDone(),i=d.indexOf(false),S=lang==='es'?D.tour:D.tourEu;
@@ -991,11 +1014,12 @@ $('#tour-tg').addEventListener('click',()=>{const l=$('#tour-list');l.hidden=!l.
 $('#tour-x').addEventListener('click',()=>{A.tour=false;savePrefs();renderTour()});
 $('#tour-go').addEventListener('click',()=>{const i=tourDone().indexOf(false);
  if(i===1){setView('tree');openPanel('p4')}
- else if(i===2){setView('tree');const x=P.tests.find(x=>x.about==='p4'&&!testOk(x));openPanel('p4',false);testEdit=x?x.id:'new';renderPanel();setTimeout(()=>{const f=$('#tf-a')||$('#tf-q');f?.scrollIntoView({block:'center'});f?.focus()},60)}
- else if(i===3){const x=P.tests.find(x=>x.about==='p4');openEv('p4',x?.id||'')}
- else if(i===4){setView('nb');setTimeout(()=>$('#nbs4')?.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}),40)}});
+ else if(i===2)goNb('nb-q');
+ else if(i===3){setView('tree');const x=P.tests.find(x=>x.about==='p4'&&!testOk(x));openPanel('p4',false);testEdit=x?x.id:'new';renderPanel();setTimeout(()=>{const f=$('#tf-a')||$('#tf-q');f?.scrollIntoView({block:'center'});f?.focus()},60)}
+ else if(i===4){const x=P.tests.find(x=>x.about==='p4');openEv('p4',x?.id||'')}
+ else if(i===5){const n=P.nb;goNb(!n.finds.some(f=>tx(f.text).trim()&&f.kind)?'nbs3':!tx(n.concl).trim()?'nb-concl':!n.csrc?'nb-csrc':'nb-doubt')}});
 const menu=$('#menu');
-function toggleMenu(open){menu.hidden=!open;$('#h-menu').setAttribute('aria-expanded',open);if(open)setTimeout(()=>menu.querySelector('button').focus(),10)}
+function toggleMenu(open){if(open)showSaveSt();menu.hidden=!open;$('#h-menu').setAttribute('aria-expanded',open);if(open)setTimeout(()=>menu.querySelector('button').focus(),10)}
 $('#h-menu').addEventListener('click',e=>{e.stopPropagation();toggleMenu(menu.hidden)});
 document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==$('#h-menu'))toggleMenu(false)});
 menu.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);$('#h-menu').focus()}});
@@ -1085,7 +1109,7 @@ function renderTree(){
  Lay=layout();plane.style.width=Lay.W+'px';plane.style.height=Lay.H+'px';
  plane.innerHTML=Lay.gl.map(l=>`<div class="glab" style="top:${l.Y+CH/2}px"><b>${esc(genName(l.g))}</b>${genRange(l)?`<span>${esc(genRange(l))}</span>`:''}</div>`).join('')+`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}${Lay.segs.filter(s=>s.k==='pair'||s.k==='expair').map(ringSVG).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
  $('#v-tree').classList.toggle('open',panelOpen);
- if(!fitted){fitted=true;const td=cur==='example'&&A.tour?tourDone():null,foc=td&&td.slice(1,4).includes(false)&&per('p4')?'p4':P.ego;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||foc)})}else applyZoom();
+ if(!fitted){fitted=true;const td=cur==='example'&&A.tour?tourDone():null,foc=td&&[td[1],td[3],td[4]].includes(false)&&per('p4')?'p4':P.ego;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||foc)})}else applyZoom();
  if(hadFocus)plane.querySelector(`.card[data-id="${CSS.escape(hadFocus)}"]`)?.focus({preventScroll:true});
 }
 function applyZoom(){if(!Lay)return;plane.style.transform=`scale(${z})`;wrap.style.width=Lay.W*z+'px';wrap.style.height=Lay.H*z+'px';$('#z-val').textContent=Math.round(z*100)+'%'}
@@ -1147,7 +1171,7 @@ function renderPanel(){
   <div class="act"><button type="button" class="btn" data-act="cancel-edit">${t('cancel')}</button><button class="btn pri" type="submit">${t('save')}</button></div></form>`}
  h+=`<section class="sec"><h3>${t('tests')} <span class="tag g">${ts.length}</span></h3>`;
  for(const x of ts){if(testEdit===x.id){h+=testForm(x,iq);continue}
-  const ok=testOk(x);h+=`<article class="it${ok?'':' pend'}"><p class="q">${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»</blockquote>`:`<p class="pendl">${t('pending')}</p>`}${answered(x)&&!ok?`<p class="pendl">${t('pendFrom')}</p>`:''}${fromName(x.from)||x.when?`<p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:''}<div class="row"><button class="btn sm" data-act="edittest" data-x="${esc(x.id)}">${t(answered(x)?'edit':'answer')}</button>${answered(x)?`<button class="btn sm q" data-act="situar" data-x="${esc(x.id)}">${t('situar')}</button>`:''}<button class="btn sm q dan" data-act="deltest" data-x="${esc(x.id)}" aria-label="${t('delT')}">${t('delT')}</button></div></article>`}
+  const ok=testOk(x);h+=`<article class="it${ok?'':' pend'}"><p class="q">${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»${simT(x)?simH():''}</blockquote>`:`<p class="pendl">${t('pending')}</p>`}${answered(x)&&!ok?`<p class="pendl">${t('pendFrom')}</p>`:''}${fromName(x.from)||x.when?`<p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:''}<div class="row"><button class="btn sm" data-act="edittest" data-x="${esc(x.id)}">${t(answered(x)?'edit':'answer')}</button>${answered(x)?`<button class="btn sm q" data-act="situar" data-x="${esc(x.id)}">${t('situar')}</button>`:''}<button class="btn sm q dan" data-act="deltest" data-x="${esc(x.id)}" aria-label="${t('delT')}">${t('delT')}</button></div></article>`}
  if(testEdit==='new')h+=testForm(null,iq);else h+=`<button class="btn sm" data-act="addtest">${t('testNew')}</button>`;
  h+=`</section><section class="sec"><h3>${t('evs')}</h3>`;
  if(!evs.length)h+=`<p class="hint">${t('evNone')}</p>`;
@@ -1184,7 +1208,7 @@ panel.addEventListener('submit',e=>{e.preventDefault();const id=sel;
   editing=false;change(()=>{const p=per(id);p.name=v('name').trim();p.sur=v('sur').trim();p.nick=v('nick').trim();p.born=readDM('pf',bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq});p.died=dq?{y:dq==='unknown'?null:(dy||null),q:dq==='unknown'||!dy?'unknown':dq}:null;p.place=v('place').trim();p.job=v('job').trim();p.g=v('g');p.story=v('story').trim()});setTimeout(()=>$('#pn-name')?.focus(),20)}
  else if(e.target.id==='tf'){const xid=e.target.dataset.x,q=$('#tf-q').value.trim(),a=$('#tf-a').value.trim(),fs=$('#tf-from').value,from=fs==='x'?($('#tf-x').value.trim()?'x:'+$('#tf-x').value.trim():''):fs,when=$('#tf-when').value;
   if(!q){$('#tf-q').focus();return}
-  testEdit=null;change(()=>{if(xid){const x=P.tests.find(x=>x.id===xid);Object.assign(x,{q,a,from,when})}else P.tests.push({id:uid('t'),about:id,q,a,from,when})})}});
+  const sim=[SIM_A.es,SIM_A.eu].includes(a)?1:0;testEdit=null;change(()=>{if(xid){const x=P.tests.find(x=>x.id===xid);Object.assign(x,{q,a,from,when,sim})}else P.tests.push({id:uid('t'),about:id,q,a,from,when,sim})})}});
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=sel,x=b.dataset.x;
  if(a==='close')closePanel();
  else if(a==='lang')setLang(lang==='es'?'eu':'es');
@@ -1258,9 +1282,9 @@ evD.addEventListener('input',evRefresh);evD.addEventListener('change',evRefresh)
 $('#ev-cancel').addEventListener('click',()=>evD.close());
 $('#ev-sim').addEventListener('click',()=>{$('#ev-what').value=tx(SIM_E.what);$$('[name=ev-mk]').forEach(r=>r.checked=r.value==='age');$('#ev-n').value=16;$('#ev-place').value=tx(SIM_E.place);$('#ev-pu').checked=true;evRefresh()});
 $('#ev-form').addEventListener('submit',e=>{e.preventDefault();const what=$('#ev-what').value.trim();if(!what){$('#ev-what').focus();return}
- const o={who:evCtx.who,what,mk:$('[name=ev-mk]:checked').value,n:$('#ev-n').value===''?'':+$('#ev-n').value,place:$('#ev-place').value.trim(),pu:$('#ev-pu').checked,src:$('#ev-src').value};
- const id=evCtx.id;change(()=>{if(id)Object.assign(P.events.find(x=>x.id===id),o);else P.events.push({id:uid('e'),...o})},true);
- evD.close();tlWho=evCtx.who;setView('time');setTimeout(()=>{const el=$('#v-time .k-life');el?.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});el?.querySelector('button')?.focus({preventScroll:true})},60)});
+ const o={who:evCtx.who,what,mk:$('[name=ev-mk]:checked').value,n:$('#ev-n').value===''?'':+$('#ev-n').value,place:$('#ev-place').value.trim(),pu:$('#ev-pu').checked,src:$('#ev-src').value};o.sim=[SIM_E.what.es,SIM_E.what.eu].includes(what)?1:0;
+ const id=evCtx.id,nid=id||uid('e');change(()=>{if(id)Object.assign(P.events.find(x=>x.id===id),o);else P.events.push({id:nid,...o})},true);
+ evD.close();tlWho=[evCtx.who];setView('time');if(!id)toast(t('evAdded'));setTimeout(()=>{const el=$(`#v-time [data-ev="${nid}"]`)||$('#v-time .k-life');if(!el)return;el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});el.querySelector('button')?.focus({preventScroll:true});const c=el.querySelector('.tc')||el;c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1800)},80)});
 
 /* ---------- cronología ---------- */
 function promptHTML(where){const lv=LV[A.level],ex=cur==='example';const q=ex?lv.qEx:lv.qOwn,task=ex?lv.taskEx:lv.taskOwn;
@@ -1271,6 +1295,7 @@ function renderTime(){
  let ws=tlWho==='all'?[]:[].concat(tlWho).filter(i=>per(i)&&ORD.includes(i));tlWho=ws.length?ws:'all';
  $('#tl-who').innerHTML=`<button type="button" data-tlw="all" aria-pressed="${!ws.length}">${esc(t('all'))}</button>`+ORD.map(i=>`<button type="button" data-tlw="${esc(i)}" aria-pressed="${ws.includes(i)}">${esc(nm(i))}</button>`).join('');
  $('#tl-hist').checked=A.tlHist!==false;
+ $('#tl-fsum').textContent=(ws.length?ws.map(nm).join(', '):t('tlAll'))+(A.tlHist===false?' · '+t('tlHistOff'):'');
  const who=ws.length?new Set(ws):null,ppl=who?ws:ORD,it=[],now=new Date().getFullYear();
  for(const id of ppl){const p=per(id);if(p.born?.y)it.push({y:p.born.y,k:'fam',o:0,txt:t('bornEv',nm(id),tx(p.place)),q:p.born.q});if(p.died?.y)it.push({y:p.died.y,k:'fam',o:0,txt:t('diedEv',nm(id))})}
  for(const ev of P.events){if(who&&!who.has(ev.who))continue;const e=est(ev);it.push({y:e.y,k:'life',o:1,ev,e})}
@@ -1280,7 +1305,7 @@ function renderTime(){
  const ages=y=>ppl.map(id=>{const b=per(id).born,d=per(id).died;if(!b?.y||b.y>y||(d?.y&&d.y<y))return'';const a=y-b.y;return b.q==='approx'?`${nm(id)}: ≈${a}`:t('ageY',nm(id),a)}).filter(Boolean).join(' · ');
  const inNb=id=>P.nb.finds.some(f=>f.ref==='ev:'+id);
  const row=a=>{if(a.k==='life'){const ev=a.ev,e=a.e,s=P.tests.find(x=>x.id===ev.src),miss=evMissing(ev);
-   return`<li class="k-life"><div class="ty">${esc(e.y==null?'?':e.how==='year'?e.y:'≈'+e.y)}${e.y!=null&&e.how!=='year'?`<small>${esc(t('estRange',e.a,e.b))}</small>`:''}</div><div class="tc"><h4>${esc(nm(ev.who))}: ${esc(tx(ev.what))}</h4><dl class="lay">
+   return`<li class="k-life" data-ev="${esc(ev.id)}"><div class="ty">${esc(e.y==null?'?':e.how==='year'?e.y:'≈'+e.y)}${e.y!=null&&e.how!=='year'?`<small>${esc(t('estRange',e.a,e.b))}</small>`:''}</div><div class="tc"><h4>${esc(nm(ev.who))}: ${esc(tx(ev.what))}${simE(ev)?simH():''}</h4><dl class="lay">
    <div class="m"><dt>${t('memL')}</dt><dd>«${esc(memText(ev))}»${s?` <span class="hint">— ${esc(t('st_test'))}: ${esc(fromName(s.from)||'—')}${s.when?', '+esc(fmtDate(s.when)):''}</span>`:''}</dd></div>
    <div class="e"><dt>${t('estL')}</dt><dd>${esc(estShort(e))}</dd></div><div><dt></dt><dd class="hint">${esc(estText(e))}</dd></div>
    <div class="m"><dt>${t('plL')}</dt><dd>${tx(ev.place)?`«${esc(tx(ev.place))}»`:'—'}${ev.pu?` <span class="hint">· ${t('plUnk')}</span>`:''}</dd></div>
@@ -1317,7 +1342,7 @@ function renderNb(){const n=P.nb,lv=LV[A.level],ex=cur==='example',k=progOf(P);
  <div class="sug"><span class="t">${esc(t('forLv',L2(lv.n)))}</span><p>${esc(L2(q))}</p><div><button class="btn sm" data-act="useq">${t('useQ')}</button></div></div>
  <label class="f">${t('nbQ')}<small>${t('nbQh')}</small><textarea id="nb-q">${esc(tx(n.q))}</textarea></label></section>`;
  h+=`<section class="nbs${ok[1]?' ok':''}" id="nbs2"><h2><span class="n">2</span>${t('s2')}</h2><p class="hint">${esc(L2(lv.hSrc))}</p><h3>${t('srcTests')}</h3>`;
- h+=P.tests.length?P.tests.map(x=>`<div class="it${answered(x)?'':' pend'}"><p class="q">${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»</blockquote><p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:`<p class="pendl">${t('pending')}</p>`}<div><button class="btn sm q" data-act="ficha" data-x="${esc(x.about)}">${t('openFicha')}: ${esc(nm(x.about))}</button></div></div>`).join(''):`<p class="hint">${t('srcNoT')}</p>`;
+ h+=P.tests.length?P.tests.map(x=>`<div class="it${answered(x)?'':' pend'}"><p class="q">${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»${simT(x)?simH():''}</blockquote><p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:`<p class="pendl">${t('pending')}</p>`}<div><button class="btn sm q" data-act="ficha" data-x="${esc(x.about)}">${t('openFicha')}: ${esc(nm(x.about))}</button></div></div>`).join(''):`<p class="hint">${t('srcNoT')}</p>`;
  h+=`<h3>${t('srcOther')}</h3>`+P.sources.map(s=>`<div class="it"><p class="q">${esc(tx(s.title))} ${s.sim?`<span class="tag">${t('simTag')}</span>`:''}</p><p class="meta">${esc(t('st_'+s.type))}${tx(s.detail)?' · '+esc(tx(s.detail)):''}</p><div><button class="btn sm q dan" data-act="delsrc" data-x="${esc(s.id)}">${t('delT')}</button></div></div>`).join('');
  const sg=lv.sug;if(ex&&!P.sources.some(s=>s.sug===A.level))h+=`<div class="sug"><span class="t">${t('sugSrc')} <span class="tag">${t('simTag')}</span></span><p><b>${esc(tx(sg.title))}</b></p><p>${esc(tx(sg.detail))}</p>${A.level==='b'?`<p><a href="https://www.ine.es" target="_blank" rel="noopener">ine.es</a></p>`:''}<div><button class="btn sm" data-act="addsug">${t('addAsSrc')}</button></div></div>`;
  h+=srcForm?`<form class="frm" id="sf"><label class="f">${t('srcType')}<select id="sf-type">${selOpts(['doc','stat','ctx','oth'].map(k=>[k,t('st_'+k)]),'doc')}</select></label><label class="f">${t('srcTitle')}<input type="text" id="sf-title" placeholder="${esc(t('srcTitleP'))}"></label><label class="f">${t('srcDet')}<textarea id="sf-det"></textarea></label><div class="act"><button type="button" class="btn" data-act="cancelsrc">${t('cancel')}</button><button class="btn pri" type="submit">${t('srcAdd')}</button></div></form>`:`<div><button class="btn sm" data-act="addsrc">${t('srcAdd')}</button></div>`;
@@ -1331,7 +1356,7 @@ function renderNb(){const n=P.nb,lv=LV[A.level],ex=cur==='example',k=progOf(P);
  <label class="f">${t('concl')}<small>${t('conclH')}</small><textarea id="nb-concl" maxlength="600">${esc(tx(n.concl))}</textarea></label><span class="cnt" id="nb-cc">${tx(n.concl).length}/600</span>
  <label class="f">${t('csrc')}<select id="nb-csrc">${selOpts(srcs,n.csrc,'<option value="">—</option>')}</select></label>
  <label class="f">${t('doubt')}<small>${t('doubtH')}</small><textarea id="nb-doubt" maxlength="400">${esc(tx(n.doubt))}</textarea></label>
- <div class="row"><button class="btn" data-act="savecont">${t('saveCont')}</button><button class="btn pri" data-act="prepare">${t('prepare')}</button></div></section>`;
+ <div class="row"><button class="btn" data-act="savecont">${t('saveCont')}</button><button class="btn pri" data-act="prepare">${t('prepare')}</button></div><p class="hint savest" id="nb-savest">${esc(saveStTxt())}</p></section>`;
  $('#nb').innerHTML=h}
 function findForm(f){const kinds=['mem','inf','chk'];return`<form class="frm" id="ff" data-x="${esc(f?.id||'')}">${f?.ref?refCard(f.ref):''}
  <fieldset><legend>${t('findKind')}</legend>${kinds.map(k=>`<label class="rad"><input type="radio" name="ff-k" value="${k}"${f?.kind===k?' checked':''}><span><b>${t('k_'+k)}</b><small>${t('kd_'+k)}</small></span></label>`).join('')}</fieldset>
@@ -1378,20 +1403,25 @@ function openPrev(){if(cur==='example'&&!P.seen?.prev){P.seen={...P.seen,prev:1}
 function anonText(s,on){s=String(s||'');if(!on)return s;const list=Object.keys(P.people).flatMap(id=>[[tx(per(id).name),id],[tx(per(id).nick),id]]).filter(([n])=>n&&n.trim().length>1).sort((a,b)=>b[0].length-a[0].length);
  for(const[n,id]of list){const w=id===P.ego?t('me').toLowerCase():word(cat(id),per(id).g,per(P.ego).g).toLowerCase();const art=lang==='es'&&id!==P.ego?(per(id).g==='m'?'el ':per(id).g==='f'?'la ':''):'';
   const re=new RegExp(lang==='es'?`(^|[^\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![\\p{L}])`:`${n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`,'gu');const cap=(str,off,r)=>/^$|[.!?¿¡]\s*$/.test(str.slice(0,off).trimEnd())?r[0].toUpperCase()+r.slice(1):r;s=lang==='es'?s.replace(re,(m,pre,off,str)=>pre+cap(str,off+pre.length,art+w)):s.replace(re,(m,off,str)=>cap(str,off,w))}return s}
-function buildPrev(){rels();const hn=$('#pv-nm').checked,hp=$('#pv-ph').checked,hts=$('#pv-ts').checked,n=P.nb,lv=LV[A.level],who=per(n.who)?n.who:null;
- const A_=s=>esc(anonText(s,hn));const miss=[];if(!tx(n.concl).trim())miss.push(t('concl').toLowerCase());if(!n.csrc)miss.push(t('csrc').toLowerCase());if(!tx(n.doubt).trim())miss.push(t('doubt').toLowerCase());
- const srcTxt=ref=>{if(!ref)return'—';const[k,id]=ref.split(':');if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'—';return hts?t('pvHidT'):`${t('st_test')}: «${anonText(tx(x.a),hn)}» (${anonText(fromName(x.from),hn)}${x.when?', '+fmtDate(x.when):''})`}
-  if(k==='ev'){const ev=P.events.find(y=>y.id===id);return ev?`${t('v-time')}: ${estShort(est(ev))} · ${anonText(tx(ev.what),hn)}`:'—'}const s=P.sources.find(y=>y.id===id);return s?`${t('st_'+s.type)}: ${anonText(tx(s.title),hn)}${tx(s.detail)?' · '+anonText(tx(s.detail),hn):''}`:'—'};
- let h=miss.length?`<p class="miss">${esc(t('missing',miss.join(', ')))}</p>`:'';
+function buildPrev(){rels();const sch=$('#pv-sch').checked,hn=sch,hp=sch,hts=sch,n=P.nb,lv=LV[A.level],who=per(n.who)?n.who:null;
+ const A_=s=>esc(anonText(s,hn));const miss=[];const M=(l,go)=>miss.push([l,go]);
+ if(!tx(n.q).trim())M(t('missQ'),'nb-q');if(!(P.sources.length||P.tests.some(x=>answered(x)&&(!n.who||x.about===n.who))))M(t('missSrc'),'nbs2');if(!n.finds.some(f=>tx(f.text).trim()&&f.kind))M(t('missFind'),'nbs3');
+ if(!tx(n.concl).trim())M(t('concl').toLowerCase(),'nb-concl');if(!n.csrc)M(t('csrc').toLowerCase(),'nb-csrc');if(!tx(n.doubt).trim())M(t('doubt').toLowerCase(),'nb-doubt');
+ const srcTxt=ref=>{if(!ref)return'—';const[k,id]=ref.split(':');if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'—';const sm=simT(x)?` [${t('simTag')}]`:'';return hts?t('pvHidT')+sm:`${t('st_test')}: «${anonText(tx(x.a),hn)}» (${anonText(fromName(x.from),hn)}${x.when?', '+fmtDate(x.when):''})${sm}`}
+  if(k==='ev'){const ev=P.events.find(y=>y.id===id);return ev?`${t('v-time')}: ${estShort(est(ev))} · ${anonText(tx(ev.what),hn)}${simE(ev)?` [${t('simTag')}]`:''}`:'—'}const s=P.sources.find(y=>y.id===id);return s?`${t('st_'+s.type)}: ${anonText(tx(s.title),hn)}${tx(s.detail)?' · '+anonText(tx(s.detail),hn):''}`:'—'};
+ let h=miss.length?`<p class="miss">${esc(t('missDoc',miss.map(x=>x[0]).join(', ')))}</p>`:'';
+ $('#pv-miss').innerHTML=miss.length?`<div class="pvmiss"><p><span class="tag">${t('draft')}</span> <b>${t('missH')}</b></p><div class="pmr">${miss.map(([l,go])=>`<button type="button" class="btn sm" data-go="${go}">${esc(l)}</button>`).join('')}</div><p class="hint">${t('missGo')}</p></div>`:'';
+ const sb=$('#pv-send');sb.disabled=!!miss.length;sb.title=miss.length?t('sendNo'):'';$('#pv-dl').textContent=t(miss.length?'pvDlD':'pv-dl');
  h+=`<h1>${t('pvTitle')}: ${A_(tx(n.q))||esc(t('pvNoQ'))}</h1><p class="m">${esc(t('pvLevel',L2(lv.n),fmtDate(today())))}${!hn&&egoName()?' · '+esc(t('pvAuthor',egoName())):''}</p>`;
- if(who){const p=per(who);h+=`<h2>${t('pvWho')}</h2><div class="who">${hp?'':portrait(who)}<div><b>${hn?esc(relLabel(who,true)):esc(nm(who))+' · '+esc(relLabel(who))}</b><br>${t('born')}: ${esc(yr(p.born,true))}${tx(p.place)?' · '+esc(tx(p.place)):''}${tx(p.job)?' · '+esc(tx(p.job)):''}</div></div>`;
-  const evs=P.events.filter(e=>e.who===who);if(evs.length)h+=`<h2>${t('pvTl')}</h2><ul>${evs.map(ev=>{const e=est(ev);return`<li><b>${esc(estShort(e))}</b>: ${A_(tx(ev.what))}. ${t('memL')}: «${esc(memText(ev))}»; ${t('estL').toLowerCase()}: ${esc(e.y!=null&&e.how!=='year'?t('estRange',e.a,e.b):estShort(e))}${tx(ev.place)?`; ${t('plL').toLowerCase()}: «${A_(tx(ev.place))}»${ev.pu?' ('+t('plUnk')+')':''}`:''}.</li>`}).join('')}</ul>`}
+ if(who){const p=per(who);h+=`<h2>${t('pvWho')}</h2><div class="who">${hp?'':portrait(who)}<div><b>${hn?esc(relLabel(who,true)):esc(nm(who))+' · '+esc(relLabel(who))}</b><br>${t('born')}: ${esc(yr(p.born,true))}${!sch&&tx(p.place)?' · '+esc(tx(p.place)):''}${!sch&&tx(p.job)?' · '+esc(tx(p.job)):''}</div></div>`;
+  const evs=P.events.filter(e=>e.who===who);if(evs.length)h+=`<h2>${t('pvTl')}</h2><ul>${evs.map(ev=>{const e=est(ev);return`<li><b>${esc(estShort(e))}</b>: ${A_(tx(ev.what))}${simE(ev)?` [${esc(t('simTag'))}]`:''}. ${t('memL')}: «${esc(memText(ev))}»; ${t('estL').toLowerCase()}: ${esc(e.y!=null&&e.how!=='year'?t('estRange',e.a,e.b):estShort(e))}${!sch&&tx(ev.place)?`; ${t('plL').toLowerCase()}: «${A_(tx(ev.place))}»${ev.pu?' ('+t('plUnk')+')':''}`:''}.</li>`}).join('')}</ul>`}
  const fs=n.finds.filter(f=>tx(f.text).trim()&&f.kind);if(fs.length)h+=`<h2>${t('pvFinds')}</h2><ul>${fs.map(f=>`<li><b>${t('k_'+f.kind)}.</b> ${A_(tx(f.text))}${f.ref?` <span class="m">(${esc(srcTxt(f.ref))})</span>`:''}</li>`).join('')}</ul>`;
  h+=`<h2>${t('pvConcl')}</h2><p>${A_(tx(n.concl))||'—'}</p><h2>${t('pvCsrc')}</h2><p>${esc(srcTxt(n.csrc))}</p><h2>${t('pvDoubt')}</h2><p>${A_(tx(n.doubt))||'—'}</p>`;
  const all=[...P.tests.filter(answered).map(x=>'ts:'+x.id),...P.sources.map(s=>'sr:'+s.id)];if(all.length)h+=`<h2>${t('pvSrcs')}</h2><ul>${all.map(r=>`<li>${esc(srcTxt(r))}</li>`).join('')}</ul>`;
  h+=`<p class="m">${t('pvFoot')}</p>`;$('#pv').innerHTML=h;
  $('#pv-dl').hidden=!(dl||isTop);$('#pv-print').hidden=!isTop}
-$$('#pv-nm,#pv-ph,#pv-ts').forEach(c=>c.addEventListener('change',buildPrev));
+$$('[name=pv-mode]').forEach(c=>c.addEventListener('change',buildPrev));
+$('#pv-miss').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;prevD.close();goNb(b.dataset.go)});
 $('#pv-close').addEventListener('click',()=>prevD.close());
 $('#pv-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#pv').innerText);toast(t('copied'))}catch(e){toast(t('noCopy'))}});
 $('#pv-send').addEventListener('click',()=>toast(t('pvSent')));
@@ -1408,7 +1438,7 @@ async function saveFile(filename,data){
  if(dl){try{await dl.save({filename,data});return true}catch(e){if(e&&e.code==='declined')return false;if(!isTop){toast(t('noSave'));return false}}}
  if(isTop){try{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){}}
  toast(t('noSave'));return false}
-async function saveCopy(){if(!P)return;const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(P)],{type:'application/json'}));if(ok){dirty=false;renderHeader()}}
+async function saveCopy(){if(!P)return;const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(P)],{type:'application/json'}));if(ok){dirty=false;A.bk={...A.bk,[cur]:Date.now()};savePrefs();renderHeader();showSaveSt()}}
 function validate(o){return!!(o&&typeof o==='object'&&o.app==='generaciones'&&o.people&&typeof o.people==='object'&&o.ego&&o.people[o.ego]&&Array.isArray(o.links)&&o.links.every(l=>l&&l.a&&l.b&&['parent','care','sib','partner','ex'].includes(l.t)))&&norm(o)}
 function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];o.seen=o.seen||{};
  for(const id in o.people){const p=o.people[id];if(!p||typeof p!=='object')return false;if(!p.born||typeof p.born!=='object')p.born={y:null,q:'unknown'}}return true}
