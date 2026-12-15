@@ -480,6 +480,8 @@ dialog h2{font-size:22px}
   <label class="f"><span data-i="f-nick">Apodo o cómo le llamáis</span><input type="text" id="ad-nick" autocomplete="off"></label>
   <div class="f2"><label class="f"><span data-i="f-by">Año de nacimiento</span><input type="number" id="ad-by" inputmode="numeric" min="1800" max="2100"></label><label class="f"><span data-i="f-bq">¿Es seguro?</span><select id="ad-bq"><option value="exact" data-i="q-exact">Sí, es exacto</option><option value="approx" data-i="q-approx">Aproximado</option><option value="unknown" data-i="q-unknown">No lo sabemos</option></select></label></div>
   <div id="ad-dm"></div>
+  <label class="f"><span data-i="f-place">Lugar de nacimiento</span><input type="text" id="ad-place" list="placeList" autocomplete="off"></label>
+<datalist id="placeList"></datalist>
   <label class="f"><span data-i="f-g">Palabra para nombrarle</span><select id="ad-g"><option value="f" data-i="g-f">Femenina (abuela, tía…)</option><option value="m" data-i="g-m">Masculina (abuelo, tío…)</option><option value="x" data-i="g-x">Sin especificar</option></select></label>
  </div>
  <label class="f" id="ad-oldf" hidden><span data-i="ad-who">¿Quién?</span><select id="ad-other"></select></label>
@@ -583,7 +585,7 @@ const HEU={
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Galdera, laguntza eta elkarrizketako galderak aldatzen ditu. Nahi duzunean alda dezakezu.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe: zure lana ez da nabigatzaile honetatik ateratzen.',
 'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-ex':'Bikote ohia','ty-child':'Alaba edo semea',
-'ad-new':'Pertsona berria','ad-old':'Zuhaitzean dago jada','f-name':'Izena','f-sur':'Abizenak','f-nick':'Ezizena edo nola deitzen diozuen','f-by':'Jaiotze-urtea','f-bq':'Ziurra da?','q-exact':'Bai, zehatza da','q-approx':'Gutxi gorabeherakoa','q-unknown':'Ez dakigu',
+'ad-new':'Pertsona berria','ad-old':'Zuhaitzean dago jada','f-name':'Izena','f-place':'Jaioterria','f-sur':'Abizenak','f-nick':'Ezizena edo nola deitzen diozuen','f-by':'Jaiotze-urtea','f-bq':'Ziurra da?','q-exact':'Bai, zehatza da','q-approx':'Gutxi gorabeherakoa','q-unknown':'Ez dakigu',
 'f-g':'Nola izendatu','g-f':'Emakumezkoa (amona, izeba…)','g-m':'Gizonezkoa (aitona, osaba…)','g-x':'Zehaztu gabe','ad-who':'Nor?','ad-hint':'Ez da dena jakin behar: hutsuneak utz ditzakezu eta jakitean bete.','cancel':'Utzi','ad-ok':'Gehitu zuhaitzera',
 'ev-h':'Kokatu une bat kronologian','ev-src':'Nondik dator datua?','ev-what':'Zer gertatu zen?','ev-whatp':'Adibidez: lanera joaten da beste toki batera','ev-mk':'Zer gogoratzen da datari buruz?','mk-age':'Adin bat','mk-year':'Urte bat','mk-none':'Ez da gogoratzen',
 'ev-place':'Tokia, kontatzen den bezala','ev-placep':'Adibidez: iparraldera','ev-pu':'Ez dakigu herri edo hiri zehatza','ev-sim':'Bete testigantzak dioenarekin','simTag':'Simulatua','ev-ok':'Kokatu kronologian',
@@ -859,6 +861,7 @@ function renderSurSug(box,first){const inp=$('#'+box.dataset.for);const L=surSug
 let surFirst=[];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sur]');if(!b)return;const box=b.closest('.sursug'),inp=$('#'+box.dataset.for);inp.value=(inp.value.trim()?inp.value.trim()+' ':'')+b.dataset.sur;renderSurSug(box,surFirst);inp.focus()});
 document.addEventListener('input',e=>{if(e.target.id==='ad-sur'||e.target.id==='pf-sur'){const box=document.querySelector(`.sursug[data-for="${e.target.id}"]`);if(box)renderSurSug(box,surFirst)}});
+function fillPlaces(){const set=new Map();for(const id in P.people){const v=String(tx(P.people[id].place)||'').trim();if(v&&!set.has(v.toLowerCase()))set.set(v.toLowerCase(),v)}$('#placeList').innerHTML=[...set.values()].sort((a,b)=>a.localeCompare(b)).map(v=>`<option value="${esc(v)}">`).join('')}
 function initials(s){return String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?'}
 function portrait(id,hidePhoto,cls='pt'){const p=per(id);const ph=!hidePhoto&&typeof p.photo==='string'&&p.photo.startsWith('data:image/')?p.photo:'';return ph?`<span class="${cls}"><img src="${esc(ph)}" alt=""></span>`:`<span class="${cls}" aria-hidden="true">${esc(initials(fullNm(id)))}</span>`}
 function rels(){
@@ -1119,7 +1122,7 @@ function renderPanel(){
   h+=`<form class="frm" id="pf"><div class="f2"><label class="f">${t('f-name')}<input type="text" id="pf-name" value="${esc(tx(p.name))}"></label><label class="f">${t('f-sur')}<input type="text" id="pf-sur" value="${esc(tx(p.sur))}"></label></div><div class="sursug" data-for="pf-sur"></div><label class="f">${t('f-nick')}<input type="text" id="pf-nick" value="${esc(tx(p.nick))}"></label>
   <div class="f2"><label class="f">${t('f-by')}<input type="number" id="pf-by" min="1800" max="2100" value="${b.y??''}"></label><label class="f">${t('f-bq')}<select id="pf-bq">${selOpts([['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],b.y?b.q:'unknown')}</select></label></div>${dmFields('pf',b)}
   <div class="f2"><label class="f">${t('fDq')}<select id="pf-dq">${selOpts([['',t('dqNo')],['exact',t('q-exact')],['approx',t('q-approx')],['unknown',t('q-unknown')]],p.died?(p.died.y?p.died.q:'unknown'):'')}</select></label><label class="f">${t('fDied')}<input type="number" id="pf-dy" min="1800" max="2100" value="${d.y??''}"></label></div>
-  <label class="f">${t('fPlace')}<input type="text" id="pf-place" value="${esc(tx(p.place))}"></label><label class="f">${t('fJob')}<input type="text" id="pf-job" value="${esc(tx(p.job))}"></label>
+  <label class="f">${t('fPlace')}<input type="text" id="pf-place" list="placeList" autocomplete="off" value="${esc(tx(p.place))}"></label><label class="f">${t('fJob')}<input type="text" id="pf-job" value="${esc(tx(p.job))}"></label>
   <label class="f">${t('f-g')}<select id="pf-g">${selOpts([['f',t('g-f')],['m',t('g-m')],['x',t('g-x')]],p.g||'x')}</select></label>
   <label class="f">${t('fStory')}<textarea id="pf-story">${esc(tx(p.story))}</textarea></label>
   <div class="act"><button type="button" class="btn" data-act="cancel-edit">${t('cancel')}</button><button class="btn pri" type="submit">${t('save')}</button></div></form>`}
@@ -1135,6 +1138,7 @@ function renderPanel(){
  h+=`</div><button class="btn sm" data-act="addlink">${t('linkAdd')}</button></section>`;
  h+=`<div class="pn-f"><button class="btn pri" data-act="addrel">${esc(fixRen(t('addRel',nm(id))))}</button>${id!==P.ego?`<button class="btn q dan" data-act="del">${t('del')}</button>`:''}</div></div>`;
  panel.innerHTML=h;
+ if(editing)fillPlaces();
  const sb=panel.querySelector('.sursug');if(sb){surFirst=nbrs(id);renderSurSug(sb,surFirst)}
 }
 function testForm(x,iq){const from=x?.from||'',isX=from.startsWith('x:');const ex=cur==='example'&&x&&x.id==='t1';
@@ -1190,7 +1194,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)
 const addD=$('#addD');
 function openAdd(anchor,type,mode='new'){rels();$('#ad-anchor').innerHTML=selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),anchor);
  $$('[name=ad-t]').forEach(r=>r.checked=r.value===type);$$('[name=ad-m]').forEach(r=>r.checked=r.value===mode);
- for(const k of['name','sur','nick','by'])$('#ad-'+k).value='';$('#ad-bq').value='exact';$('#ad-g').value='x';$('#ad-dm').innerHTML=dmFields('ad');$('#ad-err').hidden=true;adRefresh();addD.showModal();(mode==='new'?$('#ad-name'):$('#ad-other')).focus()}
+ for(const k of['name','sur','nick','by','place'])$('#ad-'+k).value='';fillPlaces();$('#ad-bq').value='exact';$('#ad-g').value='x';$('#ad-dm').innerHTML=dmFields('ad');$('#ad-err').hidden=true;adRefresh();addD.showModal();(mode==='new'?$('#ad-name'):$('#ad-other')).focus()}
 function adRefresh(){const an=$('#ad-anchor').value,ty=$('[name=ad-t]:checked').value,mode=$('[name=ad-m]:checked').value;
  $('#ad-newf').hidden=mode!=='new';$('#ad-oldf').hidden=mode!=='old';
  if(mode==='old')$('#ad-other').innerHTML=selOpts(peopleOpts(an),$('#ad-other').value,`<option value="">—</option>`);
@@ -1208,7 +1212,7 @@ $('#ad-form').addEventListener('submit',e=>{e.preventDefault();const an=$('#ad-a
  let nid;
  if(mode==='new'){const name=$('#ad-name').value.trim(),sur=$('#ad-sur').value.trim(),nick=$('#ad-nick').value.trim();if(!name&&!nick){err.textContent=t('needName');err.hidden=false;$('#ad-name').focus();return}
   const by=parseInt($('#ad-by').value),bq=$('#ad-bq').value;nid=uid('p');
-  change(()=>{P.people[nid]={name,sur,nick,g:$('#ad-g').value,born:readDM('ad',bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq})};const L=(a,b,t)=>P.links.push({id:uid('l'),a,b,t});
+  change(()=>{P.people[nid]={name,sur,nick,place:$('#ad-place').value.trim(),g:$('#ad-g').value,born:readDM('ad',bq==='unknown'||!by?{y:null,q:'unknown'}:{y:by,q:bq})};const L=(a,b,t)=>P.links.push({id:uid('l'),a,b,t});
    if(ty==='parent')L(nid,an,'parent');else if(ty==='care')L(nid,an,'care');else if(ty==='child'){L(an,nid,'parent');xs.forEach(c=>L(c,nid,'parent'))}
    else if(ty==='partner'||ty==='ex')L(an,nid,ty);else if(ty==='sib'){if(xs.length)xs.forEach(c=>L(c,nid,'parent'));else L(an,nid,'sib')}},true)}
  else{nid=$('#ad-other').value;if(!nid){err.textContent=t('needOther');err.hidden=false;return}
