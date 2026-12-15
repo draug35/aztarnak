@@ -40,6 +40,7 @@ img{max-width:100%}
 .btn.pri{background:var(--gb);border-color:var(--gb);color:#fff}
 .btn.pri:hover{background:var(--gb2)}
 .btn.q{background:transparent;border-color:transparent;color:var(--green);padding-inline:10px}
+.btn.soft{background:var(--gsoft);border-color:var(--edge);color:var(--green)}.btn.soft:hover{background:#d9eadf;border-color:var(--green)}
 .btn.q:hover{background:var(--gsoft)}
 .btn.dan{color:var(--clay)}
 .btn.sm{min-height:40px;padding:4px 12px;font-size:15px}
@@ -1180,7 +1181,7 @@ function renderPanel(){
  if(!editing){
   h+=`<dl class="facts"><div><dt>${t('born')}</dt><dd>${esc(bornLong(p.born))}</dd></div><div><dt>${t('place')}</dt><dd>${esc(tx(p.place)||'—')}</dd></div><div><dt>${t('job')}</dt><dd>${esc(tx(p.job)||'—')}</dd></div>${p.died&&(p.died.y||p.died.q==='unknown')?`<div><dt>${t('died')}</dt><dd>${esc(yr(p.died,true))}</dd></div>`:''}</dl>`;
   if(tx(p.story))h+=`<p class="story">${esc(tx(p.story))}</p>`;
-  h+=`<div class="row"><button class="btn sm" data-act="edit">${t('editData')}</button><button class="btn sm q" data-act="photo">${t(p.photo?'photoCh':'photoAdd')}</button>${p.photo?`<button class="btn sm q dan" data-act="rmphoto">${t('photoRm')}</button>`:''}</div>`;
+  h+=`<div class="row"><button class="btn sm soft" data-act="edit"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>${t('editData')}</button><button class="btn sm q" data-act="photo">${t(p.photo?'photoCh':'photoAdd')}</button>${p.photo?`<button class="btn sm q dan" data-act="rmphoto">${t('photoRm')}</button>`:''}</div>`;
  }else{
   const b=p.born||{},d=p.died||{};
   h+=`<form class="frm" id="pf"><div class="f2"><label class="f">${t('f-name')}<input type="text" id="pf-name" value="${esc(tx(p.name))}"></label><label class="f">${t('f-sur')}<input type="text" id="pf-sur" value="${esc(tx(p.sur))}"></label></div><div class="sursug" data-for="pf-sur"></div><label class="f">${t('f-nick')}<input type="text" id="pf-nick" value="${esc(tx(p.nick))}"></label>
