@@ -195,7 +195,15 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .prompt .pq{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
 .prompt p:not(.pq){color:var(--mut)}
 .tlbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.tlbar .f{min-width:220px;flex:0 1 300px}
+.tlctl{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tlpp{display:grid;gap:6px}
+.tl-lab{font-weight:600;font-size:15px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchips button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:5px 13px;min-height:38px;font-size:15px;font-weight:600;color:var(--mut)}
+.pchips button:hover{border-color:var(--edge)}
+.pchips button[aria-pressed=true]{background:var(--gsoft);border-color:var(--green);color:var(--green)}
+.pchips button[aria-pressed=true]::before{content:'✓ '}
+.tlh{min-height:36px;font-weight:600;font-size:15px}
 .lgd{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
 .lgd li{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
 .lgd li::before{content:"";width:12px;height:12px;border-radius:4px}
@@ -373,7 +381,9 @@ dialog h2{font-size:22px}
   <h1 data-i="tl-h">Cronología</h1>
   <p class="lead" data-i="tl-p">Las vidas de la familia y los hechos históricos en la misma línea. Distingue lo que alguien recuerda, lo que se estima a partir de ese recuerdo y lo que se sabe por otras fuentes.</p>
   <div id="tl-prompt"></div>
-  <div class="tlbar"><label class="f"><span data-i="tl-f">Mostrar</span><select id="tl-who"></select></label>
+  <div class="tlctl"><div class="tlpp"><span class="tl-lab" id="tl-lab" data-i="tl-f">Mostrar</span><div class="pchips" id="tl-who" role="group" aria-labelledby="tl-lab"></div></div>
+   <label class="chk tlh"><input type="checkbox" id="tl-hist" checked><span data-i="tl-hist">Ver hechos históricos</span></label></div>
+  <div class="tlbar">
    <ul class="lgd" aria-label="Tipos de dato" data-ia="a-kinds"><li class="k-mem" data-i="k-mem">Recuerdo</li><li class="k-est" data-i="k-est">Estimación</li><li class="k-hist" data-i="k-hist">Hecho histórico</li><li class="k-fam" data-i="k-fam">Dato de la ficha</li></ul></div>
   <ol class="tl" id="tl"></ol>
  </div></section>
@@ -531,7 +541,7 @@ const HEU={
 'a-undo':'Desegin','undo':'Desegin','menu':'Menua','a-menu':'Menua',
 'sh-t':'<b>Ekipo partekatua.</b> Behin-behineko saioa: fitxa hau ixtean, zure lana ekipo honetatik ezabatzen da.','sh-dl':'Deskargatu kopia',
 'tour-k':'Ibilbidea','tour-go':'Joan hara','a-tourx':'Ezkutatu ibilbidea',
-'lg-p':'Ama edo aita','lg-c':'Zaintza','a-zout':'Urrundu','a-zfit':'Egokitu zuhaitza pantailara','a-zin':'Hurbildu','add':'Gehitu pertsona',
+'tl-hist':'Ikusi gertakizun historikoak','lg-p':'Ama edo aita','lg-c':'Zaintza','a-zout':'Urrundu','a-zfit':'Egokitu zuhaitza pantailara','a-zin':'Hurbildu','add':'Gehitu pertsona',
 'tl-h':'Kronologia','tl-p':'Familiako bizitzak eta gertaera historikoak lerro berean. Bereizi norbaitek gogoratzen duena, oroitzapen horretatik abiatuta kalkulatzen dena eta beste iturri batzuei esker dakiguna.',
 'tl-f':'Erakutsi','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
 'nb-h':'Ikerketa-koadernoa','nb-p':'Hemen jasotzen duzu zer aurkitzen duzun eta nola dakizun. Aurrerapena zure lanaren araberakoa da, ez ezagutzen duzun familia kopuruaren araberakoa: amaitu dezakezu birraitona-birramonei buruz ezer ez jakin arren, edo zure familia osoa toki berekoa izan arren.',
@@ -1197,13 +1207,14 @@ function promptHTML(where){const lv=LV[A.level],ex=cur==='example';const q=ex?lv
  return`<div class="prompt"><span class="tag">${esc(t('forLv',L2(lv.n)))}</span><p class="pq">${esc(L2(q))}</p>${task?`<p>${esc(L2(task))}</p>`:''}<div class="row">${mud?`<button class="btn pri" data-act="tl-situar">${t('situarMud')}</button>`:''}${where==='tl'?`<button class="btn" data-act="go-nb">${t('goNb')}</button>`:''}</div></div>`}
 function renderTime(){
  $('#tl-prompt').innerHTML=promptHTML('tl');
- if(tlWho!=='all'&&!per(tlWho))tlWho='all';
- $('#tl-who').innerHTML=selOpts([['all',t('all')],...ORD.map(i=>[i,t('only',nm(i))])],tlWho);
- const who=tlWho==='all'?null:tlWho,ppl=who?[who]:ORD,it=[],now=new Date().getFullYear();
+ let ws=tlWho==='all'?[]:[].concat(tlWho).filter(i=>per(i)&&ORD.includes(i));tlWho=ws.length?ws:'all';
+ $('#tl-who').innerHTML=`<button type="button" data-tlw="all" aria-pressed="${!ws.length}">${esc(t('all'))}</button>`+ORD.map(i=>`<button type="button" data-tlw="${esc(i)}" aria-pressed="${ws.includes(i)}">${esc(nm(i))}</button>`).join('');
+ $('#tl-hist').checked=A.tlHist!==false;
+ const who=ws.length?new Set(ws):null,ppl=who?ws:ORD,it=[],now=new Date().getFullYear();
  for(const id of ppl){const p=per(id);if(p.born?.y)it.push({y:p.born.y,k:'fam',o:0,txt:t('bornEv',nm(id),tx(p.place)),q:p.born.q});if(p.died?.y)it.push({y:p.died.y,k:'fam',o:0,txt:t('diedEv',nm(id))})}
- for(const ev of P.events){if(who&&ev.who!==who)continue;const e=est(ev);it.push({y:e.y,k:'life',o:1,ev,e})}
- let lo=-1e9,hi=1e9;if(who){const b=per(who).born;if(b?.y){lo=b.y;hi=per(who).died?.y||now}}
- for(const[y,y2,es,eu]of EV){if((y2||y)<lo||y>hi)continue;it.push({y,y2,k:'hist',o:2,txt:lang==='es'?es:eu})}
+ for(const ev of P.events){if(who&&!who.has(ev.who))continue;const e=est(ev);it.push({y:e.y,k:'life',o:1,ev,e})}
+ let lo=-1e9,hi=1e9;if(who){const bs=ws.map(i=>per(i).born?.y).filter(Boolean);if(bs.length){lo=Math.min(...bs);hi=Math.max(...ws.map(i=>per(i).died?.y||now))}}
+ if(A.tlHist!==false)for(const[y,y2,es,eu]of EV){if((y2||y)<lo||y>hi)continue;it.push({y,y2,k:'hist',o:2,txt:lang==='es'?es:eu})}
  const dated=it.filter(a=>a.y!=null).sort((a,b)=>a.y-b.y||a.o-b.o),und=it.filter(a=>a.y==null);
  const ages=y=>ppl.map(id=>{const b=per(id).born,d=per(id).died;if(!b?.y||b.y>y||(d?.y&&d.y<y))return'';const a=y-b.y;return b.q==='approx'?`${nm(id)}: ≈${a}`:t('ageY',nm(id),a)}).filter(Boolean).join(' · ');
  const inNb=id=>P.nb.finds.some(f=>f.ref==='ev:'+id);
@@ -1218,7 +1229,10 @@ function renderTime(){
   return`<li class="k-fam"><div class="ty">${a.q==='approx'?'≈':''}${a.y}</div><div class="tc"><p>${esc(a.txt)}</p></div></li>`};
  $('#tl').innerHTML=dated.map(row).join('')+(und.length?`<li class="k-fam"><div class="ty">?</div><div class="tc"><p><b>${t('noDate')}</b></p></div></li>`+und.map(row).join(''):'');
 }
-$('#tl-who').addEventListener('change',e=>{tlWho=e.target.value;renderTime()});
+$('#tl-who').addEventListener('click',e=>{const b=e.target.closest('[data-tlw]');if(!b)return;const v=b.dataset.tlw;
+ if(v==='all')tlWho='all';else{const ws=tlWho==='all'?[]:[].concat(tlWho);tlWho=ws.includes(v)?ws.filter(x=>x!==v):[...ws,v];if(!tlWho.length)tlWho='all'}
+ renderTime();$(`#tl-who [data-tlw="${CSS.escape(v)}"]`)?.focus()});
+$('#tl-hist').addEventListener('change',e=>{A.tlHist=e.target.checked;savePrefs();renderTime()});
 $('#v-time').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='tl-situar'){const x=P.tests.find(x=>x.about==='p4');openEv('p4',x?.id||'')}
  else if(a==='go-nb')setView('nb');
