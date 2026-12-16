@@ -220,6 +220,14 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .cmpg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmpc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;align-content:start}.cmpc blockquote{margin:0}.cmpc .meta,.cmpev{margin:0;font-size:14px;color:var(--mut)}.cmpev b{color:var(--ink)}
 .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:13px;margin-right:4px}
 .rubs .n{font-size:15px}
+.actc{border:2px solid var(--green);border-radius:16px;padding:14px 16px;background:var(--gsoft);display:grid;gap:8px}.actc h2,.actc h3{margin:0}.actc .tagl,.actc .meta{margin:0}.actc .due{font-weight:700;color:var(--green);font-size:15px;margin-left:6px}.actc .actn{margin:0;white-space:pre-line}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:6px}.reqs li{color:var(--clay);font-weight:600;display:flex;gap:8px;align-items:baseline}.reqs li.ok{color:var(--green)}.reqs li.info{color:var(--ink);font-weight:400}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;text-align:left;min-height:28px}
+.tcn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}.tcb{border:0;padding:0;margin:0;display:grid;gap:0}.tcb legend{font-weight:600;padding:0;margin-bottom:4px}
+#tchD,#actD{max-width:640px;width:calc(100% - 24px)}
+.stact{margin:4px 0 0;padding:8px 12px;border-radius:10px;background:var(--gsoft);color:var(--green);font-weight:600}.sttch{justify-self:start;margin-top:4px}
+.pvm label.off{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){.tcn{grid-template-columns:1fr}}
 .cmpm{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cmpm legend{font-weight:700;margin-bottom:6px;padding:0}
 .cmpm label{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}.cmpm label:has(input:checked){border-color:var(--green);background:var(--gsoft)}.cmpm small{display:block;color:var(--mut);font-size:14px}.cmpm input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--green)}
 .dtab{display:grid;gap:6px}.dth{margin:0}.drow{display:grid;grid-template-columns:150px 1fr 1fr 150px;gap:6px;align-items:center}.drow.dhead span{font-size:13px;font-weight:700;color:var(--mut)}.dl{font-weight:600;font-size:15px}
@@ -492,6 +500,7 @@ dialog h2{font-size:22px}
  <button id="m-priv"><span data-i="m-priv">Privacidad</span><small id="m-dev"></small></button>
  <button id="m-tour"><span data-i="m-tour">Mostrar el recorrido guiado</span></button>
  <button id="m-proj"><span data-i="m-proj">Cambiar de proyecto</span></button>
+ <button id="m-tch"><span data-i="m-tch">Para el profesorado</span><small data-i="m-tchs">Prepara una actividad y compártela</small></button>
  <hr>
  <button id="m-reset" class="dan"><span id="m-reset-t"></span></button>
 </div>
@@ -505,13 +514,15 @@ dialog h2{font-size:22px}
    <p class="lead" data-i="st-p">Construye tu árbol, recoge testimonios y explica en tu cuaderno lo que descubres y cómo lo sabes.</p>
    <details class="stpriv"><summary><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span data-i="st-priv">Tu trabajo se guarda solo en este navegador. Descarga una copia de vez en cuando para no perderlo.</span></summary><div id="st-devs"></div></details>
    <fieldset class="stlv"><legend data-i="st-lv">Tu nivel</legend><div class="seg" id="st-lvs"></div><p class="hint" data-i="st-lvh">Cambia la pregunta, la ayuda y las preguntas de entrevista. Puedes cambiarlo cuando quieras.</p></fieldset>
+   <p class="stact" id="st-act" hidden></p>
    <div class="pcards">
     <button class="pcard ex" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
     <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Olatz</b><span data-i="st-exs">La familia de Olatz: investiga a su abuela Rosario en siete pasos. Prueba sin miedo: es una familia inventada.</span></button>
     <button class="pcard" id="st-ex2"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex2">Explorar la familia de Nahia</b><span data-i="st-ex2s">Vitoria-Gasteiz, Aranda de Duero y Cochabamba. Sin recorrido guiado: dos testimonios sobre la abuela Pilar que no coinciden.</span></button>
     <button class="pcard" id="st-new" hidden><b id="st-new-t"></b><span id="st-new-s"></span></button>
-    <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia».</span></button>
+    <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia», o una actividad de tu profesor o profesora.</span></button>
    </div>
+   <button class="btn q sttch" id="st-tch" data-i="st-tch">¿Eres docente? Prepara una actividad</button>
   </div>
  </div>
  <p class="fine" data-i="st-fine">Prototipo con datos ficticios. Sin cuentas ni registro.</p>
@@ -641,7 +652,7 @@ const HEU={
 'm-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
 'st-h':'Familia-zuhaitzetik historia ikertzera','st-p':'Osatu zure familia-zuhaitza, bildu testigantzak eta azaldu koadernoan zer aurkitu duzun eta nola dakizun.',
 'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza zazpi urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-ex2':'Ezagutu Nahiaren familia','st-ex2s':'Gasteiz, Aranda de Duero eta Cochabamba. Ibilbide gidaturik gabe: Pilar amonari buruzko bi testigantza, bat ez datozenak.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
-'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa.',
+'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa, edo irakaslearen jarduera bat.','st-tch':'Irakaslea zara? Prestatu jarduera bat','m-tch':'Irakasleentzat','m-tchs':'Prestatu jarduera bat eta partekatu',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Aukeratutako mailaren arabera aldatuko dira ikerketa-galdera, laguntza eta elkarrizketarako galderak. Nahi duzunean alda dezakezu maila.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe.',
 'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-ex':'Bikote ohia','ty-child':'Alaba edo semea',
@@ -764,7 +775,22 @@ rvH:['Revisión final','Azken berrikuspena'],rvQ:['Tu pregunta','Zure galdera'],
 rv1:['Mi conclusión responde a mi pregunta.','Nire ondorioak galderari erantzuten dio.'],rv2:['Relaciono el caso de mi familia con la historia de su época.','Familiaren kasua garai hartako historiarekin lotzen dut.'],rv3:['Digo en qué pruebas me baso.','Zer frogatan oinarritzen naizen esaten dut.'],rv4:['Digo qué no puedo asegurar.','Ziurtatu ezin dudana esaten dut.'],
 prL:['Privacidad','Pribatutasuna'],pr1:['No he dejado datos que identifiquen a nadie: direcciones, colegios, pueblos pequeños…','Ez dut inor identifikatzeko daturik utzi: helbideak, ikastetxeak, herri txikiak…'],pr2:['Tengo permiso para compartir los testimonios.','Testigantzak partekatzeko baimena daukat.'],pr3:['He quitado lo que mi familia no quiere compartir.','Nire familiak partekatu nahi ez duena kendu dut.'],
 plMarkW:['Amarillo','Horia'],plMark:['Lo marcado pueden ser lugares de tu árbol que has escrito tú. Decide si los dejas.','Markatutakoak zuk idatzitako zure zuhaitzeko tokiak izan daitezke. Erabaki uzten dituzun ala ez.'],sendRev:['Completa la revisión final para entregar.','Osatu azken berrikuspena entregatzeko.'],
-rbEv:['¿Qué parte de tu trabajo lo demuestra?','Zure laneko zein adibidek erakusten du hori?'],rbEvP:['Ejemplo','Adibidea'],
+rbEv:['¿Qué parte de tu trabajo lo demuestra?','Zure laneko zein adibidek erakusten du hori?'],
+actTag:['Actividad del profesorado','Irakaslearen jarduera'],actNoTitle:['Actividad sin título','Izenbururik gabeko jarduera'],actTheme:['Tema','Gaia'],actDue:[d=>`Entrega: ${d}`,d=>`Entrega: ${d}`],actReqH:['Lo que pide tu profesor o profesora','Irakasleak eskatzen duena'],
+actOff:['Quitar la actividad','Kendu jarduera'],actRemoved:['Actividad quitada.','Jarduera kendu da.'],actLoaded:['Actividad cargada. La verás arriba en tu cuaderno.','Jarduera kargatu da. Koadernoaren goialdean ikusiko duzu.'],actBad:['El enlace de la actividad no es válido.','Jardueraren esteka ez da baliozkoa.'],actFile:['actividad','jarduera'],
+acH:['Actividad de tu profesor o profesora','Irakaslearen jarduera'],acP:['Al aceptarla, tu cuaderno mostrará qué te piden y la entrega comprobará si lo cumples. Tu trabajo sigue guardándose solo en este dispositivo.','Onartzen baduzu, koadernoak erakutsiko dizu zer eskatzen dizuten, eta entregak egiaztatuko du betetzen duzun. Zure lana gailu honetan bakarrik gordetzen da, lehen bezala.'],
+acRepl:['Sustituirá a la actividad que tienes ahora.','Orain duzun jarduera ordezkatuko du.'],acYes:['Aceptar la actividad','Onartu jarduera'],acNo:['Ahora no','Orain ez'],
+rqOwn:['Esta actividad se hace con tu familia, no con una familia de ejemplo.','Jarduera hau zure familiarekin egin behar da, ez adibideko familia batekin.'],rqT:[(n,m)=>`Testimonios usados en tu investigación: ${n} de ${m}`,(n,m)=>`Ikerketan erabilitako testigantzak: ${n}/${m}`],rqS:[(n,m)=>`Fuentes de contexto: ${n} de ${m}`,(n,m)=>`Testuinguruko iturriak: ${n}/${m}`],rqF:[(n,m)=>`Descubrimientos: ${n} de ${m}`,(n,m)=>`Aurkikuntzak: ${n}/${m}`],
+rqC:['Comparación de testimonios completa','Testigantzen alderaketa osatuta'],rqR:[(n,m)=>`Autoevaluación: ${n} de ${m} criterios`,(n,m)=>`Autoebaluazioa: ${n}/${m} irizpide`],rqPriv:['La entrega se hace en modo «Para clase».','Entrega «Eskolarako» moduan egiten da.'],
+stAct:[a=>`Actividad activa: ${a}`,a=>`Jarduera aktiboa: ${a}`],
+tcH:['Preparar una actividad','Prestatu jarduera bat'],tcP:['Elige qué pedirás a tu alumnado. No hacen falta cuentas ni servidor: la actividad viaja en un archivo pequeño o en un enlace, y el trabajo de cada estudiante se queda en su dispositivo.','Aukeratu zer eskatuko diezun ikasleei. Ez da konturik edo zerbitzaririk behar: jarduera fitxategi txiki batean edo esteka batean doa, eta ikasle bakoitzaren lana bere gailuan geratzen da.'],
+tcTitle:['Título','Izenburua'],tcTitleP:['Por ejemplo: Nuestras familias y las migraciones','Adibidez: Gure familiak eta migrazioak'],tcTheme:['Tema','Gaia'],tcThemeP:['Por ejemplo: Industrialización y migraciones','Adibidez: Industrializazioa eta migrazioak'],tcLevel:['Nivel','Maila'],
+tcQ:['Pregunta de investigación propuesta','Ikerketa-galdera proposatua'],tcQh:['Opcional. Aparecerá como sugerencia; cada estudiante puede escribir la suya.','Aukerakoa. Iradokizun gisa agertuko da; ikasle bakoitzak berea idatz dezake.'],
+tcMinT:['Testimonios mínimos','Gutxieneko testigantzak'],tcMinS:['Fuentes de contexto','Testuinguruko iturriak'],tcMinF:['Descubrimientos mínimos','Gutxieneko aurkikuntzak'],tcReq:['Requisitos','Baldintzak'],
+tcCmp:['La comparación de testimonios es obligatoria','Testigantzen alderaketa derrigorrezkoa da'],tcRub:['La autoevaluación es obligatoria','Autoebaluazioa derrigorrezkoa da'],tcFic:['Se puede hacer con una familia de ejemplo (para quien prefiera no usar la suya)','Adibideko familia batekin egin daiteke (norberarena erabili nahi ez duenarentzat)'],tcPriv:['La entrega se hace en modo «Para clase»','Entrega «Eskolarako» moduan egiten da'],
+tcDue:['Fecha de entrega (opcional)','Entrega-data (aukerakoa)'],tcNote:['Indicaciones para el alumnado','Oharrak ikasleentzat'],tcNoteH:['Opcional.','Aukerakoa.'],
+tcLink:['Enlace para el alumnado','Ikasleentzako esteka'],tcLinkH:['Pégalo en Classroom, Moodle o el correo. Toda la actividad va dentro del enlace: no se guarda en ningún servidor.','Itsatsi Classroom-en, Moodle-n edo posta elektronikoan. Jarduera osoa estekaren barruan doa: ez da inongo zerbitzaritan gordetzen.'],
+tcTry:['Probar como estudiante','Probatu ikasle gisa'],tcDl:['Descargar (.json)','Deskargatu (.json)'],tcCopy:['Copiar enlace','Kopiatu esteka'],rbEvP:['Ejemplo','Adibidea'],
 rbH:['Autoevaluación','Autoebaluazioa'],rbP:['Antes de entregar, mira tu trabajo con estos cuatro criterios. Marca con sinceridad dónde estás ahora.','Entregatu aurretik, begiratu zure lana lau irizpide hauekin. Markatu zintzo non zauden orain.'],
 rbNext:['¿Qué mejorarías la próxima vez?','Zer hobetuko zenuke hurrengoan?'],rbNextH:['Una cosa concreta basta.','Gauza zehatz bat nahikoa da.'],pvRub:['Autoevaluación','Autoebaluazioa'],pvCmp:['Comparación de testimonios','Testigantzen alderaketa'],draft:['Borrador','Zirriborroa'],missH:['Antes de entregar, te falta:','Entregatu aurretik, hau falta zaizu:'],missGo:['Pulsa en cada punto para ir a completarlo.','Sakatu puntu bakoitza hura osatzera joateko.'],
 missFind:['al menos un descubrimiento','aurkikuntza bat gutxienez'],missSrc:['al menos una fuente','iturri bat gutxienez'],missQ:['la pregunta de investigación','ikerketa-galdera'],missDoc:[l=>`Borrador. Falta: ${l}.`,l=>`Zirriborroa. Falta da: ${l}.`],pvDlD:['Descargar borrador','Deskargatu zirriborroa'],sendNo:['Completa lo que falta para poder entregar.','Osatu falta dena entregatu ahal izateko.'],
@@ -933,7 +959,7 @@ tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo llegasteis a Vitoria-Gasteiz?',eu:'N
  {id:'t4',about:'p7',q:{es:'¿Cómo era la vida de tu madre en Aranda?',eu:'Nolakoa zen zure amaren bizitza Arandan?'},a:'',from:'p4',when:''}],
 events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:'',use:[]},seen:{}};
 const EX2Q={'12':['¿Qué edad tenía Pilar cuando llegó a Vitoria-Gasteiz?','Zenbat urte zituen Pilarrek Gasteizera iritsi zenean?'],'34':['¿Qué relación pudo tener la llegada de la familia de Pilar con la industrialización de Vitoria-Gasteiz?','Zer lotura izan zezakeen Pilarren familia Gasteizera etortzeak hiriaren industrializazioarekin?'],'b':['Contrasta los dos testimonios sobre la llegada de Pilar con una fuente de la época. ¿Qué puedes concluir y qué queda por comprobar?','Alderatu Pilarren iritsierari buruzko bi testigantzak garai hartako iturri batekin. Zer ondoriozta dezakezu, eta zer dago egiaztatzeko?'],'pro':['Reconstruye la llegada de la familia de Pilar cruzando testimonios, registros y estadísticas. ¿Qué grado de certeza tiene cada dato?','Berreraiki Pilarren familiaren etorrera, testigantzak, erregistroak eta estatistikak gurutzatuz. Zenbateko ziurtasuna du datu bakoitzak?']};
-const qOf=lv=>cur==='example'?lv.qEx:cur==='example2'?(EX2Q[A.level]||lv.qOwn):lv.qOwn;
+const qOf=lv=>A.act?.q&&cur==='own'?[A.act.q,A.act.q]:cur==='example'?lv.qEx:cur==='example2'?(EX2Q[A.level]||lv.qOwn):lv.qOwn;
 const SIM_A={es:'Me fui al norte con 16 años, a trabajar. Una prima mía ya estaba allí y me buscó trabajo.',eu:'Hamasei urterekin joan nintzen iparraldera, lanera. Lehengusina bat han zegoen jada, eta lana bilatu zidan.'};
 const SIM_E={what:{es:'Se va al norte a trabajar',eu:'Iparraldera joaten da lanera'},place:{es:'al norte',eu:'iparraldera'}},T3_EX={id:'t3',about:'p4',q:{es:'¿Cuándo llegó tu madre a Barakaldo?',eu:'Noiz iritsi zen zure ama Barakaldora?'},a:{es:'Siempre he oído que mi madre llegó a Barakaldo con dieciocho años, en 1976, a trabajar de costurera. En casa hay una foto suya en Barakaldo con esa fecha.',eu:'Beti entzun izan dut ama hemezortzi urterekin etorri zela Barakaldora, 1976an, jostun lanera. Etxean argazki bat dago, Barakaldon aterata, data horrekin.'},from:'p2',when:'2026-11-18'};
 const SIM_E2={what:{es:'Llega a Barakaldo a trabajar de costurera',eu:'Barakaldora iristen da jostun lanera'},place:{es:'Barakaldo',eu:'Barakaldo'},mk:'year',n:1976};
@@ -1051,7 +1077,7 @@ function renderStart(){
  const own=rd(store(),KO);const has=own&&validate(own)&&(Object.keys(own.people).length>1||tx(own.people[own.ego]?.name));
  $('#st-own-t').textContent=t(has?'ownCont':'ownNew');$('#st-own-s').textContent=has?t('ownContS',Object.keys(own.people).length,progOf(own)):t('ownNewS');
  $('#st-new').hidden=!has;$('#st-new-t').textContent=t('stNew');$('#st-new-s').textContent=t('stNewS');
- $('#st-devs').innerHTML=devHTML();
+ $('#st-devs').innerHTML=devHTML();$('#st-act').hidden=!A.act;$('#st-act').textContent=A.act?t('stAct',A.act.title||t('actNoTitle')):'';
  $('#st-lvs').innerHTML=['12','34','b','pro'].map(l=>`<label><input type="radio" name="slv" value="${l}"${A.level===l?' checked':''}>${esc(L2(LV[l].n))}</label>`).join('');}
 function showStart(){$('#start').hidden=false;renderStart();setTimeout(()=>$('#st-own').focus(),30)}
 function setDevice(d){if(d===A.device)return;const from=store();const o=rd(from,KO),e=rd(from,KE),e2=rd(from,KE2);A.device=d;savePrefs();const to=store();
@@ -1448,7 +1474,7 @@ function renderNb(){flushNb();const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progO
  $('#nb-steps').innerHTML=['s1','s2','s3','s4'].map((s,i)=>`<li class="${ok[i]?'ok':''}"><a href="#nbs${i+1}" data-jump="nbs${i+1}">${ok[i]?'✓ ':''}${t(s)}</a></li>`).join('');
  $('#nb-steps').setAttribute('aria-label',t('progress',k));
  const q=qOf(lv);
- let h=`<section class="nbs${ok[0]?' ok':''}" id="nbs1"><h2><span class="n">1</span>${t('s1')}</h2>
+ let h=actHTML()+`<section class="nbs${ok[0]?' ok':''}" id="nbs1"><h2><span class="n">1</span>${t('s1')}</h2>
  <label class="f">${t('nbWho')}<select id="nb-who">${selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),n.who,'<option value="">—</option>')}</select></label>
  <div class="sug"><span class="t">${esc(t('forLv',L2(lv.n)))}</span><p>${esc(L2(q))}</p><div><button class="btn sm" data-act="useq">${t('useQ')}</button></div></div>
  <label class="f">${t('nbQ')}<small>${t('nbQh')}</small><textarea id="nb-q">${esc(tx(n.q))}</textarea></label></section>`;
@@ -1549,6 +1575,7 @@ nbEl.addEventListener('change',e=>{const id=e.target.id;
  else return;stepsOnly()});
 nbEl.addEventListener('input',e=>{if(e.target.id==='nb-concl')$('#nb-cc').textContent=e.target.value.length+'/600'});
 function stepsOnly(){const n=P.nb;const ok=[!!tx(n.q).trim(),srcOk(P),n.finds.some(f=>tx(f.text).trim()&&f.kind),!!(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())];
+ {const c=$('#nb-act');if(c)c.outerHTML=actHTML()}
  $$('#nb-steps li').forEach((li,i)=>{li.classList.toggle('ok',ok[i]);li.querySelector('a').textContent=(ok[i]?'✓ ':'')+t('s'+(i+1))});$$('.nbs').forEach((s,i)=>s.classList.toggle('ok',ok[i]))}
 $('#nb-steps').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const s=document.getElementById(a.dataset.jump);s?.scrollIntoView({behavior:reduce?'auto':'smooth'});s?.querySelector('h2')?.setAttribute('tabindex','-1');s?.querySelector('h2')?.focus({preventScroll:true})});
 nbEl.addEventListener('submit',e=>{e.preventDefault();
@@ -1558,6 +1585,8 @@ nbEl.addEventListener('submit',e=>{e.preventDefault();
   const xid=e.target.dataset.x;findEdit=null;change(()=>{if(xid)Object.assign(P.nb.finds.find(f=>f.id===xid),{kind:k,text:txt,ref,ref2,cert,chk});else P.nb.finds.push({id:uid('f'),kind:k,text:txt,ref,ref2,cert,chk})})}});
 nbEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,x=b.dataset.x;
  if(a==='cmpsit'){const ts=P.tests.find(y=>y.id===x);if(ts)openEv(ts.about,ts.id);return}
+ if(a==='actgo'){goNb(x);return}
+ if(a==='actoff'){twice(b,()=>{A.act=null;savePrefs();renderNb();toast(t('actRemoved'))});return}
  if(a==='cmpgo'){saveCmp();const[p1,p2]=x.split('|');change(()=>{P.nb.cmp={a:p1,b:p2}},true);renderNb();$('#nb-cmp')?.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});return}
  if(a==='cmpfind'){saveCmp();const k=$('#nb-cmp')?.dataset.k,c=P.nb.cmps?.[k];if(!k||!tx(c?.sure).trim())return;const[p1,p2]=k.split('|');change(()=>{P.nb.finds.push({id:uid('f'),kind:'inf',text:c.sure,ref:'ts:'+p1,ref2:'ts:'+p2,cert:'mid',chk:tx(c.check).trim()})});toast(t('added'));setTimeout(()=>$('#nbs3')?.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}),60);return}
  if(a==='useq'){const lv=LV[A.level];const v=L2(qOf(lv));$('#nb-q').value=v;change(()=>{P.nb.q=v},true);stepsOnly();$('#nb-q').focus()}
@@ -1576,6 +1605,52 @@ nbEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)r
  else if(a==='savecont'){$$('#nb textarea,#nb select').forEach(el=>el.blur());if(A.device==='shared')saveCopy();else{persist();toast(t('saved'))}}
  else if(a==='prepare'){$$('#nb textarea,#nb select').forEach(el=>el.blur());openPrev()}});
 
+/* ---------- actividad del profesorado ---------- */
+const BASE=/^https?:$/.test(location.protocol)&&isTop?location.href.split('#')[0]:'https://draug35.github.io/aztarnak/';
+const b64e=x=>{let r='';for(const c of new TextEncoder().encode(x))r+=String.fromCharCode(c);return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=x=>{const r=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0)))};
+function cleanAct(o){if(!o||typeof o!=='object'||o.app!=='aztarnak-activity')return null;const S=(v,n)=>String(v??'').trim().slice(0,n),N=(v,a,b,d)=>{v=parseInt(v);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
+ return{app:'aztarnak-activity',v:1,title:S(o.title,80),theme:S(o.theme,80),level:LV[o.level]?o.level:'34',q:S(o.q,300),note:S(o.note,600),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',minT:N(o.minT,0,5,1),minS:N(o.minS,0,5,0),minF:N(o.minF,1,6,1),cmp:!!o.cmp,rub:!!o.rub,fic:o.fic!==false,priv:o.priv==='school'?'school':'any'}}
+function actReqs(){const a=A.act;if(!a||!P)return[];const n=P.nb,r=[],SR=Array.isArray(n.use)?selRefs(P):null;
+ const nT=P.tests.filter(x=>answered(x)&&(!SR||SR.has('ts:'+x.id))).length,nS=P.sources.length,nF=n.finds.filter(f=>tx(f.text).trim()&&f.kind).length;
+ if(!a.fic&&cur!=='own')r.push({l:t('rqOwn'),ok:false,go:''});
+ if(a.minT)r.push({l:t('rqT',nT,a.minT),ok:nT>=a.minT,go:'nbs2'});
+ if(a.minS)r.push({l:t('rqS',nS,a.minS),ok:nS>=a.minS,go:'nbs2'});
+ r.push({l:t('rqF',nF,a.minF),ok:nF>=a.minF,go:'nbs3'});
+ if(a.cmp)r.push({l:t('rqC'),ok:cmpDone(P),go:'nb-cmp'});
+ if(a.rub){const nr=RUB.filter(x=>(n.rub||{})[x.k]).length;r.push({l:t('rqR',nr,RUB.length),ok:nr===RUB.length,go:'nbs5'})}
+ return r}
+function actHTML(){const a=A.act;if(!a)return'';const rq=actReqs();
+ return`<section class="actc" id="nb-act"><p class="tagl"><span class="tag">${t('actTag')}</span>${a.due?` <span class="due">${esc(t('actDue',fmtDate(a.due)))}</span>`:''}</p><h2>${esc(a.title||t('actNoTitle'))}</h2>${a.theme?`<p class="meta">${esc(t('actTheme'))}: ${esc(a.theme)}</p>`:''}${a.note?`<p class="actn">${esc(a.note)}</p>`:''}<h3>${t('actReqH')}</h3><ul class="reqs">${rq.map(q=>`<li class="${q.ok?'ok':''}"><span aria-hidden="true">${q.ok?'✓':'○'}</span> ${q.go?`<button class="lnk" data-act="actgo" data-x="${q.go}">${esc(q.l)}</button>`:esc(q.l)}</li>`).join('')}${a.priv==='school'?`<li class="info">${t('rqPriv')}</li>`:''}</ul><div class="row"><button class="btn sm q" data-act="actoff">${t('actOff')}</button></div></section>`}
+const tchD=document.createElement('dialog'),actD=document.createElement('dialog');tchD.id='tchD';actD.id='actD';tchD.setAttribute('aria-labelledby','tc-h');actD.setAttribute('aria-labelledby','ac-h');document.body.append(tchD,actD);let pendAct=null;
+function openTch(){const a=A.act||{level:A.level,minT:2,minS:1,minF:3,cmp:true,rub:true,fic:true,priv:'school'};
+ const cb=(id,on,l)=>`<label class="chk"><input type="checkbox" id="${id}"${on?' checked':''}><span>${l}</span></label>`,nf=(id,v,mn,mx,l)=>`<label class="f">${l}<input type="number" id="${id}" min="${mn}" max="${mx}" value="${v}" inputmode="numeric"></label>`;
+ tchD.innerHTML=`<form class="dd" id="tc-form" novalidate><h2 id="tc-h">${t('tcH')}</h2><p>${t('tcP')}</p>
+ <label class="f">${t('tcTitle')}<input type="text" id="tc-title" maxlength="80" value="${esc(a.title||'')}" placeholder="${esc(t('tcTitleP'))}"></label>
+ <label class="f">${t('tcTheme')}<input type="text" id="tc-theme" maxlength="80" value="${esc(a.theme||'')}" placeholder="${esc(t('tcThemeP'))}"></label>
+ <label class="f">${t('tcLevel')}<select id="tc-level">${selOpts(['12','34','b','pro'].map(l=>[l,L2(LV[l].n)]),a.level)}</select></label>
+ <label class="f">${t('tcQ')}<small>${t('tcQh')}</small><textarea id="tc-q" maxlength="300">${esc(a.q||'')}</textarea></label>
+ <div class="tcn">${nf('tc-minT',a.minT,0,5,t('tcMinT'))}${nf('tc-minS',a.minS,0,5,t('tcMinS'))}${nf('tc-minF',a.minF,1,6,t('tcMinF'))}</div>
+ <fieldset class="tcb"><legend>${t('tcReq')}</legend>${cb('tc-cmp',a.cmp,t('tcCmp'))}${cb('tc-rub',a.rub,t('tcRub'))}${cb('tc-fic',a.fic,t('tcFic'))}${cb('tc-priv',a.priv==='school',t('tcPriv'))}</fieldset>
+ <label class="f">${t('tcDue')}<input type="date" id="tc-due" value="${esc(a.due||'')}"></label>
+ <label class="f">${t('tcNote')}<small>${t('tcNoteH')}</small><textarea id="tc-note" maxlength="600">${esc(a.note||'')}</textarea></label>
+ <div id="tc-out" hidden><label class="f">${t('tcLink')}<input type="text" id="tc-link" readonly></label><p class="hint">${t('tcLinkH')}</p></div>
+ <div class="act"><button type="button" class="btn" data-tc="close">${t('close')}</button><span class="sp"></span><button type="button" class="btn" data-tc="try">${t('tcTry')}</button><button type="button" class="btn" data-tc="dl">${t('tcDl')}</button><button type="button" class="btn pri" data-tc="link">${t('tcCopy')}</button></div></form>`;
+ tchD.showModal();setTimeout(()=>$('#tc-title').focus(),20)}
+function readTch(){const v=id=>$('#'+id).value;return cleanAct({app:'aztarnak-activity',title:v('tc-title'),theme:v('tc-theme'),level:v('tc-level'),q:v('tc-q'),note:v('tc-note'),due:v('tc-due'),minT:v('tc-minT'),minS:v('tc-minS'),minF:v('tc-minF'),cmp:$('#tc-cmp').checked,rub:$('#tc-rub').checked,fic:$('#tc-fic').checked,priv:$('#tc-priv').checked?'school':'any'})}
+const actLink=a=>`${BASE}#j=${b64e(JSON.stringify(a))}`;
+tchD.addEventListener('submit',e=>e.preventDefault());
+tchD.addEventListener('click',async e=>{const b=e.target.closest('[data-tc]');if(!b)return;const k=b.dataset.tc;if(k==='close'){tchD.close();return}const a=readTch();
+ if(k==='dl')saveFile(`${t('file')}-${t('actFile')}-${slug(a.title)||'1'}.json`,new Blob([JSON.stringify(a,null,1)],{type:'application/json'}));
+ else if(k==='link'){const u=actLink(a);$('#tc-out').hidden=false;$('#tc-link').value=u;try{await navigator.clipboard.writeText(u);toast(t('copied'))}catch(err){$('#tc-link').select();toast(t('noCopy'))}}
+ else if(k==='try'){tchD.close();acceptAct(a)}});
+function askAct(a){pendAct=a;actD.innerHTML=`<div class="dd"><h2 id="ac-h">${t('acH')}</h2><div class="actc"><p class="tagl"><span class="tag">${t('actTag')}</span></p><h3>${esc(a.title||t('actNoTitle'))}</h3>${a.theme?`<p class="meta">${esc(t('actTheme'))}: ${esc(a.theme)}</p>`:''}<p class="meta">${esc(L2(LV[a.level].n))}${a.due?' · '+esc(t('actDue',fmtDate(a.due))):''}</p>${a.note?`<p class="actn">${esc(a.note)}</p>`:''}</div><p class="hint">${t('acP')}</p>${A.act?`<p class="note">${t('acRepl')}</p>`:''}<div class="act"><button type="button" class="btn" data-ac="no">${t('acNo')}</button><button type="button" class="btn pri" data-ac="yes">${t('acYes')}</button></div></div>`;actD.showModal();setTimeout(()=>actD.querySelector('[data-ac=yes]').focus(),20)}
+actD.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;if(b.dataset.ac==='yes'&&pendAct)acceptAct(pendAct);else actD.close();pendAct=null});
+function acceptAct(a){A.act=a;A.level=a.level;savePrefs();if(actD.open)actD.close();toast(t('actLoaded'));if(!$('#start').hidden)renderStart();if(P)render()}
+function checkHash(){const m=/^#j=([\w-]+)$/.exec(location.hash||'');if(!m)return;let a=null;try{a=cleanAct(JSON.parse(b64d(m[1])))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(a)setTimeout(()=>askAct(a),300);else toast(t('actBad'))}
+$('#m-tch').addEventListener('click',()=>{toggleMenu(false);openTch()});
+$('#st-tch').addEventListener('click',()=>openTch());
+
 /* ---------- entrega ---------- */
 const prevD=$('#prevD');
 function openPrev(){flushNb();if(cur==='example'&&!P.seen?.prev){P.seen={...P.seen,prev:1};persist();renderTour()}buildPrev();prevD.showModal()}
@@ -1587,19 +1662,21 @@ function okSuf(n,suf){suf=suf.toLowerCase();if(/r$/i.test(n)&&/^r/.test(suf))suf
 function euSuf(n,w,suf,ego){suf=suf.toLowerCase();if(/r$/i.test(n)&&/^r/.test(suf))suf=suf.slice(1);
  if(ego){const E={'':'','k':'k','ek':'k','en':'re','i':'ri','ekin':'rekin','ena':'rea','entzat':'retzat','ren':'re','ri':'ri','rekin':'rekin','rena':'rea','rentzat':'retzat'};return suf in E?E[suf]:suf}
  if(/[^aeiouáéíóú]$/i.test(n)&&/[aeiouáéíóú]$/i.test(w)){if(suf==='i')return'ri';if(suf==='ek'||suf==='ez')return suf.slice(1);if(suf.startsWith('e'))return'r'+suf}return suf}
-function buildPrev(){rels();const sch=$('#pv-sch').checked,hn=sch,hp=sch,hts=sch,n=P.nb,lv=LV[A.level],who=per(n.who)?n.who:null;
+function buildPrev(){rels();{const lk=A.act?.priv==='school';if(lk)$('#pv-sch').checked=true;$('#pv-full').disabled=lk;$('#pv-full').closest('label').classList.toggle('off',lk)}const sch=$('#pv-sch').checked,hn=sch,hp=sch,hts=sch,n=P.nb,lv=LV[A.level],who=per(n.who)?n.who:null;
  const pls=new Set(),addP=v=>{for(const x of(v&&typeof v==='object'?[v.es,v.eu]:[v]))for(const part of String(x||'').split(/[,()]/))if(part.trim().length>2&&/^\p{Lu}/u.test(part.trim()))pls.add(part.trim())};
  for(const id in P.people)addP(P.people[id].place);for(const e of P.events)addP(e.place);
  const plRe=sch&&pls.size?new RegExp(`(?<![\\p{L}])(${[...pls].sort((a,b)=>b.length-a.length).map(x=>esc(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})(\\p{L}*)`,'giu'):null;let marks=0;
  const A_=s=>{const r=esc(anonText(s,hn));return plRe?r.replace(plRe,m=>{marks++;return`<mark>${m}</mark>`}):r};const miss=[];const M=(l,go)=>miss.push([l,go]);
  if(!tx(n.q).trim())M(t('missQ'),'nb-q');if(!srcOk(P))M(t('missSrc'),'nbs2');if(!n.finds.some(f=>tx(f.text).trim()&&f.kind))M(t('missFind'),'nbs3');
  if(!tx(n.concl).trim())M(t('concl').toLowerCase(),'nb-concl');if(!n.csrc)M(t('csrc').toLowerCase(),'nb-csrc');if(!tx(n.doubt).trim())M(t('doubt').toLowerCase(),'nb-doubt');
+ for(const q of actReqs())if(!q.ok)M(q.l,q.go||'nb-act');
  const srcTxt=ref=>{if(!ref)return'—';const[k,id]=ref.split(':');if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'—';const sm=simT(x)?` [${t('simTag')}]`:'';return hts?t('pvHidT')+(fromName(x.from)?' · '+(f=>{const r=anonText(f,hn);return r===f?r:r.toLowerCase()})(fromName(x.from)):'')+sm:`${t('st_test')}: «${anonText(tx(x.a),hn)}» (${anonText(fromName(x.from),hn)}${x.when?', '+fmtDate(x.when):''})${sm}`}
   if(k==='ev'){const ev=P.events.find(y=>y.id===id);return ev?`${t('v-time')}: ${estShort(est(ev))} · ${anonText(tx(ev.what),hn)}${simE(ev)?` [${t('simTag')}]`:''}`:'—'}const s=P.sources.find(y=>y.id===id);return s?`${t('st_'+s.type)}: ${anonText(tx(s.title),hn)}${tx(s.detail)?' · '+anonText(tx(s.detail),hn):''}`:'—'};
  let h=miss.length?`<p class="miss">${esc(t('missDoc',miss.map(x=>x[0]).join(', ')))}</p>`:'';
  $('#pv-miss').innerHTML=miss.length?`<div class="pvmiss"><p><span class="tag">${t('draft')}</span> <b>${t('missH')}</b></p><div class="pmr">${miss.map(([l,go])=>`<button type="button" class="btn sm" data-go="${go}">${esc(l)}</button>`).join('')}</div><p class="hint">${t('missGo')}</p></div>`:'';
  const sb=$('#pv-send');pvMiss=miss.length;$('#pv-dl').textContent=t(miss.length?'pvDlD':'pv-dl');
  h+=`<h1>${t('pvTitle')}: ${A_(tx(n.q))||esc(t('pvNoQ'))}</h1><p class="m">${esc(t('pvLevel',L2(lv.n),fmtDate(today())))}${!hn&&egoName()?' · '+esc(t('pvAuthor',egoName())):''}</p>`;
+ if(A.act)h+=`<h2>${esc(t('actTag'))}: ${esc(A.act.title||t('actNoTitle'))}</h2><ul>${actReqs().map(q=>`<li>${q.ok?'✓':'✗'} ${esc(q.l)}</li>`).join('')}</ul>`;
  if(who){const p=per(who);h+=`<h2>${t('pvWho')}</h2><div class="who">${hp?'':portrait(who)}<div><b>${hn?esc(relLabel(who,true)):esc(nm(who))+' · '+esc(relLabel(who))}</b><br>${t('born')}: ${esc(yr(p.born,true))}${!sch&&tx(p.place)?' · '+esc(tx(p.place)):''}${!sch&&tx(p.job)?' · '+esc(tx(p.job)):''}</div></div>`;
   const evs=P.events.filter(e=>e.who===who);if(evs.length)h+=`<h2>${t('pvTl')}</h2><ul>${evs.map(ev=>{const e=est(ev);return`<li><b>${esc(estShort(e))}</b>: ${A_(tx(ev.what))}${simE(ev)?` [${esc(t('simTag'))}]`:''}. ${t('memL')}: «${esc(memText(ev))}»; ${t('estL').toLowerCase()}: ${esc(e.y!=null&&e.how!=='year'?t('estRange',e.a,e.b):estShort(e))}${!sch&&tx(ev.place)?`; ${t('plL').toLowerCase()}: «${A_(tx(ev.place))}»${ev.pu?' ('+t('plUnk')+')':''}`:''}.</li>`}).join('')}</ul>`}
  const cs=n.cmps||{},ck=Object.keys(cs).filter(k=>{const[a,b]=k.split('|');return a!==b&&P.tests.some(x=>x.id===a)&&P.tests.some(x=>x.id===b)&&cmpFilled(cs[k],cmpMode(cs[k],a,b,P))});
@@ -1650,7 +1727,7 @@ function convertOld(o){if(!o||typeof o!=='object'||!o.people||typeof o.people!==
 const openD=$('#openD');
 function openOpen(){const own=rd(store(),KO);$('#op-warn').hidden=!(own&&validate(own)&&Object.keys(own.people).length>1);$('#op-err').hidden=true;$('#op-text').value='';$('#op-file').value='';openD.showModal()}
 function opErr(m){const e=$('#op-err');e.innerHTML=`<b>${esc(t('opErr'))}</b>${esc(m||t('opErrD'))}`;e.hidden=false;e.scrollIntoView({block:'nearest'})}
-function tryOpen(text){let o=null;try{o=JSON.parse(text)}catch(e){}let p=o&&o.app==='generaciones'?(validate(o)?o:null):convertOld(o);
+function tryOpen(text){let o=null;try{o=JSON.parse(text)}catch(e){}if(o&&o.app==='aztarnak-activity'){const a=cleanAct(o);if(!a){opErr();return}openD.close();askAct(a);return}let p=o&&o.app==='generaciones'?(validate(o)?o:null):convertOld(o);
  if(!p){opErr();return}p.kind='own';wr(store(),KO,p);openD.close();enter('own',p);toast(t('opened'))}
 $('#op-file').addEventListener('change',()=>{const f=$('#op-file').files[0];if(!f)return;f.text().then(s=>{$('#op-text').value=s.length>200000?'':s;$('#op-text').dataset.full=s;}).catch(()=>opErr())});
 $('#op-go').addEventListener('click',()=>{const s=$('#op-text').dataset.full||$('#op-text').value;delete $('#op-text').dataset.full;if(!s.trim()){opErr(t('opEmpty'));return}tryOpen(s)});
@@ -1732,7 +1809,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen&&!documen
 window.addEventListener('beforeunload',e=>{if(A.device==='shared'&&dirty&&P){e.preventDefault();e.returnValue=''}});
 function start(data){
  const pr=rd(LS,KP);if(pr&&typeof pr==='object')A={...A,...pr};if(A.device!=='personal'){for(const k of[KO,KE,KE2]){const v=rd(SS,k);if(v&&!rd(LS,k))wr(LS,k,v);rm(SS,k)}A.device='personal';savePrefs()}if(!LV[A.level])A.level='34';
- lang=A.langSet&&A.lang==='es'?'es':'eu';A.lang=lang;applyLang();
+ lang=A.langSet&&A.lang==='es'?'es':'eu';A.lang=lang;applyLang();checkHash();
  if(data&&data.P&&validate(data.P)){cur=data.cur||'own';P=data.P;$('#start').hidden=true;setView(data.view||'tree');return}
  showStart()}
 window.claude?.hot?.snapshot?.(()=>({cur,P,view}));
