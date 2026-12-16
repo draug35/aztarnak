@@ -241,6 +241,9 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .dk{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--gsoft);color:var(--green);font-weight:700;font-size:14px}
 #docD{max-width:900px;width:calc(100% - 24px)}.docimg{max-width:100%;max-height:70vh;object-fit:contain;border:1px solid var(--line);border-radius:8px;justify-self:center}
 .concepts{background:var(--gsoft);border-radius:16px;padding:16px;display:grid;gap:10px}.concepts h2{margin:0}.wc.cn .ex{margin:4px 0 0;font-size:14px;color:var(--green);font-weight:600}
+.tlnk{display:inline;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;cursor:pointer}
+.g5{list-style:none;margin:0;padding:0;display:grid;gap:12px}.g5>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}.g5n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--selbg);border:2px solid var(--sel);font-weight:700}.g5 b{display:block}.g5 small{display:block;color:var(--mut)}.g5 p{margin:4px 0}.g5 ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px}
+#g5D{max-width:640px;width:calc(100% - 24px)}
 .hypb{border-left:4px solid var(--sand);padding-left:12px;display:grid;gap:8px}.hypb .hint{margin:0;font-style:italic}
 .actc{border:2px solid var(--green);border-radius:16px;padding:14px 16px;background:var(--gsoft);display:grid;gap:8px}.actc h2,.actc h3{margin:0}.actc .tagl,.actc .meta{margin:0}.actc .due{font-weight:700;color:var(--green);font-size:15px;margin-left:6px}.actc .actn{margin:0;white-space:pre-line}
 .reqs{list-style:none;margin:0;padding:0;display:grid;gap:6px}.reqs li{color:var(--clay);font-weight:600;display:flex;gap:8px;align-items:baseline}.reqs li.ok{color:var(--green)}.reqs li.info{color:var(--ink);font-weight:400}
@@ -516,6 +519,7 @@ dialog h2{font-size:22px}
 <div class="menu" id="menu" hidden aria-label="Menú" data-ia="a-menu">
  <button id="m-save"><span data-i="m-save">Guardar para continuar</span><small data-i="m-saves">Descarga una copia de tu trabajo (.json)</small></button>
  <button id="m-open"><span data-i="m-open">Abrir una copia</span></button>
+ <button id="m-5p"><span data-i="m-5p">5 pasos para hacer el árbol genealógico</span><small data-i="m-5ps">Dónde buscar los documentos, con enlaces</small></button>
  <a id="m-tpl" target="_blank" rel="noopener"><span data-i="m-tpl">Plantilla para recoger datos en casa</span><small data-i="m-tpls">PDF para imprimir: una hoja por persona</small></a>
  <button id="m-img"><span data-i="m-img">Ver el árbol como imagen</span><small data-i="m-imgs">Para guardar, imprimir o pegar en un documento</small></button>
  <hr>
@@ -676,7 +680,7 @@ const HEU={
 'm-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
 'st-h':'Familia-zuhaitzetik historia ikertzera','st-p':'Osatu zure familia-zuhaitza, bildu testigantzak eta azaldu koadernoan zer aurkitu duzun eta nola dakizun.',
 'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza zazpi urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-ex2':'Ezagutu Nahiaren familia','st-ex2s':'Gasteiz, Aranda de Duero eta Cochabamba. Ibilbide gidaturik gabe: Pilar amonari buruzko bi testigantza, bat ez datozenak.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
-'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa, edo irakaslearen jarduera bat.','st-tch':'Irakaslea zara? Prestatu jarduera bat','m-tpl':'Etxean datuak biltzeko txantiloia','m-tpls':'Inprimatzeko PDFa: orri bat pertsona bakoitzeko','m-tch':'Irakasleentzat','m-tchs':'Prestatu jarduera bat eta partekatu',
+'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa, edo irakaslearen jarduera bat.','st-tch':'Irakaslea zara? Prestatu jarduera bat','m-5p':'Zuhaitz genealogikoa egiteko 5 pausu','m-5ps':'Non bilatu agiriak, estekekin','m-tpl':'Etxean datuak biltzeko txantiloia','m-tpls':'Inprimatzeko PDFa: orri bat pertsona bakoitzeko','m-tch':'Irakasleentzat','m-tchs':'Prestatu jarduera bat eta partekatu',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Aukeratutako mailaren arabera aldatuko dira ikerketa-galdera, laguntza eta elkarrizketarako galderak. Nahi duzunean alda dezakezu maila.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe.',
 'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-ex':'Bikote ohia','ty-child':'Alaba edo semea',
@@ -801,6 +805,7 @@ prL:['Privacidad','Pribatutasuna'],pr1:['No he dejado datos que identifiquen a n
 plMarkW:['Amarillo','Horia'],plMark:['Lo marcado pueden ser lugares de tu árbol que has escrito tú. Decide si los dejas.','Markatutakoak zuk idatzitako zure zuhaitzeko tokiak izan daitezke. Erabaki uzten dituzun ala ez.'],sendRev:['Completa la revisión final para entregar.','Osatu azken berrikuspena entregatzeko.'],
 rbEv:['¿Qué parte de tu trabajo lo demuestra?','Zure laneko zein adibidek erakusten du hori?'],
 actTag:['Actividad del profesorado','Irakaslearen jarduera'],
+g5H:['5 pasos para hacer el árbol genealógico','Zuhaitz genealogikoa egiteko 5 pausu'],g5P:['Empieza por lo que sabe tu familia y ve hacia los archivos: cuanto más antiguo es el dato, más lejos hay que buscar.','Hasi zure familiak dakienetik, eta joan artxiboetara: zenbat eta zaharragoa datua, orduan eta urrunago bilatu behar da.'],g5Src:['Fuente de información:','Informazio-iturria:'],g5SrcL:['Archivo Histórico Provincial de Gipuzkoa · investigar la historia de una familia','Gipuzkoako Probintziako Artxibo Historikoa · familia baten historia ikertu'],g5Pdf:['Documento original (PDF)','Jatorrizko dokumentua (PDF)'],g5Btn:['¿Dónde buscar? Los 5 pasos','Non bilatu? 5 pausuak'],
 cnSur:[x=>`En tu árbol: ${x}.`,x=>`Zure zuhaitzean: ${x}.`],tplNb:['Para recoger datos en casa (fechas, lugares, documentos), imprime la plantilla:','Etxean datuak biltzeko (datak, lekuak, agiriak), inprimatu txantiloia:'],tplLink:['Plantilla en PDF','Txantiloia PDFan'],
 marH:['Matrimonios','Ezkontzak'],marH1:['Matrimonio','Ezkontza'],marWith:[n=>`Con ${n}`,n=>`${n}${/[aeiouráéíóú]$/i.test(n)?'rekin':'ekin'}`.replace(/rrekin$/,'rrekin').replace(/([^r])rrekin$/,'$1rrekin')],marEx:['ya no son pareja','jada ez dira bikote'],marAdd:['Añadir fecha de matrimonio','Gehitu ezkontza-data'],marAdd2:['Añadir otro matrimonio','Gehitu beste ezkontza bat'],
 marY:['Año de matrimonio','Ezkontza-urtea'],marPl:['Lugar de matrimonio','Ezkontza-lekua'],marK:['Tipo','Mota'],mk_:['No lo sabemos','Ez dakigu'],mk_church:['Religioso','Elizakoa'],mk_civil:['Civil','Zibila'],
@@ -1250,6 +1255,7 @@ $('#h-menu').addEventListener('click',e=>{e.stopPropagation();toggleMenu(menu.hi
 document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==$('#h-menu'))toggleMenu(false)});
 menu.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);$('#h-menu').focus()}});
 $('#m-save').addEventListener('click',()=>{toggleMenu(false);saveCopy()});
+$('#m-5p').addEventListener('click',()=>{toggleMenu(false);open5()});
 $('#m-open').addEventListener('click',()=>{toggleMenu(false);openOpen()});
 $('#m-img').addEventListener('click',()=>{toggleMenu(false);openImg()});
 $('#z-img').addEventListener('click',()=>openImg());
@@ -1401,7 +1407,7 @@ function marHTML(id){const ls=parts(id);if(!ls.length)return'';
  return h+`</section>`}
 const DOCS=['bz','jz','ez'];
 function docHTML(id){const p=per(id),ds=p.docs||{};
- let h=`<section class="sec docs"><h3>${t('docH')}</h3><p class="hint">${t('docP')}</p><ul class="docl">`;
+ let h=`<section class="sec docs"><h3>${t('docH')}</h3><p class="hint">${t('docP')} <button type="button" class="tlnk" data-act="g5">${t('g5Btn')}</button></p><ul class="docl">`;
  for(const k of DOCS){const d=ds[k]||{},f=d.file;
   if(docEdit===k){h+=`<li class="docr ed"><span class="dk">${k.toUpperCase()}</span><form class="frm" id="df" data-x="${k}"><b>${t('dn_'+k)}</b><label class="f">${t('docWhere')}<input type="text" id="df-where" maxlength="160" value="${esc(tx(d.where))}" placeholder="${esc(t('dw_'+k))}"></label><label class="f">${t('docRef')}<input type="text" id="df-ref" maxlength="160" value="${esc(tx(d.ref))}" placeholder="${esc(t('docRefP'))}"></label>
    <div class="row">${f?`<button type="button" class="btn sm q" data-act="docfile" data-x="${k}">${t('docRepl')}</button><button type="button" class="btn sm q dan" data-act="docrm" data-x="${k}">${t('docRm')}</button>`:`<button type="button" class="btn sm q" data-act="docfile" data-x="${k}">${t('docAdd')}</button>`}</div>
@@ -1508,6 +1514,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)
  else if(a==='doccancel'){docEdit=null;renderPanel()}
  else if(a==='docfile'){docFor={id,k:x};docIn.click()}
  else if(a==='docview')viewDoc(id,x);
+ else if(a==='g5')open5();
  else if(a==='docrm')twice(b,()=>{docEdit=null;change(()=>{const d=per(id).docs?.[x];if(d)delete d.file})});
  else if(a==='docsrc'){const d=per(id).docs?.[x]||{};change(()=>{P.sources.push({id:uid('s'),type:'doc',title:`${t('dn_'+x)} · ${nm(id)}`,detail:[tx(d.where),tx(d.ref)].filter(Boolean).join(' · '),doc:id+':'+x})},true);renderPanel();toast(t('docSrcOk'))}
  else if(a==='edit'){editing=true;renderPanel();$('#pf-name')?.focus()}
@@ -1650,7 +1657,7 @@ function renderNb(){flushNb();const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progO
  <div class="sug"><span class="t">${esc(t('forLv',L2(lv.n)))}</span><p>${esc(L2(q))}</p><div><button class="btn sm" data-act="useq">${t('useQ')}</button></div></div>
  <label class="f">${t('nbQ')}<small>${t('nbQh')}</small><textarea id="nb-q">${esc(tx(n.q))}</textarea></label>
  <label class="f">${t('hypL')}<small>${t('hypH')}</small><textarea id="nb-hyp" maxlength="400">${esc(tx(n.hyp))}</textarea></label></section>`;
- h+=`<section class="nbs${ok[1]?' ok':''}" id="nbs2"><h2><span class="n">2</span>${t('s2')}</h2><p class="hint">${esc(L2(lv.hSrc))}</p><p class="hint">${t('tplNb')} <a href="${tplUrl()}" target="_blank" rel="noopener">${t('tplLink')}</a></p><h3>${t('srcTests')}</h3>`;
+ h+=`<section class="nbs${ok[1]?' ok':''}" id="nbs2"><h2><span class="n">2</span>${t('s2')}</h2><p class="hint">${esc(L2(lv.hSrc))}</p><p class="hint">${t('tplNb')} <a href="${tplUrl()}" target="_blank" rel="noopener">${t('tplLink')}</a> · <button type="button" class="tlnk" data-act="g5">${t('g5Btn')}</button></p><h3>${t('srcTests')}</h3>`;
  const U=usedRefs(P),S=selRefs(P),sst=r=>U.has(r)?'used':S.has(r)?'sel':'avail';
  h+=P.tests.some(answered)?`<p class="hint">${t('ssHint')}</p>`:'';
  h+=P.tests.length?P.tests.map(x=>`<div class="it${answered(x)?'':' pend'}"><p class="q">${answered(x)?`<span class="sst ${sst('ts:'+x.id)}">${t('ss_'+sst('ts:'+x.id))}</span>`:''}${esc(tx(x.q))}</p>${answered(x)?`<blockquote>«${esc(tx(x.a))}»${simT(x)?simH():''}</blockquote><p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))}</p>`:`<p class="pendl">${t('pending')}</p>`}<div class="row">${answered(x)&&sst('ts:'+x.id)==='avail'?`<button class="btn sm soft" data-act="usesrc" data-x="${esc(x.id)}">${t('ssUse')}</button>`:''}${answered(x)&&sst('ts:'+x.id)==='sel'?`<button class="btn sm q" data-act="unusesrc" data-x="${esc(x.id)}">${t('ssUnuse')}</button>`:''}<button class="btn sm q" data-act="ficha" data-x="${esc(x.about)}">${t('openFicha')}: ${esc(nm(x.about))}</button></div></div>`).join(''):`<p class="hint">${t('srcNoT')}</p>`;
@@ -1772,6 +1779,7 @@ nbEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)r
  else if(a==='usesrc'){change(()=>{P.nb.use=[...(P.nb.use||[]).filter(r=>r!=='ts:'+x),'ts:'+x]});setTimeout(()=>$(`[data-act="unusesrc"][data-x="${CSS.escape(x)}"]`)?.focus(),30)}
  else if(a==='unusesrc'){change(()=>{P.nb.use=(P.nb.use||[]).filter(r=>r!=='ts:'+x)});setTimeout(()=>$(`[data-act="usesrc"][data-x="${CSS.escape(x)}"]`)?.focus(),30)}
  else if(a==='go-time'){setView('time')}
+ else if(a==='g5')open5();
  else if(a==='addsrc'){srcForm=true;renderNb();$('#sf-type').focus()}
  else if(a==='thsrc'){const s_=thOf()?.src[+x];srcForm=true;renderNb();if(s_){$('#sf-type').value=s_.ty;$('#sf-title').value=L2(s_.t);const d=$('#sf-det');d.placeholder=t('thDetP');d.focus();d.scrollIntoView({block:'center'})}}
  else if(a==='cancelsrc'){srcForm=false;renderNb()}
@@ -1822,6 +1830,21 @@ function openTch(){const a=A.act||{level:A.level,minT:2,minS:1,minF:3,cmp:true,r
  tchD.showModal();setTimeout(()=>$('#tc-title').focus(),20)}
 function readTch(){const v=id=>$('#'+id).value;return cleanAct({app:'aztarnak-activity',title:v('tc-title'),theme:v('tc-theme'),topic:v('tc-topic'),level:v('tc-level'),q:v('tc-q'),note:v('tc-note'),due:v('tc-due'),minT:v('tc-minT'),minS:v('tc-minS'),minF:v('tc-minF'),minL:v('tc-minL'),cmp:$('#tc-cmp').checked,rub:$('#tc-rub').checked,hyp:$('#tc-hyp').checked,fic:$('#tc-fic').checked,priv:$('#tc-priv').checked?'school':'any'})}
 const actLink=a=>`${BASE}#j=${b64e(JSON.stringify(a))}`;
+const PDF5='https://draug35.github.io/aztarnak/5-pausu-zuhaitz-genealogikoa.pdf';
+const STEPS5=[
+{h:['Recogida de datos en casa','Datu-bilketa etxean'],s:['Padres, abuelos y bisabuelos','Gurasoak, aiton-amonak, birraiton-amonak'],p:['Datos necesarios: nombre, primer apellido, segundo apellido, y fecha y lugar de bautismo.','Beharrezko informazioa: izena, 1. abizena, 2. abizena, eta bataio-data eta -lekua.'],l:[['tpl',['Plantilla para recoger datos','Datu-bilketa txantiloia']]]},
+{h:['Registro Civil','Erregistro Zibila'],s:['Desde 1871','1871tik aurrera'],p:['Certificados de nacimiento, matrimonio y defunción.','Jaiotza-, ezkontza- eta heriotza-ziurtagiriak.'],l:[['https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento',['Certificado de nacimiento','Jaiotza-ziurtagiria']],['https://sede.mjusticia.gob.es/sereci/initDatosGenerales?idMateria=NAC&idtramite=102&lang=es_es&idpagina=1215197884559',['Trámite en línea sin identificación con Cl@ve','Online izapidetzea, Cl@ve bidez identifikatu gabe']]]},
+{h:['Sacramentos de la Iglesia (Euskadi)','Elizako sakramentuak (EAE)'],s:['Bautismos, matrimonios, defunciones… anteriores a 1900','Bataioak, ezkontzak, heriotzak… 1900 baino lehenagokoak'],p:['',''],l:[['https://artxiboa.mendezmende.org/eu/busque-partidas-sacramentales.html',['Registros sacramentales de la diócesis de Gipuzkoa','Gipuzkoako elizbarrutiko sakramentu-erregistroak']],['https://www.artxibo.euskadi.eus/webartxi00-container/eu/ad53aArchivoHistoricoWar/sacramentales/maintSimple?locale=eu',['Registros sacramentales de Euskadi','Euskadiko elizbarrutietako sakramentu-erregistroak']],['https://www.familysearch.org/es/search/',['Registros sacramentales de España (FamilySearch)','Espainiako elizbarrutietako sakramentu-erregistroak (FamilySearch)']]]},
+{h:['Sacramentos de la Iglesia (España)','Elizako sakramentuak (Espainia)'],s:['',''],p:['FamilySearch pide crear una cuenta gratuita para ver los registros.','FamilySearch-ek doako kontu bat sortzea eskatzen du erregistroak ikusteko.'],l:[['https://www.familysearch.org/es/search/',['Buscar personas','Pertsonak bilatu']],['https://www.familysearch.org/es/search/catalog/',['Buscar parroquias (catálogo)','Parrokiak bilatu (katalogoa)']]]},
+{h:['Hechos históricos','Gertaera historikoak'],s:['Hidalguías, caseríos, juicios, Catastro del Marqués de la Ensenada','Hidalgiak, baserriak, epaiketak, Ensenadako markesaren katastroa'],p:['',''],l:[['https://artxiboataria.gipuzkoa.eus/portalArchivo/seleccionopac?action=inicio&OP=OP999&usr=consulta&PT=PT000001',['Archivo Histórico de Gipuzkoa','Gipuzkoako Artxibo Historikoa']],['https://www.artxibo.euskadi.eus/webartxi00-container/eu/ad53aArchivoHistoricoWar/badator/maintSimple?locale=eu',['Archivo de Euskadi: Dokuklik-Badator','Euskadiko Artxiboa: Dokuklik-Badator']],['https://pares.cultura.gob.es/inicio.html',['Archivos históricos de España: PARES','Espainiako artxibo historikoak: PARES']]]}];
+const g5D=document.createElement('dialog');g5D.id='g5D';g5D.setAttribute('aria-labelledby','g5-h');document.body.append(g5D);
+function open5(){const A_=u=>u==='tpl'?tplUrl():u;
+ g5D.innerHTML=`<div class="dd"><h2 id="g5-h">${t('g5H')}</h2><p class="hint">${t('g5P')}</p><ol class="g5">${STEPS5.map((x,i)=>`<li><span class="g5n">${i+1}</span><div><b>${esc(L2(x.h))}</b>${L2(x.s)?`<small>${esc(L2(x.s))}</small>`:''}${L2(x.p)?`<p>${esc(L2(x.p))}</p>`:''}<ul>${x.l.map(([u,l])=>`<li><a href="${esc(A_(u))}" target="_blank" rel="noopener">${esc(L2(l))}</a></li>`).join('')}</ul></div></li>`).join('')}</ol>
+ <p class="hint">${t('g5Src')} <a href="https://www.gipuzkoa.eus/es/web/gipuzkoako-probintziako-artxibo-historikoa/archivo/que-se-puede-investigar/investigar-la-historia-de-una-familia-de-gipuzkoa" target="_blank" rel="noopener">${t('g5SrcL')}</a></p>
+ <div class="act"><a class="btn" href="${PDF5}" target="_blank" rel="noopener">${t('g5Pdf')}</a><span class="sp"></span><button type="button" class="btn pri" data-g5="close">${t('close')}</button></div></div>`;
+ g5D.showModal()}
+g5D.addEventListener('click',e=>{if(e.target.closest('[data-g5=close]'))g5D.close()});
+
 const tplUrl=()=>`https://draug35.github.io/aztarnak/${lang==='es'?'plantilla-datos.pdf':'datu-bilketa-txantiloia.pdf'}`;
 const hxD=document.createElement('dialog');hxD.id='hxD';hxD.setAttribute('aria-labelledby','hx-h');document.body.append(hxD);let hxCtx=null;
 function openHx(id){const h=(P.hx||[]).find(x=>x.id===id)||{sc:'loc'};hxCtx={kind:'hx',id:id||''};
