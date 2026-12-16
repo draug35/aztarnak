@@ -220,6 +220,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .cmpg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmpc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;align-content:start}.cmpc blockquote{margin:0}.cmpc .meta,.cmpev{margin:0;font-size:14px;color:var(--mut)}.cmpev b{color:var(--ink)}
 .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:13px;margin-right:4px}
 .rubs .n{font-size:15px}
+.hypb{border-left:4px solid var(--sand);padding-left:12px;display:grid;gap:8px}.hypb .hint{margin:0;font-style:italic}
 .actc{border:2px solid var(--green);border-radius:16px;padding:14px 16px;background:var(--gsoft);display:grid;gap:8px}.actc h2,.actc h3{margin:0}.actc .tagl,.actc .meta{margin:0}.actc .due{font-weight:700;color:var(--green);font-size:15px;margin-left:6px}.actc .actn{margin:0;white-space:pre-line}
 .reqs{list-style:none;margin:0;padding:0;display:grid;gap:6px}.reqs li{color:var(--clay);font-weight:600;display:flex;gap:8px;align-items:baseline}.reqs li.ok{color:var(--green)}.reqs li.info{color:var(--ink);font-weight:400}
 .lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;text-align:left;min-height:28px}
@@ -776,7 +777,11 @@ rv1:['Mi conclusión responde a mi pregunta.','Nire ondorioak galderari erantzut
 prL:['Privacidad','Pribatutasuna'],pr1:['No he dejado datos que identifiquen a nadie: direcciones, colegios, pueblos pequeños…','Ez dut inor identifikatzeko daturik utzi: helbideak, ikastetxeak, herri txikiak…'],pr2:['Tengo permiso para compartir los testimonios.','Testigantzak partekatzeko baimena daukat.'],pr3:['He quitado lo que mi familia no quiere compartir.','Nire familiak partekatu nahi ez duena kendu dut.'],
 plMarkW:['Amarillo','Horia'],plMark:['Lo marcado pueden ser lugares de tu árbol que has escrito tú. Decide si los dejas.','Markatutakoak zuk idatzitako zure zuhaitzeko tokiak izan daitezke. Erabaki uzten dituzun ala ez.'],sendRev:['Completa la revisión final para entregar.','Osatu azken berrikuspena entregatzeko.'],
 rbEv:['¿Qué parte de tu trabajo lo demuestra?','Zure laneko zein adibidek erakusten du hori?'],
-actTag:['Actividad del profesorado','Irakaslearen jarduera'],actNoTitle:['Actividad sin título','Izenbururik gabeko jarduera'],actTheme:['Tema','Gaia'],actDue:[d=>`Entrega: ${d}`,d=>`Entrega: ${d}`],actReqH:['Lo que pide tu profesor o profesora','Irakasleak eskatzen duena'],
+actTag:['Actividad del profesorado','Irakaslearen jarduera'],
+hypL:['¿Qué crees que vas a descubrir?','Zer uste duzu aurkituko duzula?'],hypH:['Tu hipótesis inicial. No pasa nada si luego resulta equivocada: eso también es aprender.','Zure hasierako hipotesia. Ez da ezer gertatzen gero okerra dela ikusten baduzu: hori ere ikastea da.'],
+hyp2L:['¿Qué ha cambiado respecto a tu hipótesis inicial?','Zer aldatu da zure hasierako hipotesitik?'],hyp2H:['¿Se ha confirmado, se ha matizado o era errónea? ¿Qué te ha hecho cambiar de idea?','Baieztatu da, ñabartu da ala okerra zen? Zerk aldarazi dizu iritziz?'],
+hypWas:[h=>`Al empezar pensabas: «${h}»`,h=>`Hasieran hau uste zenuen: «${h}»`],hypNone:['No escribiste una hipótesis inicial. Puedes hacerlo en el paso 1.','Ez zenuen hasierako hipotesirik idatzi. 1. urratsean idatz dezakezu.'],
+pvHyp:['Hipótesis inicial','Hasierako hipotesia'],pvHyp2:['Qué ha cambiado desde la hipótesis inicial','Zer aldatu den hasierako hipotesitik'],rqH:['Hipótesis inicial y qué ha cambiado','Hasierako hipotesia eta zer aldatu den'],tcHyp:['La hipótesis inicial y final es obligatoria','Hasierako eta amaierako hipotesia derrigorrezkoa da'],actNoTitle:['Actividad sin título','Izenbururik gabeko jarduera'],actTheme:['Tema','Gaia'],actDue:[d=>`Entrega: ${d}`,d=>`Entrega: ${d}`],actReqH:['Lo que pide tu profesor o profesora','Irakasleak eskatzen duena'],
 actOff:['Quitar la actividad','Kendu jarduera'],actRemoved:['Actividad quitada.','Jarduera kendu da.'],actLoaded:['Actividad cargada. La verás arriba en tu cuaderno.','Jarduera kargatu da. Koadernoaren goialdean ikusiko duzu.'],actBad:['El enlace de la actividad no es válido.','Jardueraren esteka ez da baliozkoa.'],actFile:['actividad','jarduera'],
 acH:['Actividad de tu profesor o profesora','Irakaslearen jarduera'],acP:['Al aceptarla, tu cuaderno mostrará qué te piden y la entrega comprobará si lo cumples. Tu trabajo sigue guardándose solo en este dispositivo.','Onartzen baduzu, koadernoak erakutsiko dizu zer eskatzen dizuten, eta entregak egiaztatuko du betetzen duzun. Zure lana gailu honetan bakarrik gordetzen da, lehen bezala.'],
 acRepl:['Sustituirá a la actividad que tienes ahora.','Orain duzun jarduera ordezkatuko du.'],acYes:['Aceptar la actividad','Onartu jarduera'],acNo:['Ahora no','Orain ez'],
@@ -1477,7 +1482,8 @@ function renderNb(){flushNb();const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progO
  let h=actHTML()+`<section class="nbs${ok[0]?' ok':''}" id="nbs1"><h2><span class="n">1</span>${t('s1')}</h2>
  <label class="f">${t('nbWho')}<select id="nb-who">${selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),n.who,'<option value="">—</option>')}</select></label>
  <div class="sug"><span class="t">${esc(t('forLv',L2(lv.n)))}</span><p>${esc(L2(q))}</p><div><button class="btn sm" data-act="useq">${t('useQ')}</button></div></div>
- <label class="f">${t('nbQ')}<small>${t('nbQh')}</small><textarea id="nb-q">${esc(tx(n.q))}</textarea></label></section>`;
+ <label class="f">${t('nbQ')}<small>${t('nbQh')}</small><textarea id="nb-q">${esc(tx(n.q))}</textarea></label>
+ <label class="f">${t('hypL')}<small>${t('hypH')}</small><textarea id="nb-hyp" maxlength="400">${esc(tx(n.hyp))}</textarea></label></section>`;
  h+=`<section class="nbs${ok[1]?' ok':''}" id="nbs2"><h2><span class="n">2</span>${t('s2')}</h2><p class="hint">${esc(L2(lv.hSrc))}</p><h3>${t('srcTests')}</h3>`;
  const U=usedRefs(P),S=selRefs(P),sst=r=>U.has(r)?'used':S.has(r)?'sel':'avail';
  h+=P.tests.some(answered)?`<p class="hint">${t('ssHint')}</p>`:'';
@@ -1496,6 +1502,7 @@ function renderNb(){flushNb();const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progO
  <label class="f">${t('concl')}<small>${t('conclH')}</small><textarea id="nb-concl" maxlength="600">${esc(tx(n.concl))}</textarea></label><span class="cnt" id="nb-cc">${tx(n.concl).length}/600</span>
  <label class="f">${t('csrc')}<select id="nb-csrc">${selOpts(srcs,n.csrc,'<option value="">—</option>')}</select></label>
  <label class="f">${t('doubt')}<small>${t('doubtH')}</small><textarea id="nb-doubt" maxlength="400">${esc(tx(n.doubt))}</textarea></label>
+ <div class="hypb"><p class="hint" id="nb-hypq">${esc(tx(n.hyp).trim()?t('hypWas',tx(n.hyp).trim()):t('hypNone'))}</p><label class="f">${t('hyp2L')}<small>${t('hyp2H')}</small><textarea id="nb-hyp2" maxlength="500">${esc(tx(n.hyp2))}</textarea></label></div>
 </section>`+rubHTML()+`<div class="row nbend"><button class="btn" data-act="savecont">${t('saveCont')}</button><button class="btn pri" data-act="prepare">${t('prepare')}</button></div><p class="hint savest" id="nb-savest">${esc(saveStTxt())}</p>`;
  $('#nb').innerHTML=h}
 const CMPQ=['agree','differ','why','check','sure'];
@@ -1569,6 +1576,8 @@ nbEl.addEventListener('change',e=>{const id=e.target.id;
  else if(id==='nb-concl')change(()=>{P.nb.concl=e.target.value.trim()},true);
  else if(id==='nb-csrc')change(()=>{P.nb.csrc=e.target.value},true);
  else if(id==='nb-doubt')change(()=>{P.nb.doubt=e.target.value.trim()},true);
+ else if(id==='nb-hyp'){change(()=>{P.nb.hyp=e.target.value.trim()},true);const hq=$('#nb-hypq');if(hq)hq.textContent=P.nb.hyp?t('hypWas',P.nb.hyp):t('hypNone')}
+ else if(id==='nb-hyp2')change(()=>{P.nb.hyp2=e.target.value.trim()},true);
  else if(id==='cmp-a'||id==='cmp-b'){const na=$('#cmp-a').value,nb_=$('#cmp-b').value;saveCmp();change(()=>{P.nb.cmp={a:na,b:nb_}},true);renderNb();$('#'+id)?.focus();renderTour()}
  else if(e.target.name==='cmp-mode'){saveCmp();renderNb();$('[name=cmp-mode]:checked')?.focus();renderTour()}
  else if(id.startsWith('cmp-')||id.startsWith('cr-')){saveCmp();const fb=$('[data-act="cmpfind"]');if(fb)fb.disabled=!$('#cmp-sure')?.value.trim();renderTour()}
@@ -1610,7 +1619,7 @@ const BASE=/^https?:$/.test(location.protocol)&&isTop?location.href.split('#')[0
 const b64e=x=>{let r='';for(const c of new TextEncoder().encode(x))r+=String.fromCharCode(c);return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=x=>{const r=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0)))};
 function cleanAct(o){if(!o||typeof o!=='object'||o.app!=='aztarnak-activity')return null;const S=(v,n)=>String(v??'').trim().slice(0,n),N=(v,a,b,d)=>{v=parseInt(v);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
- return{app:'aztarnak-activity',v:1,title:S(o.title,80),theme:S(o.theme,80),level:LV[o.level]?o.level:'34',q:S(o.q,300),note:S(o.note,600),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',minT:N(o.minT,0,5,1),minS:N(o.minS,0,5,0),minF:N(o.minF,1,6,1),cmp:!!o.cmp,rub:!!o.rub,fic:o.fic!==false,priv:o.priv==='school'?'school':'any'}}
+ return{app:'aztarnak-activity',v:1,title:S(o.title,80),theme:S(o.theme,80),level:LV[o.level]?o.level:'34',q:S(o.q,300),note:S(o.note,600),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',minT:N(o.minT,0,5,1),minS:N(o.minS,0,5,0),minF:N(o.minF,1,6,1),cmp:!!o.cmp,rub:!!o.rub,fic:o.fic!==false,hyp:!!o.hyp,priv:o.priv==='school'?'school':'any'}}
 function actReqs(){const a=A.act;if(!a||!P)return[];const n=P.nb,r=[],SR=Array.isArray(n.use)?selRefs(P):null;
  const nT=P.tests.filter(x=>answered(x)&&(!SR||SR.has('ts:'+x.id))).length,nS=P.sources.length,nF=n.finds.filter(f=>tx(f.text).trim()&&f.kind).length;
  if(!a.fic&&cur!=='own')r.push({l:t('rqOwn'),ok:false,go:''});
@@ -1618,6 +1627,7 @@ function actReqs(){const a=A.act;if(!a||!P)return[];const n=P.nb,r=[],SR=Array.i
  if(a.minS)r.push({l:t('rqS',nS,a.minS),ok:nS>=a.minS,go:'nbs2'});
  r.push({l:t('rqF',nF,a.minF),ok:nF>=a.minF,go:'nbs3'});
  if(a.cmp)r.push({l:t('rqC'),ok:cmpDone(P),go:'nb-cmp'});
+ if(a.hyp){const h1=!!tx(n.hyp).trim(),h2=!!tx(n.hyp2).trim();r.push({l:t('rqH'),ok:h1&&h2,go:h1?'nb-hyp2':'nb-hyp'})}
  if(a.rub){const nr=RUB.filter(x=>(n.rub||{})[x.k]).length;r.push({l:t('rqR',nr,RUB.length),ok:nr===RUB.length,go:'nbs5'})}
  return r}
 function actHTML(){const a=A.act;if(!a)return'';const rq=actReqs();
@@ -1631,13 +1641,13 @@ function openTch(){const a=A.act||{level:A.level,minT:2,minS:1,minF:3,cmp:true,r
  <label class="f">${t('tcLevel')}<select id="tc-level">${selOpts(['12','34','b','pro'].map(l=>[l,L2(LV[l].n)]),a.level)}</select></label>
  <label class="f">${t('tcQ')}<small>${t('tcQh')}</small><textarea id="tc-q" maxlength="300">${esc(a.q||'')}</textarea></label>
  <div class="tcn">${nf('tc-minT',a.minT,0,5,t('tcMinT'))}${nf('tc-minS',a.minS,0,5,t('tcMinS'))}${nf('tc-minF',a.minF,1,6,t('tcMinF'))}</div>
- <fieldset class="tcb"><legend>${t('tcReq')}</legend>${cb('tc-cmp',a.cmp,t('tcCmp'))}${cb('tc-rub',a.rub,t('tcRub'))}${cb('tc-fic',a.fic,t('tcFic'))}${cb('tc-priv',a.priv==='school',t('tcPriv'))}</fieldset>
+ <fieldset class="tcb"><legend>${t('tcReq')}</legend>${cb('tc-cmp',a.cmp,t('tcCmp'))}${cb('tc-rub',a.rub,t('tcRub'))}${cb('tc-hyp',a.hyp,t('tcHyp'))}${cb('tc-fic',a.fic,t('tcFic'))}${cb('tc-priv',a.priv==='school',t('tcPriv'))}</fieldset>
  <label class="f">${t('tcDue')}<input type="date" id="tc-due" value="${esc(a.due||'')}"></label>
  <label class="f">${t('tcNote')}<small>${t('tcNoteH')}</small><textarea id="tc-note" maxlength="600">${esc(a.note||'')}</textarea></label>
  <div id="tc-out" hidden><label class="f">${t('tcLink')}<input type="text" id="tc-link" readonly></label><p class="hint">${t('tcLinkH')}</p></div>
  <div class="act"><button type="button" class="btn" data-tc="close">${t('close')}</button><span class="sp"></span><button type="button" class="btn" data-tc="try">${t('tcTry')}</button><button type="button" class="btn" data-tc="dl">${t('tcDl')}</button><button type="button" class="btn pri" data-tc="link">${t('tcCopy')}</button></div></form>`;
  tchD.showModal();setTimeout(()=>$('#tc-title').focus(),20)}
-function readTch(){const v=id=>$('#'+id).value;return cleanAct({app:'aztarnak-activity',title:v('tc-title'),theme:v('tc-theme'),level:v('tc-level'),q:v('tc-q'),note:v('tc-note'),due:v('tc-due'),minT:v('tc-minT'),minS:v('tc-minS'),minF:v('tc-minF'),cmp:$('#tc-cmp').checked,rub:$('#tc-rub').checked,fic:$('#tc-fic').checked,priv:$('#tc-priv').checked?'school':'any'})}
+function readTch(){const v=id=>$('#'+id).value;return cleanAct({app:'aztarnak-activity',title:v('tc-title'),theme:v('tc-theme'),level:v('tc-level'),q:v('tc-q'),note:v('tc-note'),due:v('tc-due'),minT:v('tc-minT'),minS:v('tc-minS'),minF:v('tc-minF'),cmp:$('#tc-cmp').checked,rub:$('#tc-rub').checked,hyp:$('#tc-hyp').checked,fic:$('#tc-fic').checked,priv:$('#tc-priv').checked?'school':'any'})}
 const actLink=a=>`${BASE}#j=${b64e(JSON.stringify(a))}`;
 tchD.addEventListener('submit',e=>e.preventDefault());
 tchD.addEventListener('click',async e=>{const b=e.target.closest('[data-tc]');if(!b)return;const k=b.dataset.tc;if(k==='close'){tchD.close();return}const a=readTch();
@@ -1677,6 +1687,7 @@ function buildPrev(){rels();{const lk=A.act?.priv==='school';if(lk)$('#pv-sch').
  const sb=$('#pv-send');pvMiss=miss.length;$('#pv-dl').textContent=t(miss.length?'pvDlD':'pv-dl');
  h+=`<h1>${t('pvTitle')}: ${A_(tx(n.q))||esc(t('pvNoQ'))}</h1><p class="m">${esc(t('pvLevel',L2(lv.n),fmtDate(today())))}${!hn&&egoName()?' · '+esc(t('pvAuthor',egoName())):''}</p>`;
  if(A.act)h+=`<h2>${esc(t('actTag'))}: ${esc(A.act.title||t('actNoTitle'))}</h2><ul>${actReqs().map(q=>`<li>${q.ok?'✓':'✗'} ${esc(q.l)}</li>`).join('')}</ul>`;
+ if(tx(n.hyp).trim())h+=`<h2>${t('pvHyp')}</h2><p>${A_(tx(n.hyp))}</p>`;
  if(who){const p=per(who);h+=`<h2>${t('pvWho')}</h2><div class="who">${hp?'':portrait(who)}<div><b>${hn?esc(relLabel(who,true)):esc(nm(who))+' · '+esc(relLabel(who))}</b><br>${t('born')}: ${esc(yr(p.born,true))}${!sch&&tx(p.place)?' · '+esc(tx(p.place)):''}${!sch&&tx(p.job)?' · '+esc(tx(p.job)):''}</div></div>`;
   const evs=P.events.filter(e=>e.who===who);if(evs.length)h+=`<h2>${t('pvTl')}</h2><ul>${evs.map(ev=>{const e=est(ev);return`<li><b>${esc(estShort(e))}</b>: ${A_(tx(ev.what))}${simE(ev)?` [${esc(t('simTag'))}]`:''}. ${t('memL')}: «${esc(memText(ev))}»; ${t('estL').toLowerCase()}: ${esc(e.y!=null&&e.how!=='year'?t('estRange',e.a,e.b):estShort(e))}${!sch&&tx(ev.place)?`; ${t('plL').toLowerCase()}: «${A_(tx(ev.place))}»${ev.pu?' ('+t('plUnk')+')':''}`:''}.</li>`}).join('')}</ul>`}
  const cs=n.cmps||{},ck=Object.keys(cs).filter(k=>{const[a,b]=k.split('|');return a!==b&&P.tests.some(x=>x.id===a)&&P.tests.some(x=>x.id===b)&&cmpFilled(cs[k],cmpMode(cs[k],a,b,P))});
@@ -1686,6 +1697,7 @@ function buildPrev(){rels();{const lk=A.act?.priv==='school';if(lk)$('#pv-sch').
   h+=(m==='same'?['agree','differ',...SAMEQ]:DIFFQ).filter(q=>tx(c[q]).trim()).map(q=>`<p><b>${t('cq_'+q)}</b><br>${A_(tx(c[q]))}</p>`).join('')}}
  const fs=n.finds.filter(f=>tx(f.text).trim()&&f.kind);if(fs.length)h+=`<h2>${t('pvFinds')}</h2><ul>${fs.map(f=>`<li><b>${t('k_'+f.kind)}.</b> ${A_(tx(f.text))}${f.ref||f.ref2?` <span class="m">(${[f.ref,f.ref2].filter(Boolean).map(r=>esc(srcTxt(r))).join('; ')})</span>`:''}${f.cert?` ${t('certL2')}: ${t('c_'+f.cert).toLowerCase()}.`:''}${tx(f.chk)?` ${t('chkL2')}: ${A_(tx(f.chk))}.`:''}</li>`).join('')}</ul>`;
  h+=`<h2>${t('pvConcl')}</h2><p>${A_(tx(n.concl))||'—'}</p><h2>${t('pvCsrc')}</h2><p>${esc(srcTxt(n.csrc))}</p><h2>${t('pvDoubt')}</h2><p>${A_(tx(n.doubt))||'—'}</p>`;
+ if(tx(n.hyp2).trim())h+=`<h2>${t('pvHyp2')}</h2><p>${A_(tx(n.hyp2))}</p>`;
  const SR=Array.isArray(n.use)?selRefs(P):null,all=[...P.tests.filter(x=>answered(x)&&(!SR||SR.has('ts:'+x.id))).map(x=>'ts:'+x.id),...P.sources.map(s=>'sr:'+s.id)];if(all.length)h+=`<h2>${t('pvSrcs')}</h2><ul>${all.map(r=>`<li>${esc(srcTxt(r))}</li>`).join('')}</ul>`;
  const rb=n.rub||{};if(RUB.some(r=>rb[r.k])||tx(rb.next).trim())h+=`<h2>${t('pvRub')}</h2><ul>${RUB.filter(r=>rb[r.k]).map(r=>`<li><b>${esc(L2(r.h))}:</b> ${esc(L2(RBL[rb[r.k]-1]))}. ${esc(L2(r.l[rb[r.k]-1]))}${rb[r.k]===3&&tx(rb[r.k+'Ev']).trim()?` ${t('rbEvP')}: ${A_(tx(rb[r.k+'Ev']))}`:''}</li>`).join('')}</ul>${tx(rb.next).trim()?`<p><b>${t('rbNext')}</b><br>${A_(tx(rb.next))}</p>`:''}`;
  h+=`<p class="m">${t('pvFoot')}</p>`;$('#pv').innerHTML=h;
