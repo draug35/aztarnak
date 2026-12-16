@@ -249,6 +249,18 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .nbprog{display:grid;gap:8px}.pgi{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;font-size:15px}.pgi .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pgi .bar i{display:block;height:100%;background:var(--green)}.pgi.act{font-size:17px;font-weight:600}.pgi.act .bar{height:12px}.pgi.act .bar i{background:var(--clay)}.nbprog .hint{margin:0}
 .pg.act{background:var(--claybg);color:var(--clay)}
 #bkD{max-width:560px;width:calc(100% - 24px)}
+.sttchs{display:flex;flex-wrap:wrap;gap:6px}
+#gxD{max-width:820px;width:calc(100% - 24px)}#glD{max-width:1000px;width:calc(100% - 24px)}#glD.drop{outline:3px dashed var(--green);outline-offset:-10px}
+.gxw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.glt{border-collapse:collapse;width:100%;font-size:15px}.glt th,.glt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.glt thead th{font-size:14px}.glt thead th small{display:block;font-weight:400;color:var(--mut)}
+.glt tbody th{font-weight:400;min-width:180px}.glt td{min-width:96px}.glt td small{display:block;color:var(--mut);font-size:12px}
+.glt .glsec th{font-weight:700;background:var(--selbg);padding-top:10px}
+.glp{font-weight:700;font-variant-numeric:tabular-nums}.glbar{display:block;height:6px;border-radius:3px;background:var(--line);margin:3px 0}.glbar i{display:block;height:100%;border-radius:3px;background:var(--green)}
+.glt td.few,.glt td.na{color:var(--mut)}.glsx{color:var(--mut);font-size:13px}.glor{font-size:14px}
+.gxt td,.gxt th{font-size:14px}
+.glsub{font-style:italic;color:var(--green);margin-top:-8px}.glin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.glfile{cursor:pointer}
+.glsum{margin:0}.glact{max-width:360px}.glq{margin:0;padding-left:20px;display:grid;gap:6px}.glfs ul{list-style:none;padding:0;display:grid;gap:4px}
 .wbtn{justify-self:start;border-color:var(--green);color:var(--green);font-weight:700}
 .pll{display:block;font-size:13px;color:var(--mut);font-weight:400}
 .resl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.resl li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.resl li>.frm{flex:1 1 100%}.resl small{color:var(--mut)}
@@ -536,6 +548,7 @@ dialog h2{font-size:22px}
 <div class="menu" id="menu" hidden aria-label="Menú" data-ia="a-menu">
  <button id="m-save"><span data-i="m-save">Guardar para continuar</span><small data-i="m-saves">Descarga una copia de tu trabajo (.json)</small></button>
  <button id="m-open"><span data-i="m-open">Abrir una copia</span></button>
+ <button id="m-gx"><span data-i="m-gx">Enviar datos a la historia de clase</span><small data-i="m-gxs">Un archivo anónimo para tu profesor o profesora</small></button>
  <button id="m-5p"><span data-i="m-5p">5 pasos para hacer el árbol genealógico</span><small data-i="m-5ps">Dónde buscar los documentos, con enlaces</small></button>
  <a id="m-tpl" target="_blank" rel="noopener"><span data-i="m-tpl">Plantilla para recoger datos en casa</span><small data-i="m-tpls">PDF para imprimir: una hoja por persona</small></a>
  <button id="m-img"><span data-i="m-img">Ver el árbol como imagen</span><small data-i="m-imgs">Para guardar, imprimir o pegar en un documento</small></button>
@@ -546,6 +559,7 @@ dialog h2{font-size:22px}
  <button id="m-tour"><span data-i="m-tour">Mostrar el recorrido guiado</span></button>
  <button id="m-proj"><span data-i="m-proj">Cambiar de proyecto</span></button>
  <button id="m-tch"><span data-i="m-tch">Para el profesorado</span><small data-i="m-tchs">Prepara una actividad y compártela</small></button>
+ <button id="m-gl"><span data-i="m-gl">Historia colectiva de la clase</span><small data-i="m-gls">Reúne los datos anónimos del alumnado</small></button>
  <hr>
  <button id="m-reset" class="dan"><span id="m-reset-t"></span></button>
 </div>
@@ -567,7 +581,7 @@ dialog h2{font-size:22px}
     <button class="pcard" id="st-new" hidden><b id="st-new-t"></b><span id="st-new-s"></span></button>
     <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia», o una actividad de tu profesor o profesora.</span></button>
    </div>
-   <button class="btn q sttch" id="st-tch" data-i="st-tch">¿Eres docente? Prepara una actividad</button>
+   <div class="sttchs"><button class="btn q sttch" id="st-tch" data-i="st-tch">¿Eres docente? Prepara una actividad</button><button class="btn q sttch" id="st-gl" data-i="st-gl">Historia colectiva de la clase</button></div>
   </div>
  </div>
  <p class="fine" data-i="st-fine">Prototipo con datos ficticios. Sin cuentas ni registro.</p>
@@ -697,7 +711,7 @@ const HEU={
 'm-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
 'st-h':'Familia-zuhaitzetik historia ikertzera','st-p':'Osatu zure familia-zuhaitza, bildu testigantzak eta azaldu koadernoan zer aurkitu duzun eta nola dakizun.',
 'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza zazpi urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-ex2':'Ezagutu Nahiaren familia','st-ex2s':'Gasteiz, Aranda de Duero eta Cochabamba. Ibilbide gidaturik gabe: Pilar amonari buruzko bi testigantza, bat ez datozenak.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
-'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa, edo irakaslearen jarduera bat.','st-tch':'Irakaslea zara? Prestatu jarduera bat','m-5p':'Zuhaitz genealogikoa egiteko 5 urrats','m-5ps':'Non bilatu agiriak, estekekin','m-tpl':'Etxean datuak biltzeko txantiloia','m-tpls':'Inprimatzeko PDFa: orri bat pertsona bakoitzeko','m-tch':'Irakasleentzat','m-tchs':'Prestatu jarduera bat eta partekatu',
+'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa, edo irakaslearen jarduera bat.','st-tch':'Irakaslea zara? Prestatu jarduera bat','m-5p':'Zuhaitz genealogikoa egiteko 5 urrats','m-5ps':'Non bilatu agiriak, estekekin','m-tpl':'Etxean datuak biltzeko txantiloia','m-tpls':'Inprimatzeko PDFa: orri bat pertsona bakoitzeko','m-tch':'Irakasleentzat','m-tchs':'Prestatu jarduera bat eta partekatu','m-gl':'Gelako historia kolektiboa','m-gls':'Bildu ikasleen datu anonimoak','st-gl':'Gelako historia kolektiboa','m-gx':'Bidali datuak gelako historiara','m-gxs':'Fitxategi anonimo bat irakaslearentzat',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Aukeratutako mailaren arabera aldatuko dira ikerketa-galdera, laguntza eta elkarrizketarako galderak. Nahi duzunean alda dezakezu maila.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe.',
 'ad-h':'Gehitu pertsona','ad-anchor':'Norekin du lotura?','ad-type':'Bere…','ty-parent':'Ama edo aita','ty-care':'Zaintzailea','ty-cares':'Zaintzen duen edo zaindu zuen norbait: amona, tutorea, bizilaguna, harrera-familia…','ty-sib':'Anai-arreba','ty-partner':'Bikotekidea','ty-ex':'Bikote ohia','ty-child':'Alaba edo semea',
@@ -822,7 +836,42 @@ prL:['Privacidad','Pribatutasuna'],pr1:['No he dejado datos que identifiquen a n
 plMarkW:['Amarillo','Horia'],plMark:['Lo marcado pueden ser lugares de tu árbol que has escrito tú. Decide si los dejas.','Markatutakoak zuk idatzitako zure zuhaitzeko tokiak izan daitezke. Erabaki uzten dituzun ala ez.'],sendRev:['Completa la revisión final para entregar.','Osatu azken berrikuspena entregatzeko.'],
 rbEv:['¿Qué parte de tu trabajo lo demuestra?','Zure laneko zein adibidek erakusten du hori?'],
 actTag:['Actividad del profesorado','Irakaslearen jarduera'],
-unkS:['No lo sabemos','Ez dakigu'],pkL:['Tipo de lugar','Toki mota'],pk_rur:['Rural (caserío, aldea)','Landa-eremua (baserria, auzoa)'],pk_town:['Pueblo o villa','Herria'],pk_city:['Ciudad','Hiria'],regL:['Provincia o país','Probintzia edo herrialdea'],regP:['Por ejemplo: Burgos; Bolivia','Adibidez: Burgos; Bolivia'],
+unkS:['No lo sabemos','Ez dakigu'],
+gxNotCopy:['Este es un archivo de datos para la historia de la clase, no una copia de trabajo. Ábrelo en «Historia colectiva de la clase».','Gelako historiarako datu-fitxategi bat da, ez lan-kopia bat. Ireki «Gelako historia kolektiboa» atalean.'],
+glG0:['Alumnado','Ikasleak'],glG1:['Madres y padres','Gurasoak'],glG2:['Abuelas y abuelos','Aitona-amonak'],glG3:['Bisabuelas y bisabuelos','Birraitona-amonak'],glDec:[d=>`años ${d}`,d=>`${d}ko hamarkada`],glYes:['Sí','Bai'],glNo:['No','Ez'],
+gxH:['Enviar tus datos a la historia de la clase','Bidali zure datuak gelako historiara'],
+gxP:['Tu profesor o profesora juntará los datos de toda la clase para ver cómo han cambiado nuestras familias en el último siglo. Este archivo no lleva nombres, ni pueblos, ni fechas exactas: solo la generación, la década, el tipo de lugar, la provincia o el país, el sector y los estudios. Esto es exactamente lo que se envía:','Irakasleak gela osoko datuak bilduko ditu, azken mendean gure familiak nola aldatu diren ikusteko. Fitxategi honek ez du izenik, ez herririk, ez data zehatzik: belaunaldia, hamarkada, toki mota, probintzia edo herrialdea, sektorea eta ikasketak bakarrik. Hau da bidaltzen dena, zehazki:'],
+gxEx:['Es una familia de ejemplo: el profesorado lo verá marcado y no lo contará en la historia de la clase.','Adibideko familia da: irakasleak markatuta ikusiko du, eta ez du gelako historian kontatuko.'],
+gxCg:['Generación','Belaunaldia'],gxCd:['Década','Hamarkada'],gxCb:['Lugar de nacimiento','Jaioterria'],gxCm:['¿Cambió de lugar?','Tokiz aldatu zen?'],
+gxNo:['Solo cuentan tú y tus antepasados en línea directa. «—» quiere decir que no lo sabemos.','Zu eta zure aurreko belaunaldiak bakarrik kontatzen dira, lerro zuzenean. «—» ikurrak esan nahi du ez dakigula.'],
+gxMiss:['Si completas estos datos en las fichas, la historia de la clase será más completa. Falta:','Datu hauek fitxetan osatzen badituzu, gelako historia osoagoa izango da. Falta dira:'],
+gxDl:['Descargar el archivo','Deskargatu fitxategia'],gxFile:['datos-historia-clase.json','gelako-historiarako-datuak.json'],gxOk:['Archivo descargado. Entrégaselo a tu profesor o profesora.','Fitxategia deskargatu da. Eman irakasleari.'],
+glH:['Historia colectiva de la clase','Gelako historia kolektiboa'],glSub:['De mi historia a nuestra historia','Nire historiatik, gure historiara'],
+glP:['Cada estudiante descarga sus datos anónimos con «Enviar datos a la historia de la clase» (en el menú de su árbol) y te los entrega. Aquí los juntas y ves cómo ha cambiado la sociedad a través de vuestras familias. Los datos se quedan en este navegador.','Ikasle bakoitzak bere datu anonimoak deskargatzen ditu «Bidali datuak gelako historiara» aukerarekin (bere zuhaitzaren menuan), eta zuri ematen dizkizu. Hemen batzen dituzu, eta gizartea zuen familien bidez nola aldatu den ikusten duzu. Datuak nabigatzaile honetan geratzen dira.'],
+glDemo:['Datos de ejemplo: son inventados, para probar. Al importar los de tu clase, desaparecen.','Adibide-datuak: asmatuak dira, probatzeko. Zure gelakoak inportatzean, desagertu egiten dira.'],
+glImp:['Importar archivos del alumnado','Inportatu ikasleen fitxategiak'],glImpH:['Puedes elegir varios a la vez o arrastrarlos aquí.','Batera hainbat aukeratu edo hona arrastatu ditzakezu.'],
+glEmpty:['Todavía no hay datos.','Oraindik ez dago daturik.'],glTry:['Probar con datos de ejemplo','Probatu adibide-datuekin'],
+glAct:['Actividad','Jarduera'],glAll:['Todas','Guztiak'],glN:[(a,b)=>`${a} estudiantes · ${b} personas`,(a,b)=>`${a} ikasle · ${b} pertsona`],glExN:[n=>n===1?'1 archivo de una familia de ejemplo (no cuenta)':`${n} archivos de familias de ejemplo (no cuentan)`,n=>n===1?'fitxategi 1 adibideko familia batena da (ez da kontatzen)':`${n} fitxategi adibideko familienak dira (ez dira kontatzen)`],
+glSmall:[n=>`Hacen falta al menos ${n} estudiantes para mostrar porcentajes: con menos, se podría reconocer a una familia.`,n=>`Gutxienez ${n} ikasle behar dira ehunekoak erakusteko: gutxiagorekin, familia bat ezagutu liteke.`],
+glSx:['Separar mujeres y hombres','Bereizi emakumeak eta gizonak'],glSx_f:['mujeres','emakumeak'],glSx_m:['hombres','gizonak'],glAround:[d=>`nacidos hacia los ${d}`,d=>`${d}ko hamarkada inguruan jaioak`],
+glS_born:['Dónde nacieron','Non jaio ziren'],glS_mob:['Movilidad','Mugikortasuna'],glS_work:['Trabajo','Lana'],glS_edu:['Estudios','Ikasketak'],glS_orig:['Origen','Jatorria'],
+glI_rur:['En zona rural','Landa-eremuan'],glI_town:['En un pueblo o villa','Herri batean'],glI_city:['En una ciudad','Hiri batean'],
+glI_mv:['Se fueron a vivir a otro lugar','Beste toki batera joan ziren bizitzera'],glI_r2c:['Del campo o del pueblo a la ciudad','Landatik edo herritik hirira'],glI_reg:['A otra provincia o país','Beste probintzia edo herrialde batera'],
+glI_s_agri:['Agricultura, ganadería o pesca','Nekazaritza, abeltzaintza edo arrantza'],glI_s_ind:['Industria o construcción','Industria edo eraikuntza'],glI_s_serv:['Servicios','Zerbitzuak'],glI_s_home:['Trabajo doméstico y cuidados no pagados','Etxeko lana eta zaintza, ordaindu gabea'],glI_s_other:['Otro','Bestelakoa'],
+glI_e_basic:['Sin escolarizar o estudios primarios','Eskolatu gabe edo oinarrizko ikasketak'],glI_e_sec:['Secundaria o bachillerato','Bigarren hezkuntza edo batxilergoa'],glI_e_fp:['Formación profesional','Lanbide-heziketa'],glI_e_uni:['Universidad','Unibertsitatea'],
+glI_orig:['Provincia o país de nacimiento','Jaiotze-probintzia edo -herrialdea'],glOther:['Otros','Beste batzuk'],glUnk:['No lo sabemos','Ez dakigu'],
+glFew:['Muy pocos datos: no se muestra','Datu gutxiegi: ez da erakusten'],
+glHow:[(a,b)=>`Los porcentajes se calculan sobre las personas de las que conocemos el dato (n). «No lo sabemos» no cuenta. Con menos de ${a} datos la casilla queda vacía (—), y los lugares con menos de ${b} personas se agrupan en «Otros», para que nadie sea reconocible.`,(a,b)=>`Ehunekoak datua dakigun pertsonen gainean kalkulatzen dira (n). «Ez dakigu» ez da kontatzen. ${a} datu baino gutxiago badaude, laukia hutsik geratzen da (—). ${b} pertsona baino gutxiagoko tokiak «Beste batzuk» taldean biltzen dira, inor ezagutu ez dadin.`],
+glQH:['Para investigar en clase','Gelan ikertzeko'],
+glQ1:['¿En qué generación se produjo el mayor cambio? ¿En qué se nota?','Zein belaunalditan gertatu zen aldaketarik handiena? Zertan nabari da?'],
+glQ2:['¿Qué pasó en la generación de nuestras abuelas y abuelos? ¿Qué relación puede tener con la industrialización y las migraciones?','Zer gertatu zen gure aitona-amonen belaunaldian? Zer lotura izan dezake industrializazioarekin eta migrazioekin?'],
+glQ3:['¿Mujeres y hombres siguieron el mismo camino en el trabajo y los estudios? (Marca «Separar mujeres y hombres»).','Emakumeek eta gizonek bide bera egin zuten lanean eta ikasketetan? (Markatu «Bereizi emakumeak eta gizonak»).'],
+glQ4:['¿Coinciden nuestros datos con los de Eustat o el INE para esos años? ¿Por qué podrían no coincidir?','Bat datoz gure datuak urte haietako Eustaten edo INEren datuekin? Zergatik ez lukete bat etorriko?'],
+glQ5:['¿Es representativa nuestra muestra? ¿Qué familias faltan o están de más?','Gure lagina adierazgarria al da? Zer familia falta dira edo daude gehiegi?'],
+glQ6:['¿Qué datos no sabemos (n pequeña)? ¿A quién podríamos preguntar para completarlos?','Zer datu ez dakigu (n txikia)? Nori galde diezaiokegu osatzeko?'],
+glEus:['Para comparar:','Alderatzeko:'],glFiles:[n=>`Archivos importados (${n})`,n=>`Inportatutako fitxategiak (${n})`],glNoAct:['Sin actividad','Jarduerarik gabe'],glPpl:[n=>`${n} personas`,n=>`${n} pertsona`],glExT:['ejemplo','adibidea'],
+glClear:['Borrar todos los datos','Ezabatu datu guztiak'],glCsv:['Descargar tabla (CSV)','Deskargatu taula (CSV)'],glCsvF:['historia-clase.csv','gelako-historia.csv'],
+glAdd:[n=>n===1?'1 archivo añadido.':`${n} archivos añadidos.`,n=>n===1?'Fitxategi 1 gehitu da.':`${n} fitxategi gehitu dira.`],glRep:[n=>n===1?'1 archivo actualizado (ya estaba).':`${n} archivos actualizados (ya estaban).`,n=>n===1?'Fitxategi 1 eguneratu da (lehendik zegoen).':`${n} fitxategi eguneratu dira (lehendik zeuden).`],glBad:[n=>n===1?'1 archivo no es de datos de clase.':`${n} archivos no son de datos de clase.`,n=>n===1?'Fitxategi 1 ez da gelako datuena.':`${n} fitxategi ez dira gelako datuenak.`],glFull:[n=>`${n===1?'1 archivo es una copia completa':n+' archivos son copias completas'} de trabajo, no los datos anónimos: pide el de «Enviar datos a la historia de la clase».`,n=>`${n===1?'Fitxategi 1 lan-kopia osoa da':n+' fitxategi lan-kopia osoak dira'}, ez datu anonimoak: eskatu «Bidali datuak gelako historiara» aukerarekin sortutakoa.`],pkL:['Tipo de lugar','Toki mota'],pk_rur:['Rural (caserío, aldea)','Landa-eremua (baserria, auzoa)'],pk_town:['Pueblo o villa','Herria'],pk_city:['Ciudad','Hiria'],regL:['Provincia o país','Probintzia edo herrialdea'],regP:['Por ejemplo: Burgos; Bolivia','Adibidez: Burgos; Bolivia'],
 secL:['Sector','Sektorea'],sec_agri:['Agricultura, ganadería o pesca','Nekazaritza, abeltzaintza edo arrantza'],sec_ind:['Industria, minería o construcción','Industria, meatzaritza edo eraikuntza'],sec_serv:['Servicios (comercio, transporte, educación…)','Zerbitzuak (merkataritza, garraioa, hezkuntza…)'],sec_home:['Trabajo doméstico y cuidados, no pagado','Etxeko lana eta zaintza, ordaindu gabea'],sec_other:['Otro','Bestelakoa'],
 eduL:['Estudios','Ikasketak'],edu_none:['Sin escolarizar','Eskolatu gabe'],edu_prim:['Estudios primarios','Oinarrizko ikasketak'],edu_sec:['Secundaria o bachillerato','Bigarren hezkuntza edo batxilergoa'],edu_fp:['Formación profesional','Lanbide-heziketa'],edu_uni:['Universidad','Unibertsitatea'],
 resH:['Dónde vivió','Bizilekuak'],resNone:['¿Dónde ha vivido, y cuándo? Cada cambio de casa es una pista.','Non bizi izan da, eta noiz? Etxe-aldaketa bakoitza pista bat da.'],resAdd:['Añadir lugar donde vivió','Gehitu bizilekua'],resPl:['Lugar','Tokia'],resFrom:['Desde (año)','Noiztik (urtea)'],resTo:['Hasta (año)','Noiz arte (urtea)'],resNow:['hoy','gaur arte'],resWhy:['¿Por qué fue a vivir allí? (opcional)','Zergatik joan zen hara bizitzera? (aukerakoa)'],resWhyP:['Por ejemplo: por trabajo, al casarse','Adibidez: lanagatik, ezkontzean'],resNeed:['Escribe el lugar.','Idatzi tokia.'],
@@ -2040,6 +2089,102 @@ function checkHash(){const m=/^#j=([\w-]+)$/.exec(location.hash||'');if(!m)retur
 $('#m-tch').addEventListener('click',()=>{toggleMenu(false);openTch()});
 $('#st-tch').addEventListener('click',()=>openTch());
 
+
+/* ---------- historia colectiva de la clase ---------- */
+const GLK='aztarnak.gela',GLMIN=5,GLREG=3;
+const gxD=document.createElement('dialog'),glD=document.createElement('dialog');gxD.id='gxD';glD.id='glD';gxD.setAttribute('aria-labelledby','gx-h');glD.setAttribute('aria-labelledby','gl-h');document.body.append(gxD,glD);
+const regKey=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function gxRows(){const o=[];for(const id of ORD){const r=R[id];if(!r||!/^u*$/.test(r.path))continue;const p=per(id),bi=plInfo(p.place),by=p.born?.y&&p.born.q!=='unknown'?p.born.y:null,bk=pkey(p.place);
+ const rs=(p.res||[]).filter(x=>String(tx(x.place)||'').trim());
+ o.push({g:Math.min(3,r.path.length),sx:p.g==='f'||p.g==='m'?p.g:'',dec:by?Math.floor(by/10)*10:null,bk:bi.kind||'',reg:String(bi.reg||'').slice(0,40),
+  mv:rs.length&&bk?rs.some(x=>pkey(x.place)!==bk):null,rk:[...new Set(rs.map(x=>plInfo(x.place).kind).filter(Boolean))],rr:[...new Set(rs.map(x=>String(plInfo(x.place).reg||'').slice(0,40)).filter(Boolean))],sec:p.sec||'',edu:p.edu||''})}
+ return o}
+const GN=g=>t('glG'+g);
+function openGx(){if(!P)return;const rows=gxRows(),ex=cur!=='own';
+ const miss=[['bk',t('pkL')],['sec',t('secL')],['edu',t('eduL')]].map(([k,l])=>[l,rows.filter(r=>!r[k]&&(k==='bk'||r.g>0)).length]).filter(x=>x[1]),noRes=rows.filter(r=>r.mv==null).length;
+ const yn=v=>v==null?'—':t(v?'glYes':'glNo');
+ gxD.innerHTML=`<div class="dd"><h2 id="gx-h">${t('gxH')}</h2><p>${t('gxP')}</p>${ex?`<p class="note">${t('gxEx')}</p>`:''}
+ <div class="gxw"><table class="glt gxt"><thead><tr><th>${t('gxCg')}</th><th>${t('gxCd')}</th><th>${t('gxCb')}</th><th>${t('gxCm')}</th><th>${t('secL')}</th><th>${t('eduL')}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(GN(r.g))}</td><td>${r.dec?esc(t('glDec',r.dec)):'—'}</td><td>${esc([r.bk?t('pk_'+r.bk):'',r.reg].filter(Boolean).join(' · ')||'—')}</td><td>${yn(r.mv)}</td><td>${r.g?esc(r.sec?t('sec_'+r.sec):'—'):''}</td><td>${r.g?esc(r.edu?t('edu_'+r.edu):'—'):''}</td></tr>`).join('')}</tbody></table></div>
+ <p class="hint">${t('gxNo')}</p>
+ ${miss.length||noRes?`<p class="hint">${t('gxMiss')} ${esc(miss.map(([l,n])=>`${l}: ${n}`).concat(noRes?[`${t('resH')}: ${noRes}`]:[]).join(' · '))}</p>`:''}
+ <div class="act"><button type="button" class="btn" data-gx="close">${t('cancel')}</button><button type="button" class="btn pri" data-gx="dl">${t('gxDl')}</button></div></div>`;
+ gxD.showModal()}
+gxD.addEventListener('click',async e=>{const b=e.target.closest('[data-gx]');if(!b)return;if(b.dataset.gx==='close'){gxD.close();return}
+ if(!P.sid)change(()=>{P.sid=uid('s')},true);
+ const o={app:'aztarnak-gela',v:1,sid:P.sid,act:String(A.act?.title||'').slice(0,80),ex:cur!=='own',ym:new Date().toISOString().slice(0,7),rows:gxRows()};
+ if(await saveFile(t('gxFile'),new Blob([JSON.stringify(o)],{type:'application/json'}))){gxD.close();toast(t('gxOk'))}});
+$('#m-gx').addEventListener('click',()=>{toggleMenu(false);openGx()});
+
+let GL=rd(LS,GLK)||{files:[]},glAct='',glSx=false;if(!Array.isArray(GL.files))GL={files:[]};
+const glSave=()=>wr(LS,GLK,GL);
+const KS=['rur','town','city'],SE=['agri','ind','serv','home','other'],ED=['none','prim','sec','fp','uni'];
+function glClean(o){if(!o||o.app!=='aztarnak-gela'||!Array.isArray(o.rows))return null;const S=(v,n=40)=>typeof v==='string'?v.slice(0,n):'';
+ const rows=o.rows.slice(0,200).map(r=>({g:[0,1,2,3].includes(r?.g)?r.g:null,sx:['f','m'].includes(r?.sx)?r.sx:'',dec:Number.isInteger(r?.dec)&&r.dec>1700&&r.dec<2100?r.dec:null,bk:KS.includes(r?.bk)?r.bk:'',reg:S(r?.reg),mv:typeof r?.mv==='boolean'?r.mv:null,
+  rk:Array.isArray(r?.rk)?r.rk.filter(k=>KS.includes(k)):[],rr:Array.isArray(r?.rr)?r.rr.map(x=>S(x)).filter(Boolean).slice(0,10):[],sec:SE.includes(r?.sec)?r.sec:'',edu:ED.includes(r?.edu)?r.edu:''})).filter(r=>r.g!=null);
+ return{sid:S(o.sid,30)||uid('s'),act:S(o.act,80),ex:!!o.ex,ym:S(o.ym,7),rows}}
+const IND=[
+ {s:'born',id:'rur',d:r=>r.bk,n:r=>r.bk==='rur'},{s:'born',id:'town',d:r=>r.bk,n:r=>r.bk==='town'},{s:'born',id:'city',d:r=>r.bk,n:r=>r.bk==='city'},
+ {s:'mob',id:'mv',d:r=>r.mv!=null,n:r=>r.mv},
+ {s:'mob',id:'r2c',d:r=>r.mv!=null&&(r.bk==='rur'||r.bk==='town'),n:r=>r.rk.includes('city')},
+ {s:'mob',id:'reg',d:r=>r.reg&&r.rr.length,n:r=>r.rr.some(x=>regKey(x)!==regKey(r.reg))},
+ ...SE.map(k=>({s:'work',id:'s_'+k,ad:1,d:r=>r.sec,n:r=>r.sec===k})),
+ {s:'edu',id:'e_basic',ad:1,d:r=>r.edu,n:r=>r.edu==='none'||r.edu==='prim'},{s:'edu',id:'e_sec',ad:1,d:r=>r.edu,n:r=>r.edu==='sec'},{s:'edu',id:'e_fp',ad:1,d:r=>r.edu,n:r=>r.edu==='fp'},{s:'edu',id:'e_uni',ad:1,d:r=>r.edu,n:r=>r.edu==='uni'}];
+function glCell(rows,ind,g,sx){if(ind.ad&&!g)return null;const R_=rows.filter(r=>r.g===g&&(!sx||r.sx===sx)&&ind.d(r));const n=R_.length;if(n<GLMIN)return{n,p:null};const k=R_.filter(ind.n).length;return{n,k,p:Math.round(k/n*100)}}
+function glCellHTML(c){if(!c)return'<td class="na">·</td>';if(c.p==null)return`<td class="few"><span title="${esc(t('glFew'))}">—</span>${c.n?`<small>n=${c.n}</small>`:''}</td>`;return`<td><span class="glp">${c.p}%</span><span class="glbar" aria-hidden="true"><i style="width:${c.p}%"></i></span><small>n=${c.n}</small></td>`}
+function glData(){const fs=GL.files.filter(f=>!glAct||f.act===glAct),real=fs.filter(f=>!f.ex);return{fs,real,exN:fs.length-real.length,rows:real.flatMap(f=>f.rows)}}
+function glDecs(rows,g){const ds=rows.filter(r=>r.g===g&&r.dec).map(r=>r.dec).sort((a,b)=>a-b);return ds.length>=GLMIN?ds[Math.floor(ds.length/2)]:null}
+function glOrigin(rows,g){const m=new Map();let unk=0;for(const r of rows.filter(r=>r.g===g)){if(!r.reg){unk++;continue}const k=regKey(r.reg);const c=m.get(k)||{name:r.reg,n:0};c.n++;m.set(k,c)}
+ const big=[...m.values()].filter(c=>c.n>=GLREG).sort((a,b)=>b.n-a.n),oth=[...m.values()].filter(c=>c.n<GLREG).reduce((a,c)=>a+c.n,0);
+ return big.map(c=>`${esc(c.name)} <b>${c.n}</b>`).concat(oth?[`${esc(t('glOther'))} <b>${oth}</b>`]:[]).concat(unk?[`${esc(t('glUnk'))} <b>${unk}</b>`]:[]).join('<br>')||'—'}
+function glHTML(){const{fs,real,exN,rows}=glData(),acts=[...new Set(GL.files.map(f=>f.act).filter(Boolean))],demo=GL.files.some(f=>f.demo),G=[3,2,1,0];
+ let h=`<div class="dd"><h2 id="gl-h">${t('glH')}</h2><p class="glsub">${t('glSub')}</p><p>${t('glP')}</p>`;
+ if(demo)h+=`<p class="note">${t('glDemo')}</p>`;
+ h+=`<div class="glin"><label class="btn pri glfile">${t('glImp')}<input type="file" id="gl-file" accept=".json,application/json" multiple hidden></label><span class="hint">${t('glImpH')}</span><span id="gl-msg" class="hint" role="status"></span></div>`;
+ if(!GL.files.length)return h+`<p class="hint">${t('glEmpty')}</p><div class="act"><button type="button" class="btn" data-gl="demo">${t('glTry')}</button><span class="sp"></span><button type="button" class="btn pri" data-gl="close">${t('close')}</button></div></div>`;
+ if(acts.length>1)h+=`<label class="f glact">${t('glAct')}<select id="gl-act"><option value="">${t('glAll')}</option>${acts.map(a=>`<option${a===glAct?' selected':''}>${esc(a)}</option>`).join('')}</select></label>`;
+ h+=`<p class="glsum"><b>${t('glN',real.length,rows.length)}</b>${exN?` · ${esc(t('glExN',exN))}`:''}</p>`;
+ if(real.length<GLMIN)h+=`<p class="note">${t('glSmall',GLMIN)}</p>`;
+ h+=`<label class="chk"><input type="checkbox" id="gl-sx"${glSx?' checked':''}><span>${t('glSx')}</span></label>`;
+ const head=`<tr><th></th>${G.map(g=>{const d=glDecs(rows,g);return`<th>${esc(GN(g))}${d?`<small>${esc(t('glAround',d))}</small>`:''}</th>`}).join('')}</tr>`;
+ const sxs=glSx?['f','m']:[''];
+ let body='',last='';for(const ind of IND){if(ind.s!==last){last=ind.s;body+=`<tr class="glsec"><th colspan="${G.length+1}">${t('glS_'+ind.s)}</th></tr>`}
+  for(const sx of sxs)body+=`<tr><th>${esc(t('glI_'+ind.id))}${sx?` <span class="glsx">${esc(t('glSx_'+sx))}</span>`:''}</th>${G.map(g=>glCellHTML(rows.length&&real.length>=GLMIN?glCell(rows,ind,g,sx):(ind.ad&&!g?null:{n:0,p:null}))).join('')}</tr>`}
+ body+=`<tr class="glsec"><th colspan="${G.length+1}">${t('glS_orig')}</th></tr><tr><th>${t('glI_orig')}</th>${G.map(g=>`<td class="glor">${real.length>=GLMIN?glOrigin(rows,g):'—'}</td>`).join('')}</tr>`;
+ h+=`<div class="gxw"><table class="glt"><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="hint">${t('glHow',GLMIN,GLREG)}</p>`;
+ h+=`<h3>${t('glQH')}</h3><ul class="glq">${[1,2,3,4,5,6].map(i=>`<li>${t('glQ'+i)}</li>`).join('')}</ul><p class="hint">${t('glEus')} <a href="https://www.eustat.eus" target="_blank" rel="noopener">eustat.eus</a></p>`;
+ h+=`<details class="glfs"><summary>${t('glFiles',fs.length)}</summary><ul>${fs.map(f=>`<li>${esc(f.act||t('glNoAct'))} · ${esc(f.ym||'')} · ${t('glPpl',f.rows.length)}${f.ex?` · ${esc(t('glExT'))}`:''} <button type="button" class="btn sm q dan" data-gl="rm" data-x="${esc(f.sid)}">${t('delT')}</button></li>`).join('')}</ul></details>`;
+ return h+`<div class="act"><button type="button" class="btn q dan" data-gl="clear">${t('glClear')}</button><span class="sp"></span><button type="button" class="btn" data-gl="csv">${t('glCsv')}</button><button type="button" class="btn pri" data-gl="close">${t('close')}</button></div></div>`}
+function renderGl(){const y=glD.querySelector('.dd')?.parentElement===glD?glD.scrollTop:0;glD.innerHTML=glHTML();glD.scrollTop=y}
+function openGl(){renderGl();if(!glD.open)glD.showModal()}
+async function glImport(files){let add=0,rep=0,bad=0,full=0;if(GL.files.some(f=>f.demo))GL.files=GL.files.filter(f=>!f.demo);
+ for(const f of files){let o=null;try{o=JSON.parse(await f.text())}catch(e){}if(o&&o.app==='generaciones'){full++;continue}const c=glClean(o);if(!c){bad++;continue}const i=GL.files.findIndex(x=>x.sid===c.sid);if(i>=0){GL.files[i]=c;rep++}else{GL.files.push(c);add++}}
+ glSave();renderGl();const m=[add?t('glAdd',add):'',rep?t('glRep',rep):'',bad?t('glBad',bad):'',full?t('glFull',full):''].filter(Boolean).join(' ');const el=glD.querySelector('#gl-msg');if(el)el.textContent=m}
+function glCsv(){const{rows,real}=glData(),G=[3,2,1,0],q=v=>`"${String(v).replace(/"/g,'""')}"`;const L=[[t('glH'),...G.map(GN)].map(q).join(';')];
+ for(const ind of IND)for(const sx of glSx?['f','m']:['']){L.push([t('glS_'+ind.s)+' · '+t('glI_'+ind.id)+(sx?' ('+t('glSx_'+sx)+')':''),...G.map(g=>{const c=real.length>=GLMIN?glCell(rows,ind,g,sx):null;return!c?'':c.p==null?'—':`${c.p}% (n=${c.n})`})].map(q).join(';'))}
+ L.push('',q(t('glN',real.length,rows.length)));return'﻿'+L.join('\r\n')}
+function glDemo(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=ws=>{let x=rnd()*ws.reduce((a,w)=>a+w[1],0);for(const[v,w]of ws){if((x-=w)<=0)return v}return ws[0][0]};
+ const BK={3:[['rur',78],['town',14],['city',8]],2:[['rur',49],['town',25],['city',26]],1:[['rur',18],['town',27],['city',55]],0:[['rur',5],['town',30],['city',65]]},MV={3:.32,2:.67,1:.41,0:.08},
+ SEC={3:[['agri',55],['ind',18],['serv',8],['home',17],['other',2]],2:[['agri',20],['ind',36],['serv',20],['home',22],['other',2]],1:[['agri',4],['ind',25],['serv',60],['home',8],['other',3]]},
+ EDU={3:[['none',22],['prim',70],['sec',5],['fp',1],['uni',2]],2:[['none',5],['prim',58],['sec',14],['fp',8],['uni',15]],1:[['prim',8],['sec',22],['fp',22],['uni',48]]},
+ REG={3:[['Bizkaia',30],['Gipuzkoa',12],['Araba',8],['Nafarroa',6],['Burgos',10],['Badajoz',8],['Cáceres',6],['Galizia',8],['Andaluzia',8],['Palentzia',4]],2:[['Bizkaia',40],['Gipuzkoa',10],['Araba',10],['Nafarroa',5],['Burgos',8],['Badajoz',7],['Cáceres',5],['Galizia',7],['Andaluzia',8]],1:[['Bizkaia',62],['Gipuzkoa',8],['Araba',8],['Nafarroa',3],['Burgos',3],['Bolivia',5],['Maroko',5],['Kolonbia',4],['Errumania',2]],0:[['Bizkaia',85],['Araba',5],['Gipuzkoa',4],['Bolivia',3],['Maroko',3]]},
+ DEC={3:[1910,1920,1930],2:[1940,1950,1960],1:[1970,1980],0:[2010]};
+ GL.files=[];for(let s=0;s<24;s++){const rows=[];for(const g of[0,1,2,3]){const n=g?2**g:1;for(let i=0;i<n;i++){if(g===3&&rnd()<.45)continue;const kn=g===3?.7:g===2?.85:1;
+  const bk=rnd()<kn?pick(BK[g]):'',reg=rnd()<kn?pick(REG[g]):'',mvk=rnd()<(g===3?.55:g===2?.75:.9),mv=mvk&&bk?rnd()<MV[g]:null;
+  const rk=mv?[g>=1&&rnd()<.75?'city':pick([['town',1],['city',1]])]:[],rr=mv&&reg?[rnd()<(g===2?.55:.4)?pick(REG[Math.max(0,g-1)]):reg]:[];
+  rows.push({g,sx:g?(i%2?'m':'f'):(rnd()<.5?'m':'f'),dec:pick(DEC[g].map(d=>[d,1])),bk,reg,mv,rk,rr,sec:g&&rnd()<kn?pick(SEC[g]):'',edu:g&&rnd()<kn*.9?pick(EDU[g]):''})}}
+  GL.files.push({sid:'demo'+s,act:'',ex:false,ym:'',rows,demo:true})}glSave();renderGl()}
+glD.addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;const k=b.dataset.gl;
+ if(k==='close')glD.close();else if(k==='demo')glDemo();
+ else if(k==='rm'){GL.files=GL.files.filter(f=>f.sid!==b.dataset.x);glSave();renderGl()}
+ else if(k==='clear')twice(b,()=>{GL={files:[]};glAct='';glSave();renderGl()});
+ else if(k==='csv')saveFile(t('glCsvF'),new Blob([glCsv()],{type:'text/csv;charset=utf-8'}))});
+glD.addEventListener('change',e=>{if(e.target.id==='gl-file'){glImport([...e.target.files]);e.target.value=''}else if(e.target.id==='gl-act'){glAct=e.target.value;renderGl()}else if(e.target.id==='gl-sx'){glSx=e.target.checked;renderGl()}});
+glD.addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Files')){e.preventDefault();glD.classList.add('drop')}});
+glD.addEventListener('dragleave',e=>{if(e.target===glD)glD.classList.remove('drop')});
+glD.addEventListener('drop',e=>{e.preventDefault();glD.classList.remove('drop');const fs=[...(e.dataTransfer?.files||[])];if(fs.length)glImport(fs)});
+$('#m-gl').addEventListener('click',()=>{toggleMenu(false);openGl()});
+$('#st-gl').addEventListener('click',()=>openGl());
+
 /* ---------- entrega ---------- */
 const prevD=$('#prevD');
 function openPrev(){flushNb();if(cur==='example'&&!P.seen?.prev){P.seen={...P.seen,prev:1};persist();renderTour()}buildPrev();prevD.showModal()}
@@ -2125,7 +2270,8 @@ function convertOld(o){if(!o||typeof o!=='object'||!o.people||typeof o.people!==
 const openD=$('#openD');
 function openOpen(){const own=rd(store(),KO);$('#op-warn').hidden=!(own&&validate(own)&&Object.keys(own.people).length>1);$('#op-err').hidden=true;$('#op-text').value='';$('#op-file').value='';openD.showModal()}
 function opErr(m){const e=$('#op-err');e.innerHTML=`<b>${esc(t('opErr'))}</b>${esc(m||t('opErrD'))}`;e.hidden=false;e.scrollIntoView({block:'nearest'})}
-function tryOpen(text){let o=null;try{o=JSON.parse(text)}catch(e){}if(o&&o.app==='aztarnak-activity'){const a=cleanAct(o);if(!a){opErr();return}openD.close();askAct(a);return}let p=o&&o.app==='generaciones'?(validate(o)?o:null):convertOld(o);
+function tryOpen(text){let o=null;try{o=JSON.parse(text)}catch(e){}if(o&&o.app==='aztarnak-gela'){opErr(t('gxNotCopy'));return}
+ if(o&&o.app==='aztarnak-activity'){const a=cleanAct(o);if(!a){opErr();return}openD.close();askAct(a);return}let p=o&&o.app==='generaciones'?(validate(o)?o:null):convertOld(o);
  if(!p){opErr();return}if(p.files){putFiles(p.files);delete p.files}p.kind='own';wr(store(),KO,p);openD.close();enter('own',p);toast(t('opened'))}
 $('#op-file').addEventListener('change',()=>{const f=$('#op-file').files[0];if(!f)return;f.text().then(s=>{$('#op-text').value=s.length>200000?'':s;$('#op-text').dataset.full=s;}).catch(()=>opErr())});
 $('#op-go').addEventListener('click',()=>{const s=$('#op-text').dataset.full||$('#op-text').value;delete $('#op-text').dataset.full;if(!s.trim()){opErr(t('opEmpty'));return}tryOpen(s)});
