@@ -1135,6 +1135,15 @@ tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo llegasteis a Vitoria-Gasteiz?',eu:'N
  {id:'t3',about:'p2',q:{es:'¿Por qué viniste a Vitoria-Gasteiz?',eu:'Zergatik etorri zinen Gasteizera?'},a:{es:'Vine en 2005. En Bolivia era muy difícil encontrar trabajo, y una prima mía ya vivía aquí. Los primeros años cuidé a personas mayores.',eu:'2005ean etorri nintzen. Bolivian oso zaila zen lana aurkitzea, eta lehengusina bat bazen jada hemen bizi. Lehen urteetan adinekoak zaindu nituen.'},from:'p2',when:'2026-11-03'},
  {id:'t4',about:'p7',q:{es:'¿Cómo era la vida de tu madre en Aranda?',eu:'Nolakoa zen zure amaren bizitza Arandan?'},a:'',from:'p4',when:''}],
 events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:'',use:[]},seen:{}};
+{const A2={es:'Álava',eu:'Araba'},MA={es:'Marruecos',eu:'Maroko'},c=(kind,reg)=>({kind,reg});
+ const PLX={'bilbao':c('city','Bizkaia'),'bilbo':c('city','Bizkaia'),'barakaldo':c('city','Bizkaia'),'badajoz':c('town','Badajoz'),'tánger, marruecos':c('city',MA),'tanger, maroko':c('city',MA),'tetuán, marruecos':c('city',MA),'tetuan, maroko':c('city',MA),
+  'vitoria-gasteiz':c('city',A2),'gasteiz':c('city',A2),'aranda de duero (burgos)':c('town','Burgos'),'cochabamba, bolivia':c('city','Bolivia'),'salvatierra-agurain':c('town',A2),'agurain':c('town',A2)};
+ const fill=(E,sx,res)=>{E.places=JSON.parse(JSON.stringify(PLX));for(const[id,sec,edu]of sx){const p=E.people[id];if(sec)p.sec=sec;if(edu)p.edu=edu}for(const[id,r]of res)E.people[id].res=r};
+ fill(EXAMPLE,[['p2','serv','uni'],['p3','serv','fp'],['p4','ind','prim'],['p5','ind','prim'],['p6','serv',''],['p7','agri',''],['p9','serv','uni'],['p10','serv','sec']],
+  [['p3',[{id:'r1',place:BIL,from:2003,to:null,why:''}]],['p4',[{id:'r2',place:'Barakaldo',from:null,to:null,why:{es:'Trabajo de costurera',eu:'Jostun lanera'}}]]]);
+ fill(EXAMPLE2,[['p2','serv','fp'],['p3','serv','sec'],['p4','serv','prim'],['p5','ind','prim'],['p6','ind','prim'],['p7','serv','prim'],['p8','agri','prim'],['p9','serv',''],['p10','serv','fp']],
+  [['p2',[{id:'r1',place:VG,from:2005,to:null,why:{es:'Buscar trabajo; ya vivía aquí una prima',eu:'Lan bila; lehengusina bat bizi zen jada hemen'}}]],['p4',[{id:'r2',place:VG,from:null,to:null,why:{es:'Su padre empezó en una fábrica',eu:'Aita lantegi batean hasi zen'}}]],
+   ['p5',[{id:'r3',place:VG,from:1970,to:null,why:{es:'Trabajo en una fábrica',eu:'Lantegi batean lan egitera'}}]],['p6',[{id:'r4',place:VG,from:null,to:null,why:{es:'Trabajo en una fábrica',eu:'Lantegi batean lan egitera'}}]],['p7',[{id:'r5',place:VG,from:null,to:null,why:''}]]]);}
 const EX2Q={'12':['¿Qué edad tenía Pilar cuando llegó a Vitoria-Gasteiz?','Zenbat urte zituen Pilarrek Gasteizera iritsi zenean?'],'34':['¿Qué relación pudo tener la llegada de la familia de Pilar con la industrialización de Vitoria-Gasteiz?','Zer lotura izan zezakeen Pilarren familia Gasteizera etortzeak hiriaren industrializazioarekin?'],'b':['Contrasta los dos testimonios sobre la llegada de Pilar con una fuente de la época. ¿Qué puedes concluir y qué queda por comprobar?','Alderatu Pilarren iritsierari buruzko bi testigantzak garai hartako iturri batekin. Zer ondoriozta dezakezu, eta zer dago egiaztatzeko?'],'pro':['Reconstruye la llegada de la familia de Pilar cruzando testimonios, registros y estadísticas. ¿Qué grado de certeza tiene cada dato?','Berreraiki Pilarren familiaren etorrera, testigantzak, erregistroak eta estatistikak gurutzatuz. Zenbateko ziurtasuna du datu bakoitzak?']};
 const THEMES=[
 {id:'mig',n:['Migraciones','Migrazioak'],q:['¿Por qué se fue alguien de tu familia de su lugar de origen, y cómo cambió su vida?','Zergatik joan zen zure familiako norbait bere jaioterritik, eta nola aldatu zen bere bizitza?'],
@@ -1511,14 +1520,14 @@ function dateIssues(id){const p=per(id),o=[];if(!p)return o;const by=p.born?.y&&
  return[...new Set(o)]}
 const yrOf=v=>{const m=String(v||'').match(/(1[5-9]\d\d|20\d\d)/);return m?+m[1]:null};
 const SECS=['agri','ind','serv','home','other'],EDUS=['none','prim','sec','fp','uni'],PKS=['rur','town','city'];
-const pkey=v=>String(v||'').trim().toLowerCase();
-const plInfo=v=>(P.places||{})[pkey(v)]||{};
+const pkey=v=>String(tx(v)||'').trim().toLowerCase();
+const plInfo=v=>{const i=(P?.places||{})[pkey(v)]||{};return i.reg&&typeof i.reg==='object'?{...i,reg:tx(i.reg)}:i};
 const plLab=v=>{const i=plInfo(v);return[i.reg,i.kind?t('pk_'+i.kind):''].filter(Boolean).join(' · ')};
 const setPl=(o,v,kind,reg)=>{const k=pkey(v);if(!k||(!kind&&!reg&&o.places?.[k]))return;o.places=o.places||{};const c=o.places[k]||{};if(kind!==undefined)c.kind=kind;if(reg!==undefined)c.reg=reg;if(!c.kind&&!c.reg)delete o.places[k];else o.places[k]=c};
 function plFields(pre,v){const i=plInfo(v);return`<div class="f2"><label class="f">${t('pkL')}<select id="${pre}-pk">${selOpts(PKS.map(k=>[k,t('pk_'+k)]),i.kind||'',`<option value="">${t('unkS')}</option>`)}</select></label><label class="f">${t('regL')}<input type="text" id="${pre}-reg" maxlength="60" value="${esc(i.reg||'')}" placeholder="${esc(t('regP'))}"></label></div>`}
 const resSorted=id=>(per(id).res||[]).slice().sort((a,b)=>(a.from||9999)-(b.from||9999));
 function resAt(id,y){const p=per(id),rs=resSorted(id).filter(r=>r.from);for(let i=rs.length-1;i>=0;i--){const r=rs[i],end=r.to||(rs[i+1]?rs[i+1].from:9999);if(y>=r.from&&y<=end)return{pl:tx(r.place),sure:true}}const b=p.born?.y;if(tx(p.place)&&b&&y>=b&&(!rs.length||y<rs[0].from))return{pl:tx(p.place),sure:false};return null}
-function resText(r,id){const dd=id&&per(id)?.died;return`${r.from||'?'}–${r.to||(dd?(dd.y||'?'):(r.from?t('resNow'):'?'))} · ${tx(r.place)||'—'}${plLab(r.place)?' ('+plLab(r.place)+')':''}`}
+function resText(r,id){const dd=id&&per(id)?.died;return`${r.from||'?'}–${r.to||(dd?(dd.y||'?'):t('resNow'))} · ${tx(r.place)||'—'}${plLab(r.place)?' ('+plLab(r.place)+')':''}`}
 function resForm(r){r=r||{};return`<form class="frm" id="rf" data-x="${esc(r.id||'')}"><label class="f">${t('resPl')}<input type="text" id="rf-place" list="placeList" autocomplete="off" value="${esc(tx(r.place))}"></label>${plFields('rf',r.place)}
  <div class="f2"><label class="f">${t('resFrom')}<input type="number" id="rf-from" min="1800" max="2100" inputmode="numeric" value="${r.from??''}"></label><label class="f">${t('resTo')}<input type="number" id="rf-to" min="1800" max="2100" inputmode="numeric" value="${r.to??''}" placeholder="${esc(t('resNow'))}"></label></div>
  <label class="f">${t('resWhy')}<input type="text" id="rf-why" maxlength="200" value="${esc(tx(r.why))}" placeholder="${esc(t('resWhyP'))}"></label>
@@ -2096,7 +2105,7 @@ $('#st-tch').addEventListener('click',()=>openTch());
 const GLK='aztarnak.gela',GLMIN=5,GLREG=3;
 const gxD=document.createElement('dialog'),glD=document.createElement('dialog');gxD.id='gxD';glD.id='glD';gxD.setAttribute('aria-labelledby','gx-h');glD.setAttribute('aria-labelledby','gl-h');document.body.append(gxD,glD);
 const regKey=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-function gxRows(){const o=[];for(const id of ORD){const r=R[id];if(!r||!/^u*$/.test(r.path))continue;const p=per(id),bi=plInfo(p.place),by=p.born?.y&&p.born.q!=='unknown'?p.born.y:null,bk=pkey(p.place);
+function gxRows(){const o=[];for(const id of ORD){const r=R[id];if(!r||!/^u*$/.test(r.path)||r.care||r.ca)continue;const p=per(id),bi=plInfo(p.place),by=p.born?.y&&p.born.q!=='unknown'?p.born.y:null,bk=pkey(p.place);
  const rs=(p.res||[]).filter(x=>String(tx(x.place)||'').trim());
  o.push({g:Math.min(3,r.path.length),sx:p.g==='f'||p.g==='m'?p.g:'',dec:by?Math.floor(by/10)*10:null,bk:bi.kind||'',reg:String(bi.reg||'').slice(0,40),
   mv:rs.length&&bk?rs.some(x=>pkey(x.place)!==bk):null,rk:[...new Set(rs.map(x=>plInfo(x.place).kind).filter(Boolean))],rr:[...new Set(rs.map(x=>String(plInfo(x.place).reg||'').slice(0,40)).filter(Boolean))],sec:p.sec||'',edu:p.edu||''})}
