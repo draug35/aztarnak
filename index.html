@@ -221,6 +221,20 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:13px;margin-right:4px}
 .rubs .n{font-size:15px}
 .thsrc{margin:0;padding-left:18px;display:grid;gap:8px}.thsrc .btn{margin-top:2px;padding-inline:0}
+.k-loc::before,.lgd .k-loc::before{background:#3f6f8e}
+.sc-loc .tc{border-color:#b9cddb;background:light-dark(#f3f7fa,#1b2228)}
+.sc-loc .tc b::before{background:#3f6f8e}
+.sct{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mut);text-transform:uppercase}
+.sc-loc .sct{color:light-dark(#2f5a76,#9cc3dd)}
+.ties{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.ties h5{margin:0;font-size:14px}.ties ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ties li{font-size:15px}.ties .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.ties .why{color:var(--mut);font-style:italic}
+.tty{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--sand)}
+.t-cause{background:var(--gsoft);color:var(--green)}.t-contra{background:var(--claybg);color:var(--clay)}
+.tladd .tc{border:1.5px dashed var(--edge);background:transparent}
+.warn{color:var(--clay);font-weight:600}
+.tyl{display:grid;gap:6px}.tyl .chk{align-items:flex-start}.tyl small{color:var(--mut)}
+#hxD{max-width:600px;width:calc(100% - 24px)}#hxD .err:empty{display:none}
 .hypb{border-left:4px solid var(--sand);padding-left:12px;display:grid;gap:8px}.hypb .hint{margin:0;font-style:italic}
 .actc{border:2px solid var(--green);border-radius:16px;padding:14px 16px;background:var(--gsoft);display:grid;gap:8px}.actc h2,.actc h3{margin:0}.actc .tagl,.actc .meta{margin:0}.actc .due{font-weight:700;color:var(--green);font-size:15px;margin-left:6px}.actc .actn{margin:0;white-space:pre-line}
 .reqs{list-style:none;margin:0;padding:0;display:grid;gap:6px}.reqs li{color:var(--clay);font-weight:600;display:flex;gap:8px;align-items:baseline}.reqs li.ok{color:var(--green)}.reqs li.info{color:var(--ink);font-weight:400}
@@ -464,9 +478,9 @@ dialog h2{font-size:22px}
   <div id="tl-prompt"></div>
   <details class="tlf" id="tl-fd" open><summary><span data-i="tlf-s">Filtros y leyenda</span> <small id="tl-fsum"></small></summary>
   <div class="tlctl"><div class="tlpp"><span class="tl-lab" id="tl-lab" data-i="tl-f">Mostrar</span><div class="pchips" id="tl-who" role="group" aria-labelledby="tl-lab"></div></div>
-   <label class="chk tlh"><input type="checkbox" id="tl-hist" checked><span data-i="tl-hist">Ver hechos históricos</span></label></div>
+   <div class="tlpp"><span class="tl-lab" id="tl-slab" data-i="tl-sc">Escalas</span><div class="pchips" id="tl-sc" role="group" aria-labelledby="tl-slab"></div></div></div>
   <div class="tlbar">
-   <ul class="lgd" aria-label="Tipos de dato" data-ia="a-kinds"><li class="k-mem" data-i="k-mem">Recuerdo</li><li class="k-est" data-i="k-est">Estimación</li><li class="k-hist" data-i="k-hist">Hecho histórico</li><li class="k-fam" data-i="k-fam">Dato de la ficha</li></ul></div>
+   <ul class="lgd" aria-label="Tipos de dato" data-ia="a-kinds"><li class="k-mem" data-i="k-mem">Recuerdo</li><li class="k-est" data-i="k-est">Estimación</li><li class="k-loc" data-i="k-loc">Historia local</li><li class="k-hist" data-i="k-hist">Historia general</li><li class="k-fam" data-i="k-fam">Dato de la ficha</li></ul></div>
   </details>
   <ol class="tl" id="tl"></ol>
  </div></section>
@@ -644,7 +658,7 @@ const HEU={
 'tour-k':'Ibilbidea','tour-go':'Joan hara','a-tourx':'Ezkutatu ibilbidea',
 'tl-hist':'Erakutsi gertaera historikoak','lg-p':'Ama edo aita','lg-c':'Zaintza','a-zout':'Urrundu','a-zfit':'Egokitu zuhaitza pantailara','a-zin':'Hurbildu','add':'Gehitu pertsona',
 'tl-h':'Kronologia','tl-p':'Familiako gertakariak eta gertaera historikoak denbora-lerro berean ikusiko dituzu. Bereizi zer gogoratzen duen elkarrizketatuak, zer kalkula dezakezun oroitzapen horretatik abiatuta eta zer dakigun beste iturri batzuei esker.',
-'tl-f':'Erakutsi','tlf-s':'Iragazkiak eta legenda','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Gertaera historikoa','k-fam':'Fitxako datua',
+'tl-f':'Erakutsi','tlf-s':'Iragazkiak eta legenda','a-kinds':'Datu motak','k-mem':'Oroitzapena','k-est':'Kalkulua','k-hist':'Historia orokorra','k-loc':'Tokiko historia','tl-sc':'Eskalak','k-fam':'Fitxako datua',
 'nb-h':'Ikerketa-koadernoa','nb-p':'Jaso hemen zer aurkitu duzun eta nola dakizun. Koadernoan aurrera egiteko, egiten duzun lanak du garrantzia, ez zenbat senide ezagutzen dituzun. Ikerketa amaitu dezakezu birraitona-amonei buruz ezer jakin gabe ere, baita senide guztiak herri berekoak badira ere.',
 'w-h':'Familiako hitzak','w-p':'Hemen dituzu zure zuhaitzean ageri diren ahaidetasun-hitz ezohikoenak, euskaraz eta gaztelaniaz. Ez ditugu sartu lehendik ezagutzen dituzun hitzak, hala nola ama, aita eta amona.','gl-h':'Hitz gehiago','gl-p':'Zure zuhaitzean agertu ez arren, merezi du ezagutzea.',
 'w-note':'<b>Ba al zenekien…?</b> Euskaraz, anai-arrebez hitz egitean, nork hitz egiten duen hartu behar da kontuan. Olatzek «Pablo nire neba da» esango du, eta Pablok, berriz, «Olatz nire arreba da». Bi neska ahizpak dira elkarren artean, eta bi mutil, anaiak.',
@@ -724,7 +738,7 @@ toNb:['Llevar al cuaderno','Eraman koadernora'],inNb:['En tu cuaderno','Zure koa
 bornEv:[(n,p)=>`Nace ${n}${p?` (${p})`:''}.`,(n,p)=>`${n} jaiotzen da${p?` (${p})`:''}.`],diedEv:[n=>`Muere ${n}.`,n=>`${n} hiltzen da.`],
 ageY:[(n,a)=>`${n}: ${a} ${a==1?'año':'años'}`,(n,a)=>`${n}: ${a} urte`],
 all:['Toda la familia','Familia osoa'],only:[n=>`Solo ${n}`,n=>`${n} bakarrik`],noDate:['Sin fecha','Datarik gabe'],
-histSrc:['Hecho histórico · referencia general','Gertaera historikoa · erreferentzia orokorra'],
+histSrc:['Dato de referencia incluido en la app','Aplikazioak dakarren erreferentziazko datua'],
 situarMud:['Situar la mudanza','Kokatu lekualdatzea'],goNb:['Ir al cuaderno','Joan koadernora'],goTl:['Ver en la cronología','Ikusi kronologian'],
 nbWho:['¿A quién investigas?','Nor ikertzen ari zara?'],nbQ:['Tu pregunta de investigación','Zure ikerketa-galdera'],nbQh:['Una pregunta que puedas responder con lo que averigües.','Idatzi ikerketan bildutako datuekin erantzun ahal izango duzun galdera bat.'],
 useQ:['Usar esta pregunta','Erabili galdera hau'],forLv:[n=>`Nivel: ${n}`,n=>`Maila: ${n}`],
@@ -779,6 +793,26 @@ prL:['Privacidad','Pribatutasuna'],pr1:['No he dejado datos que identifiquen a n
 plMarkW:['Amarillo','Horia'],plMark:['Lo marcado pueden ser lugares de tu árbol que has escrito tú. Decide si los dejas.','Markatutakoak zuk idatzitako zure zuhaitzeko tokiak izan daitezke. Erabaki uzten dituzun ala ez.'],sendRev:['Completa la revisión final para entregar.','Osatu azken berrikuspena entregatzeko.'],
 rbEv:['¿Qué parte de tu trabajo lo demuestra?','Zure laneko zein adibidek erakusten du hori?'],
 actTag:['Actividad del profesorado','Irakaslearen jarduera'],
+sc_fam:['Familia','Familia'],sc_loc:['Historia local','Tokiko historia'],sc_gen:['Historia general','Historia orokorra'],hxOwn:['añadido por ti','zuk gehitua'],
+hxP:['Tu familia vivió en un lugar concreto. Añade hechos de la historia de tu pueblo, barrio o ciudad, o de la historia general que falten, y relaciónalos con los momentos de la familia.','Zure familia toki jakin batean bizi izan zen. Gehitu zure herriko, auzoko edo hiriko historiako gertaerak, edo falta diren historia orokorrekoak, eta lotu familiaren uneekin.'],
+hxAdd:['Añadir un hecho histórico','Gehitu gertaera historiko bat'],hxH:['Añadir un hecho histórico','Gehitu gertaera historiko bat'],hxEditH:['Editar el hecho histórico','Editatu gertaera historikoa'],
+hxHelp:['Por ejemplo: se abre una fábrica, llega el tren, se construye un barrio, cierra una mina. Escribe solo lo que hayas comprobado en una fuente.','Adibidez: lantegi bat irekitzen da, trena iristen da, auzo bat eraikitzen da, meategi bat ixten da. Idatzi iturri batean egiaztatu duzuna bakarrik.'],
+hxSc:['Escala','Eskala'],hxWhat:['¿Qué pasó?','Zer gertatu zen?'],hxWhatP:['Por ejemplo: se abre la fábrica de Michelin','Adibidez: Michelin lantegia irekitzen da'],hxY:['Año','Urtea'],hxY2:['Hasta (opcional)','Noiz arte (aukerakoa)'],hxPl:['Lugar (opcional)','Tokia (aukerakoa)'],
+hxSrc:['Fuente','Iturria'],hxSrcH:['¿Dónde lo has comprobado? Las fuentes se añaden en el paso 2 del cuaderno.','Non egiaztatu duzu? Iturriak koadernoaren 2. urratsean gehitzen dira.'],hxSrcNone:['— Todavía sin fuente','— Oraindik iturririk gabe'],hxNoSrc:['Falta la fuente: ¿dónde lo has comprobado?','Iturria falta da: non egiaztatu duzu?'],
+hxErrW:['Escribe qué pasó.','Idatzi zer gertatu zen.'],hxErrY:['Escribe un año entre 1500 y 2100.','Idatzi 1500 eta 2100 arteko urte bat.'],hxAdded:['Hecho añadido a la cronología','Gertaera kronologiara gehitu da'],
+tiesH:['Relación con la historia','Historiarekin lotura'],tiesH2:['Relacionado con tu familia','Zure familiarekin lotuta'],tiesNone:['¿Qué estaba pasando a su alrededor? Relaciona este momento con un hecho local o general.','Zer gertatzen zen inguruan? Lotu une hau tokiko edo historia orokorreko gertaera batekin.'],
+tieAdd:['Relacionar con la historia','Lotu historiarekin'],tieH:['Relacionar con la historia','Lotu historiarekin'],tieTo:['Hecho histórico','Gertaera historikoa'],tieToH:['Los más cercanos en el tiempo salen primero. Si falta uno, añádelo desde la cronología.','Denboran hurbilenak agertzen dira lehenik. Bat falta bada, gehitu kronologiatik.'],
+tieTy:['¿Qué tipo de relación es?','Zer lotura mota da?'],
+ty_cause:['Lo explica','Azaltzen du'],tyh_cause:['El hecho ayuda a explicar por qué pasó.','Gertaerak azaltzen laguntzen du zergatik gertatu zen.'],
+ty_ctx:['Es el contexto','Testuingurua da'],tyh_ctx:['Describe las condiciones en que vivía la familia.','Familiak bizi zituen baldintzak deskribatzen ditu.'],
+ty_coin:['Solo coinciden','Garai berean, besterik ez'],tyh_coin:['Pasaron a la vez, pero no sabemos si tienen relación.','Aldi berean gertatu ziren, baina ez dakigu loturarik duten.'],
+ty_contra:['Va a contracorriente','Joeraren aurka'],tyh_contra:['La familia vivió algo distinto de lo que era habitual.','Familiak ohikoa ez zena bizi izan zuen.'],
+tieCause:['Que dos cosas pasen a la vez no demuestra que una cause la otra. ¿Qué dato del testimonio o de una fuente lo apoya?','Bi gauza aldi berean gertatzeak ez du frogatzen batak bestea eragin zuenik. Testigantzako edo iturri bateko zer datuk babesten du?'],
+tieWhy:['¿Por qué los relacionas?','Zergatik lotzen dituzu?'],tieWhyH:['Escribe qué dato te hace pensarlo.','Idatzi zer datuk pentsarazten dizun hori.'],
+tieErrT:['Elige el tipo de relación.','Aukeratu lotura mota.'],tieErrW:['Explica por qué los relacionas.','Azaldu zergatik lotzen dituzun.'],tieAdded:['Relación guardada','Lotura gordeta'],tieRef:['Relación familia-historia','Familia-historia lotura'],
+nbTiesH:['Tu familia en la historia','Zure familia historian'],nbTies0:['Todavía no has relacionado ningún momento de la familia con la historia local o general. Hazlo en la cronología.','Oraindik ez duzu familiaren unerik lotu tokiko edo historia orokorrarekin. Egin kronologian.'],
+nbTiesN:[n=>`Has relacionado ${n} ${n===1?'vez':'veces'} la familia con la historia. Puedes llevar cada relación al cuaderno como descubrimiento.`,n=>`${n===1?'Lotura bat egin duzu':n+' lotura egin dituzu'} familiaren eta historiaren artean. Lotura bakoitza koadernora eraman dezakezu aurkikuntza gisa.`],nbTiesGo:['Ir a la cronología','Joan kronologiara'],
+pvTies:['La familia y la historia','Familia eta historia'],rqL:[(n,m)=>`Relaciones entre familia e historia: ${n} de ${m}`,(n,m)=>`Familiaren eta historiaren arteko loturak: ${n} / ${m}`],tcMinL:['Relaciones con la historia','Historiarekin loturak'],
 thL:['Tema','Gaia'],thH:['Elige un tema para recibir preguntas de entrevista y pistas de dónde buscar.','Aukeratu gai bat, elkarrizketa-galderak eta non bilatu jakiteko pistak jasotzeko.'],thFree:['— Tema libre','— Gai librea'],
 thWhere:[n=>`Dónde buscar · ${n}`,n=>`Non bilatu · ${n}`],thWhereH:['Son pistas, no datos: al añadir la fuente, escribe tú lo que has encontrado.','Pistak dira, ez datuak: iturria gehitzean, idatzi zuk zer aurkitu duzun.'],thUse:['Añadir como fuente','Gehitu iturri gisa'],
 thDetP:['¿Qué has encontrado en esta fuente? Escribe el dato y dónde lo viste.','Zer aurkitu duzu iturri honetan? Idatzi datua eta non ikusi zenuen.'],tcTopic:['Tema de la lista','Zerrendako gaia'],tcTopicH:['Opcional. Da al alumnado la pregunta, las preguntas de entrevista y las pistas de ese tema.','Aukerakoa. Gai horren galdera, elkarrizketa-galderak eta pistak ematen dizkie ikasleei.'],
@@ -918,6 +952,13 @@ EV.push(
 [2000,2008,'Llegan a España muchas personas de otros países (América Latina, Marruecos, Rumanía…).','Beste herrialde batzuetako jende asko iristen da Espainiara (Latinoamerika, Maroko, Errumania…).'],
 [2005,0,'Se aprueba el matrimonio entre personas del mismo sexo.','Sexu bereko pertsonen arteko ezkontza onartzen da.']);
 EV.sort((a,b)=>a[0]-b[0]||(a[1]?1:0)-(b[1]?1:0));
+const LOCRE=/Gernika|Euskal|euskaldun|Bizkai|Bilbo|Arab|Gipuzko|Nafarro|karlist|foru|Gasteiz|Donosti|Ekonomia Itun/;
+const gid=e=>'g:'+e[0]+'-'+e[3].replace(/[^\p{L}]/gu,'').slice(0,14);
+const TIES=['cause','ctx','coin','contra'];
+function facts(){const o=EV.map(e=>({id:gid(e),y:e[0],y2:e[1],sc:LOCRE.test(e[3])?'loc':'gen',txt:lang==='es'?e[2]:e[3],own:false}));
+ for(const h of P.hx||[])o.push({id:'hx:'+h.id,y:h.y,y2:h.y2||0,sc:h.sc,txt:tx(h.what)+(tx(h.place)?` (${tx(h.place)})`:''),own:true,h});return o}
+const factOf=id=>facts().find(f=>f.id===id);
+const fYears=f=>f.y2?`${f.y}–${f.y2}`:String(f.y);
 
 /* parentesco */
 const WD={es:{self:['Yo','Yo','Yo'],parent:['Madre','Padre','Madre o padre'],carer:['Referente de cuidado','Referente de cuidado','Referente de cuidado'],grand:['Abuela','Abuelo','Abuela o abuelo'],great:['Bisabuela','Bisabuelo','Bisabuela o bisabuelo'],anc:['Antepasada','Antepasado','Antepasado'],sib:['Hermana','Hermano','Hermana o hermano'],uncle:['Tía','Tío','Tía o tío'],guncle:['Tía abuela','Tío abuelo','Tía o tío abuelo'],cousin:['Prima','Primo','Prima o primo'],nephew:['Sobrina','Sobrino','Sobrina o sobrino'],child:['Hija','Hijo','Hija o hijo'],gchild:['Nieta','Nieto','Nieta o nieto'],partner:['Pareja','Pareja','Pareja'],expartner:['Expareja','Expareja','Expareja'],other:['Familiar','Familiar','Familiar']},
@@ -1400,7 +1441,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)
  else if(a==='situar')openEv(id,x);
  else if(a==='addev')openEv(id,P.tests.find(y=>y.about===id&&answered(y))?.id||'');
  else if(a==='editev')openEv(id,null,x);
- else if(a==='delev')twice(b,()=>change(()=>{P.events=P.events.filter(y=>y.id!==x);P.nb.finds.forEach(f=>{if(f.ref==='ev:'+x)f.ref=''})}));
+ else if(a==='delev')twice(b,()=>change(()=>{P.events=P.events.filter(y=>y.id!==x);const gone=(P.ties||[]).filter(y=>y.ev===x).map(y=>'tie:'+y.id);P.ties=(P.ties||[]).filter(y=>y.ev!==x);P.nb.finds.forEach(f=>{if(f.ref==='ev:'+x||gone.includes(f.ref))f.ref=''})}));
  else if(a==='gotl'){tlWho=id;setView('time')}
  else if(a==='dellink'){const lost=connectedWithout(k=>{k.links=k.links.filter(l=>l.id!==x)});if(lost.length){toast(t('linkBlock'));return}change(()=>{P.links=P.links.filter(l=>l.id!==x)})}
  else if(a==='addlink')openAdd(id,'parent','old');
@@ -1469,43 +1510,53 @@ function renderTime(){
  $('#tl-prompt').innerHTML=promptHTML('tl');
  let ws=tlWho==='all'?[]:[].concat(tlWho).filter(i=>per(i)&&ORD.includes(i));tlWho=ws.length?ws:'all';
  $('#tl-who').innerHTML=`<button type="button" data-tlw="all" aria-pressed="${!ws.length}">${esc(t('all'))}</button>`+ORD.map(i=>`<button type="button" data-tlw="${esc(i)}" aria-pressed="${ws.includes(i)}">${esc(nm(i))}</button>`).join('');
- $('#tl-hist').checked=A.tlHist!==false;
- $('#tl-fsum').textContent=(ws.length?ws.map(nm).join(', '):t('tlAll'))+(A.tlHist===false?' · '+t('tlHistOff'):'');
+ const SC=Object.assign({fam:true,loc:A.tlHist!==false,gen:A.tlHist!==false},A.tlSc||{});
+ $('#tl-sc').innerHTML=['fam','loc','gen'].map(k=>`<button type="button" data-tls="${k}" aria-pressed="${!!SC[k]}">${esc(t('sc_'+k))}</button>`).join('');
+ $('#tl-fsum').textContent=(ws.length?ws.map(nm).join(', '):t('tlAll'))+' · '+['fam','loc','gen'].filter(k=>SC[k]).map(k=>t('sc_'+k)).join(', ');
  const who=ws.length?new Set(ws):null,ppl=who?ws:ORD,it=[],now=new Date().getFullYear();
- for(const id of ppl){const p=per(id);if(p.born?.y)it.push({y:p.born.y,k:'fam',o:0,txt:t('bornEv',nm(id),tx(p.place)),q:p.born.q});if(p.died?.y)it.push({y:p.died.y,k:'fam',o:0,txt:t('diedEv',nm(id))})}
- for(const ev of P.events){if(who&&!who.has(ev.who))continue;const e=est(ev);it.push({y:e.y,k:'life',o:1,ev,e})}
+ if(SC.fam)for(const id of ppl){const p=per(id);if(p.born?.y)it.push({y:p.born.y,k:'fam',o:0,txt:t('bornEv',nm(id),tx(p.place)),q:p.born.q});if(p.died?.y)it.push({y:p.died.y,k:'fam',o:0,txt:t('diedEv',nm(id))})}
+ if(SC.fam)for(const ev of P.events){if(who&&!who.has(ev.who))continue;const e=est(ev);it.push({y:e.y,k:'life',o:1,ev,e})}
  let lo=-1e9,hi=1e9;if(who){const bs=ws.map(i=>per(i).born?.y).filter(Boolean);if(bs.length){lo=Math.min(...bs);hi=Math.max(...ws.map(i=>per(i).died?.y||now))}}
- if(A.tlHist!==false)for(const[y,y2,es,eu]of EV){if((y2||y)<lo||y>hi)continue;it.push({y,y2,k:'hist',o:2,txt:lang==='es'?es:eu})}
+ for(const f of facts()){if(!SC[f.sc])continue;if(!f.own&&((f.y2||f.y)<lo||f.y>hi))continue;it.push({y:f.y,y2:f.y2,k:'hist',o:f.sc==='loc'?2:3,txt:f.txt,f})}
  const dated=it.filter(a=>a.y!=null).sort((a,b)=>a.y-b.y||a.o-b.o),und=it.filter(a=>a.y==null);
  const ages=y=>ppl.map(id=>{const b=per(id).born,d=per(id).died;if(!b?.y||b.y>y||(d?.y&&d.y<y))return'';const a=y-b.y;return b.q==='approx'?`${nm(id)}: ≈${a}`:t('ageY',nm(id),a)}).filter(Boolean).join(' · ');
- const inNb=id=>P.nb.finds.some(f=>f.ref==='ev:'+id);
+ const inNb=id=>P.nb.finds.some(f=>f.ref==='ev:'+id),TS=P.ties||[];
+ const tieLi=(x,side)=>{const ev=P.events.find(y=>y.id===x.ev),f=factOf(x.to);if(!ev||!f)return'';const inN=P.nb.finds.some(g=>g.ref==='tie:'+x.id);
+  return`<li><span class="tty t-${x.ty}">${esc(t('ty_'+x.ty))}</span> ${side==='ev'?`<b>${esc(fYears(f))}</b> · ${esc(f.txt)}`:`<b>${esc(nm(ev.who))}</b>: ${esc(tx(ev.what))}`}${tx(x.why)?`<br><span class="why">«${esc(tx(x.why))}»</span>`:''}${side==='ev'?`<span class="row">${inN?`<button class="btn sm" data-act="go-nb">✓ ${t('inNb')}</button>`:`<button class="btn sm" data-act="tie-nb" data-x="${esc(x.id)}">${t('toNb')}</button>`}<button class="btn sm q" data-act="tie-edit" data-x="${esc(x.id)}">${t('edit')}</button></span>`:''}</li>`};
  const row=a=>{if(a.k==='life'){const ev=a.ev,e=a.e,s=P.tests.find(x=>x.id===ev.src),miss=evMissing(ev);
    return`<li class="k-life" data-ev="${esc(ev.id)}"><div class="ty">${esc(e.y==null?'?':e.how==='year'?e.y:'≈'+e.y)}${e.y!=null&&e.how!=='year'?`<small>${esc(t('estRange',e.a,e.b))}</small>`:''}</div><div class="tc"><h4>${esc(nm(ev.who))}: ${esc(tx(ev.what))}${simE(ev)?simH():''}</h4><dl class="lay">
    <div class="m"><dt>${t('memL')}</dt><dd>«${esc(memText(ev))}»${s?` <span class="hint">— ${esc(t('st_test'))}: ${esc(fromName(s.from)||'—')}${s.when?', '+esc(fmtDate(s.when)):''}</span>`:''}</dd></div>
    <div class="e"><dt>${t('estL')}</dt><dd>${esc(estShort(e))}</dd></div><div><dt></dt><dd class="hint">${esc(estText(e))}</dd></div>
    <div class="m"><dt>${t('plL')}</dt><dd>${tx(ev.place)?`«${esc(tx(ev.place))}»`:'—'}${ev.pu?` <span class="hint">· ${t('plUnk')}</span>`:''}</dd></div>
    ${miss.length?`<div class="x"><dt>${t('missL')}</dt><dd>${esc(miss.join(' · '))}</dd></div>`:''}</dl>
-   <div class="row">${inNb(ev.id)?`<button class="btn sm" data-act="go-nb">✓ ${t('inNb')}</button>`:`<button class="btn sm pri" data-act="tonb" data-x="${esc(ev.id)}">${t('toNb')}</button>`}<button class="btn sm q" data-act="tl-edit" data-x="${esc(ev.id)}">${t('edit')}</button></div></div></li>`}
-  if(a.k==='hist'){const ag=ages(a.y);return`<li class="k-hist"><div class="ty">${a.y2?`${a.y}<small>–${a.y2}</small>`:a.y}</div><div class="tc"><p><b>${esc(a.txt)}</b></p>${ag?`<p class="ages">${esc(ag)}</p>`:''}<p class="hint">${t('histSrc')}</p></div></li>`}
+   ${(()=>{const my=TS.filter(x=>x.ev===ev.id);return`<div class="ties"><h5>${t('tiesH')}</h5>${my.length?`<ul>${my.map(x=>tieLi(x,'ev')).join('')}</ul>`:`<p class="hint">${t('tiesNone')}</p>`}<button class="btn sm" data-act="tie-add" data-x="${esc(ev.id)}">${t('tieAdd')}</button></div>`})()}<div class="row">${inNb(ev.id)?`<button class="btn sm" data-act="go-nb">✓ ${t('inNb')}</button>`:`<button class="btn sm pri" data-act="tonb" data-x="${esc(ev.id)}">${t('toNb')}</button>`}<button class="btn sm q" data-act="tl-edit" data-x="${esc(ev.id)}">${t('edit')}</button></div></div></li>`}
+  if(a.k==='hist'){const ag=ages(a.y),f=a.f,my=TS.filter(x=>x.to===f.id),sr=f.own&&P.sources.find(y=>y.id===f.h.src);return`<li class="k-hist sc-${f.sc}"><div class="ty">${a.y2?`${a.y}<small>–${a.y2}</small>`:a.y}</div><div class="tc"><p class="sct">${esc(t('sc_'+f.sc))}${f.own?' · '+esc(t('hxOwn')):''}</p><p><b>${esc(a.txt)}</b></p>${ag?`<p class="ages">${esc(ag)}</p>`:''}${f.own?(sr?`<p class="hint">${t('st_'+sr.type)}: ${esc(tx(sr.title))}</p>`:`<p class="hint warn">${t('hxNoSrc')}</p>`):`<p class="hint">${t('histSrc')}</p>`}${my.length?`<div class="ties"><h5>${t('tiesH2')}</h5><ul>${my.map(x=>tieLi(x,'f')).join('')}</ul></div>`:''}${f.own?`<div class="row"><button class="btn sm q" data-act="hx-edit" data-x="${esc(f.h.id)}">${t('edit')}</button></div>`:''}</div></li>`}
   return`<li class="k-fam"><div class="ty">${a.q==='approx'?'≈':''}${a.y}</div><div class="tc"><p>${esc(a.txt)}</p></div></li>`};
- $('#tl').innerHTML=dated.map(row).join('')+(und.length?`<li class="k-fam"><div class="ty">?</div><div class="tc"><p><b>${t('noDate')}</b></p></div></li>`+und.map(row).join(''):'');
+ $('#tl').innerHTML=`<li class="tladd"><div></div><div class="tc"><p class="hint">${t('hxP')}</p><div class="row"><button class="btn sm" data-act="hx-add">${t('hxAdd')}</button></div></div></li>`+dated.map(row).join('')+(und.length?`<li class="k-fam"><div class="ty">?</div><div class="tc"><p><b>${t('noDate')}</b></p></div></li>`+und.map(row).join(''):'');
 }
 $('#tl-who').addEventListener('click',e=>{const b=e.target.closest('[data-tlw]');if(!b)return;const v=b.dataset.tlw;
  if(v==='all')tlWho='all';else{const ws=tlWho==='all'?[]:[].concat(tlWho);tlWho=ws.includes(v)?ws.filter(x=>x!==v):[...ws,v];if(!tlWho.length)tlWho='all'}
  renderTime();$(`#tl-who [data-tlw="${CSS.escape(v)}"]`)?.focus()});
-$('#tl-hist').addEventListener('change',e=>{A.tlHist=e.target.checked;savePrefs();renderTime()});
+$('#tl-sc').addEventListener('click',e=>{const b=e.target.closest('[data-tls]');if(!b)return;const k=b.dataset.tls,SC=Object.assign({fam:true,loc:A.tlHist!==false,gen:A.tlHist!==false},A.tlSc||{});SC[k]=!SC[k];if(!SC.fam&&!SC.loc&&!SC.gen)SC[k]=true;A.tlSc=SC;savePrefs();renderTime();$(`#tl-sc [data-tls="${k}"]`)?.focus()});
 $('#v-time').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='tl-situar'){const x=P.tests.find(x=>x.about==='p4');openEv('p4',x?.id||'')}
  else if(a==='go-nb')setView('nb');
+ else if(a==='hx-add')openHx();
+ else if(a==='hx-edit')openHx(b.dataset.x);
+ else if(a==='tie-add')openTie(b.dataset.x);
+ else if(a==='tie-edit'){const x=(P.ties||[]).find(y=>y.id===b.dataset.x);if(x)openTie(x.ev,x.id)}
+ else if(a==='tie-nb'){const fid=uid('f'),x=(P.ties||[]).find(y=>y.id===b.dataset.x);if(!x)return;change(()=>{P.nb.finds.push({id:fid,kind:'inf',text:'',ref:'tie:'+x.id});const ev=P.events.find(y=>y.id===x.ev);if(!P.nb.who&&ev)P.nb.who=ev.who},true);findEdit=fid;setView('nb');setTimeout(()=>{const f=$('#ff');f?.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});f?.querySelector('textarea,input')?.focus({preventScroll:true})},60)}
  else if(a==='tl-edit'){const ev=P.events.find(x=>x.id===b.dataset.x);if(ev)openEv(ev.who,null,ev.id)}
  else if(a==='tonb'){const fid=uid('f'),ev=P.events.find(x=>x.id===b.dataset.x);change(()=>{P.nb.finds.push({id:fid,kind:'',text:'',ref:'ev:'+b.dataset.x});if(!P.nb.who&&ev)P.nb.who=ev.who},true);findEdit=fid;setView('nb');setTimeout(()=>{const f=$('#ff');f?.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});f?.querySelector('input')?.focus({preventScroll:true})},60)}});
 
 /* ---------- cuaderno ---------- */
 function refList(){const o=[];for(const ev of P.events)o.push(['ev:'+ev.id,`${estShort(est(ev))} · ${nm(ev.who)}: ${tx(ev.what)}`]);
- for(const x of P.tests)o.push(['ts:'+x.id,`${t('st_test')}: ${tx(x.q)}`]);for(const s of P.sources)o.push(['sr:'+s.id,`${t('st_'+s.type)}: ${tx(s.title)}`]);return o}
+ for(const x of P.tests)o.push(['ts:'+x.id,`${t('st_test')}: ${tx(x.q)}`]);for(const s of P.sources)o.push(['sr:'+s.id,`${t('st_'+s.type)}: ${tx(s.title)}`]);
+ for(const x of P.ties||[]){const ev=P.events.find(y=>y.id===x.ev),f=factOf(x.to);if(ev&&f)o.push(['tie:'+x.id,`${t('tieRef')}: ${nm(ev.who)}: ${tx(ev.what)} ↔ ${fYears(f)} ${f.txt.slice(0,60)}`])}return o}
 function refCard(ref){if(!ref)return'';const[k,id]=ref.split(':');
  if(k==='ev'){const ev=P.events.find(x=>x.id===id);if(!ev)return'';const e=est(ev);return`<div class="ref"><span class="rk">${t('v-time')}</span><br><b>${esc(estShort(e))} · ${esc(nm(ev.who))}: ${esc(tx(ev.what))}</b><br>${t('memL')}: «${esc(memText(ev))}» · ${t('estL')}: ${esc(estShort(e))}${tx(ev.place)?` · ${t('plL')}: «${esc(tx(ev.place))}»`:''}</div>`}
  if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'';return`<div class="ref"><span class="rk">${t('st_test')}</span><br><b>${esc(tx(x.q))}</b>${answered(x)?`<br>«${esc(tx(x.a))}» — ${esc(fromName(x.from))}`:`<br>${t('pending')}`}</div>`}
+ if(k==='tie'){const x=(P.ties||[]).find(y=>y.id===id),ev=x&&P.events.find(y=>y.id===x.ev),f=x&&factOf(x.to);if(!ev||!f)return'';return`<div class="ref"><span class="rk">${t('tieRef')} · ${esc(t('ty_'+x.ty))}</span><br><b>${esc(estShort(est(ev)))} · ${esc(nm(ev.who))}: ${esc(tx(ev.what))}</b><br>↔ ${esc(fYears(f))} · ${esc(t('sc_'+f.sc))}: ${esc(f.txt)}${tx(x.why)?`<br>«${esc(tx(x.why))}»`:''}</div>`}
  const s=P.sources.find(y=>y.id===id);if(!s)return'';return`<div class="ref"><span class="rk">${t('st_'+s.type)}</span><br><b>${esc(tx(s.title))}</b>${tx(s.detail)?`<br>${esc(tx(s.detail))}`:''}</div>`}
 function renderNb(){flushNb();const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progOf(P);
  const ok=[!!tx(n.q).trim(),srcOk(P),n.finds.some(f=>tx(f.text).trim()&&f.kind),!!(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())];
@@ -1528,6 +1579,7 @@ function renderNb(){flushNb();const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progO
  h+=srcForm?`<form class="frm" id="sf"><label class="f">${t('srcType')}<select id="sf-type">${selOpts(['doc','stat','ctx','oth'].map(k=>[k,t('st_'+k)]),'doc')}</select></label><label class="f">${t('srcTitle')}<input type="text" id="sf-title" placeholder="${esc(t('srcTitleP'))}"></label><label class="f">${t('srcDet')}<textarea id="sf-det"></textarea></label><div class="act"><button type="button" class="btn" data-act="cancelsrc">${t('cancel')}</button><button class="btn pri" type="submit">${t('srcAdd')}</button></div></form>`:`<div><button class="btn sm" data-act="addsrc">${t('srcAdd')}</button></div>`;
  h+=cmpHTML();
  h+=`</section><section class="nbs${ok[2]?' ok':''}" id="nbs3"><h2><span class="n">3</span>${t('s3')}</h2><p class="hint">${esc(L2(lv.hFind))}</p>`;
+ {const nt=(P.ties||[]).length;h+=`<div class="sug" id="nb-ties"><span class="t">${t('nbTiesH')}</span><p>${esc(nt?t('nbTiesN',nt):t('nbTies0'))}</p><div><button class="btn sm" data-act="go-time">${t('nbTiesGo')}</button></div></div>`}
  if(!n.finds.length&&!findEdit)h+=`<p class="hint">${t('findNone')}</p>`;
  for(const f of n.finds){if(findEdit===f.id){h+=findForm(f);continue}
   h+=`<div class="it">${f.kind?`<span class="kind ${f.kind}" style="justify-self:start">${t('k_'+f.kind)}</span>`:''}<p>${esc(tx(f.text))||`<span class="pendl">${t('needText')}</span>`}</p>${refCard(f.ref)}${f.ref2?refCard(f.ref2):''}${f.cert||tx(f.chk)?`<p class="meta">${f.cert?`${t('certL2')}: <b>${t('c_'+f.cert)}</b>`:''}${f.cert&&tx(f.chk)?' · ':''}${tx(f.chk)?`${t('chkL2')}: ${esc(tx(f.chk))}`:''}</p>`:''}<div class="row"><button class="btn sm" data-act="editf" data-x="${esc(f.id)}">${t('edit')}</button><button class="btn sm q dan" data-act="delf" data-x="${esc(f.id)}">${t('delT')}</button></div></div>`}
@@ -1638,6 +1690,7 @@ nbEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)r
  else if(a==='ficha'){setView('tree');openPanel(x)}
  else if(a==='usesrc'){change(()=>{P.nb.use=[...(P.nb.use||[]).filter(r=>r!=='ts:'+x),'ts:'+x]});setTimeout(()=>$(`[data-act="unusesrc"][data-x="${CSS.escape(x)}"]`)?.focus(),30)}
  else if(a==='unusesrc'){change(()=>{P.nb.use=(P.nb.use||[]).filter(r=>r!=='ts:'+x)});setTimeout(()=>$(`[data-act="usesrc"][data-x="${CSS.escape(x)}"]`)?.focus(),30)}
+ else if(a==='go-time'){setView('time')}
  else if(a==='addsrc'){srcForm=true;renderNb();$('#sf-type').focus()}
  else if(a==='thsrc'){const s_=thOf()?.src[+x];srcForm=true;renderNb();if(s_){$('#sf-type').value=s_.ty;$('#sf-title').value=L2(s_.t);const d=$('#sf-det');d.placeholder=t('thDetP');d.focus();d.scrollIntoView({block:'center'})}}
  else if(a==='cancelsrc'){srcForm=false;renderNb()}
@@ -1656,13 +1709,14 @@ const BASE=/^https?:$/.test(location.protocol)&&isTop?location.href.split('#')[0
 const b64e=x=>{let r='';for(const c of new TextEncoder().encode(x))r+=String.fromCharCode(c);return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=x=>{const r=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0)))};
 function cleanAct(o){if(!o||typeof o!=='object'||o.app!=='aztarnak-activity')return null;const S=(v,n)=>String(v??'').trim().slice(0,n),N=(v,a,b,d)=>{v=parseInt(v);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
- return{app:'aztarnak-activity',v:1,title:S(o.title,80),theme:S(o.theme,80),level:LV[o.level]?o.level:'34',q:S(o.q,300),note:S(o.note,600),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',minT:N(o.minT,0,5,1),minS:N(o.minS,0,5,0),minF:N(o.minF,1,6,1),cmp:!!o.cmp,rub:!!o.rub,fic:o.fic!==false,hyp:!!o.hyp,topic:THEMES.some(x=>x.id===o.topic)?o.topic:'',priv:o.priv==='school'?'school':'any'}}
+ return{app:'aztarnak-activity',v:1,title:S(o.title,80),theme:S(o.theme,80),level:LV[o.level]?o.level:'34',q:S(o.q,300),note:S(o.note,600),due:/^\d{4}-\d{2}-\d{2}$/.test(o.due||'')?o.due:'',minT:N(o.minT,0,5,1),minS:N(o.minS,0,5,0),minF:N(o.minF,1,6,1),minL:N(o.minL,0,5,0),cmp:!!o.cmp,rub:!!o.rub,fic:o.fic!==false,hyp:!!o.hyp,topic:THEMES.some(x=>x.id===o.topic)?o.topic:'',priv:o.priv==='school'?'school':'any'}}
 function actReqs(){const a=A.act;if(!a||!P)return[];const n=P.nb,r=[],SR=Array.isArray(n.use)?selRefs(P):null;
  const nT=P.tests.filter(x=>answered(x)&&(!SR||SR.has('ts:'+x.id))).length,nS=P.sources.length,nF=n.finds.filter(f=>tx(f.text).trim()&&f.kind).length;
  if(!a.fic&&cur!=='own')r.push({l:t('rqOwn'),ok:false,go:''});
  if(a.minT)r.push({l:t('rqT',nT,a.minT),ok:nT>=a.minT,go:'nbs2'});
  if(a.minS)r.push({l:t('rqS',nS,a.minS),ok:nS>=a.minS,go:'nbs2'});
  r.push({l:t('rqF',nF,a.minF),ok:nF>=a.minF,go:'nbs3'});
+ if(a.minL){const nL=(P.ties||[]).filter(x=>x.ty&&(x.ty==='coin'||tx(x.why).trim())).length;r.push({l:t('rqL',nL,a.minL),ok:nL>=a.minL,go:'nb-ties'})}
  if(a.cmp)r.push({l:t('rqC'),ok:cmpDone(P),go:'nb-cmp'});
  if(a.hyp){const h1=!!tx(n.hyp).trim(),h2=!!tx(n.hyp2).trim();r.push({l:t('rqH'),ok:h1&&h2,go:h1?'nb-hyp2':'nb-hyp'})}
  if(a.rub){const nr=RUB.filter(x=>(n.rub||{})[x.k]).length;r.push({l:t('rqR',nr,RUB.length),ok:nr===RUB.length,go:'nbs5'})}
@@ -1678,15 +1732,49 @@ function openTch(){const a=A.act||{level:A.level,minT:2,minS:1,minF:3,cmp:true,r
  <label class="f">${t('tcTopic')}<small>${t('tcTopicH')}</small><select id="tc-topic">${selOpts(THEMES.map(x=>[x.id,L2(x.n)]),a.topic||'',`<option value="">${t('thFree')}</option>`)}</select></label>
  <label class="f">${t('tcLevel')}<select id="tc-level">${selOpts(['12','34','b','pro'].map(l=>[l,L2(LV[l].n)]),a.level)}</select></label>
  <label class="f">${t('tcQ')}<small>${t('tcQh')}</small><textarea id="tc-q" maxlength="300">${esc(a.q||'')}</textarea></label>
- <div class="tcn">${nf('tc-minT',a.minT,0,5,t('tcMinT'))}${nf('tc-minS',a.minS,0,5,t('tcMinS'))}${nf('tc-minF',a.minF,1,6,t('tcMinF'))}</div>
+ <div class="tcn">${nf('tc-minT',a.minT,0,5,t('tcMinT'))}${nf('tc-minS',a.minS,0,5,t('tcMinS'))}${nf('tc-minF',a.minF,1,6,t('tcMinF'))}${nf('tc-minL',a.minL||0,0,5,t('tcMinL'))}</div>
  <fieldset class="tcb"><legend>${t('tcReq')}</legend>${cb('tc-cmp',a.cmp,t('tcCmp'))}${cb('tc-rub',a.rub,t('tcRub'))}${cb('tc-hyp',a.hyp,t('tcHyp'))}${cb('tc-fic',a.fic,t('tcFic'))}${cb('tc-priv',a.priv==='school',t('tcPriv'))}</fieldset>
  <label class="f">${t('tcDue')}<input type="date" id="tc-due" value="${esc(a.due||'')}"></label>
  <label class="f">${t('tcNote')}<small>${t('tcNoteH')}</small><textarea id="tc-note" maxlength="600">${esc(a.note||'')}</textarea></label>
  <div id="tc-out" hidden><label class="f">${t('tcLink')}<input type="text" id="tc-link" readonly></label><p class="hint">${t('tcLinkH')}</p></div>
  <div class="act"><button type="button" class="btn" data-tc="close">${t('close')}</button><span class="sp"></span><button type="button" class="btn" data-tc="try">${t('tcTry')}</button><button type="button" class="btn" data-tc="dl">${t('tcDl')}</button><button type="button" class="btn pri" data-tc="link">${t('tcCopy')}</button></div></form>`;
  tchD.showModal();setTimeout(()=>$('#tc-title').focus(),20)}
-function readTch(){const v=id=>$('#'+id).value;return cleanAct({app:'aztarnak-activity',title:v('tc-title'),theme:v('tc-theme'),topic:v('tc-topic'),level:v('tc-level'),q:v('tc-q'),note:v('tc-note'),due:v('tc-due'),minT:v('tc-minT'),minS:v('tc-minS'),minF:v('tc-minF'),cmp:$('#tc-cmp').checked,rub:$('#tc-rub').checked,hyp:$('#tc-hyp').checked,fic:$('#tc-fic').checked,priv:$('#tc-priv').checked?'school':'any'})}
+function readTch(){const v=id=>$('#'+id).value;return cleanAct({app:'aztarnak-activity',title:v('tc-title'),theme:v('tc-theme'),topic:v('tc-topic'),level:v('tc-level'),q:v('tc-q'),note:v('tc-note'),due:v('tc-due'),minT:v('tc-minT'),minS:v('tc-minS'),minF:v('tc-minF'),minL:v('tc-minL'),cmp:$('#tc-cmp').checked,rub:$('#tc-rub').checked,hyp:$('#tc-hyp').checked,fic:$('#tc-fic').checked,priv:$('#tc-priv').checked?'school':'any'})}
 const actLink=a=>`${BASE}#j=${b64e(JSON.stringify(a))}`;
+const hxD=document.createElement('dialog');hxD.id='hxD';hxD.setAttribute('aria-labelledby','hx-h');document.body.append(hxD);let hxCtx=null;
+function openHx(id){const h=(P.hx||[]).find(x=>x.id===id)||{sc:'loc'};hxCtx={kind:'hx',id:id||''};
+ hxD.innerHTML=`<form class="dd" id="hx-form" novalidate><h2 id="hx-h">${t(id?'hxEditH':'hxH')}</h2><p class="hint">${t('hxHelp')}</p>
+ <fieldset><legend>${t('hxSc')}</legend><div class="seg">${['loc','gen'].map(k=>`<label><input type="radio" name="hx-sc" value="${k}"${h.sc===k?' checked':''}><span>${t('sc_'+k)}</span></label>`).join('')}</div></fieldset>
+ <label class="f">${t('hxWhat')}<input type="text" id="hx-what" maxlength="200" value="${esc(tx(h.what))}" placeholder="${esc(t('hxWhatP'))}"></label>
+ <div class="tcn"><label class="f">${t('hxY')}<input type="number" id="hx-y" min="1500" max="2100" inputmode="numeric" value="${h.y??''}"></label><label class="f">${t('hxY2')}<input type="number" id="hx-y2" min="1500" max="2100" inputmode="numeric" value="${h.y2||''}"></label></div>
+ <label class="f">${t('hxPl')}<input type="text" id="hx-pl" maxlength="80" value="${esc(tx(h.place))}"></label>
+ <label class="f">${t('hxSrc')}<small>${t('hxSrcH')}</small><select id="hx-src">${selOpts(P.sources.map(x=>[x.id,`${t('st_'+x.type)}: ${tx(x.title)}`]),h.src||'',`<option value="">${t('hxSrcNone')}</option>`)}</select></label>
+ <p class="err" id="hx-err" role="alert"></p>
+ <div class="act">${id?`<button type="button" class="btn q" data-hx="del">${t('delT')}</button>`:''}<span class="sp"></span><button type="button" class="btn" data-hx="close">${t('cancel')}</button><button type="submit" class="btn pri">${t('save')}</button></div></form>`;
+ hxD.showModal();setTimeout(()=>$('#hx-what').focus(),20)}
+function tieOpts(evId,sel){const ev=P.events.find(x=>x.id===evId),y=ev?est(ev).y:null;const fs=facts().map(f=>({f,d:y==null?f.y:(y<f.y?f.y-y:f.y2&&y<=f.y2?0:y-(f.y2||f.y))}));fs.sort((a,b)=>a.d-b.d||a.f.y-b.f.y);
+ return fs.map(({f})=>`<option value="${esc(f.id)}"${f.id===sel?' selected':''}>${esc(`${fYears(f)} · ${t('sc_'+f.sc)} · ${f.txt.length>90?f.txt.slice(0,88)+'…':f.txt}`)}</option>`).join('')}
+function openTie(evId,id){const x=(P.ties||[]).find(y=>y.id===id)||{ty:''},ev=P.events.find(y=>y.id===evId);if(!ev)return;hxCtx={kind:'tie',id:id||'',ev:evId};
+ hxD.innerHTML=`<form class="dd" id="tie-form" novalidate><h2 id="hx-h">${t('tieH')}</h2><p class="relline">${esc(estShort(est(ev)))} · ${esc(nm(ev.who))}: ${esc(tx(ev.what))}</p>
+ <label class="f">${t('tieTo')}<small>${t('tieToH')}</small><select id="tie-to">${tieOpts(evId,x.to)}</select></label>
+ <fieldset><legend>${t('tieTy')}</legend><div class="tyl">${TIES.map(k=>`<label class="chk"><input type="radio" name="tie-ty" value="${k}"${x.ty===k?' checked':''}><span><b>${t('ty_'+k)}</b><br><small>${t('tyh_'+k)}</small></span></label>`).join('')}</div></fieldset>
+ <p class="note" id="tie-warn"${x.ty==='cause'?'':' hidden'}>${t('tieCause')}</p>
+ <label class="f">${t('tieWhy')}<small>${t('tieWhyH')}</small><textarea id="tie-why" maxlength="500">${esc(tx(x.why))}</textarea></label>
+ <p class="err" id="hx-err" role="alert"></p>
+ <div class="act">${id?`<button type="button" class="btn q" data-hx="del">${t('delT')}</button>`:''}<span class="sp"></span><button type="button" class="btn" data-hx="close">${t('cancel')}</button><button type="submit" class="btn pri">${t('save')}</button></div></form>`;
+ hxD.showModal();setTimeout(()=>$('#tie-to').focus(),20)}
+hxD.addEventListener('change',e=>{if(e.target.name==='tie-ty')$('#tie-warn').hidden=e.target.value!=='cause'});
+hxD.addEventListener('click',e=>{const b=e.target.closest('[data-hx]');if(!b)return;if(b.dataset.hx==='close'){hxD.close();return}
+ if(b.dataset.hx==='del')twice(b,()=>{const c=hxCtx;hxD.close();change(()=>{if(c.kind==='hx'){P.hx=(P.hx||[]).filter(y=>y.id!==c.id);const gone=(P.ties||[]).filter(y=>y.to==='hx:'+c.id).map(y=>'tie:'+y.id);P.ties=(P.ties||[]).filter(y=>y.to!=='hx:'+c.id);P.nb.finds.forEach(f=>{if(gone.includes(f.ref))f.ref=''})}else{P.ties=(P.ties||[]).filter(y=>y.id!==c.id);P.nb.finds.forEach(f=>{if(f.ref==='tie:'+c.id)f.ref=''})}})})});
+hxD.addEventListener('submit',e=>{e.preventDefault();const c=hxCtx,err=m=>{$('#hx-err').textContent=m};
+ if(c.kind==='hx'){const what=$('#hx-what').value.trim(),y=parseInt($('#hx-y').value),y2=parseInt($('#hx-y2').value);
+  if(!what){err(t('hxErrW'));$('#hx-what').focus();return}if(!(y>=1500&&y<=2100)){err(t('hxErrY'));$('#hx-y').focus();return}
+  const o={sc:$('[name=hx-sc]:checked')?.value||'loc',what,y,y2:y2>y&&y2<=2100?y2:0,place:$('#hx-pl').value.trim(),src:$('#hx-src').value};
+  change(()=>{P.hx=P.hx||[];const h=P.hx.find(x=>x.id===c.id);if(h)Object.assign(h,o);else P.hx.push({id:uid('h'),...o});if(o.sc==='loc'||o.sc==='gen'){A.tlSc=Object.assign({fam:true,loc:true,gen:true},A.tlSc||{},{[o.sc]:true});savePrefs()}})}
+ else{const to=$('#tie-to').value,ty=$('[name=tie-ty]:checked')?.value,why=$('#tie-why').value.trim();
+  if(!ty){err(t('tieErrT'));$('[name=tie-ty]').focus();return}if(ty!=='coin'&&!why){err(t('tieErrW'));$('#tie-why').focus();return}
+  change(()=>{P.ties=P.ties||[];const x=P.ties.find(y=>y.id===c.id),o={ev:c.ev,to,ty,why};if(x)Object.assign(x,o);else P.ties.push({id:uid('k'),...o})})}
+ hxD.close();if(!c.id)toast(t(c.kind==='hx'?'hxAdded':'tieAdded'))});
 tchD.addEventListener('submit',e=>e.preventDefault());
 tchD.addEventListener('click',async e=>{const b=e.target.closest('[data-tc]');if(!b)return;const k=b.dataset.tc;if(k==='close'){tchD.close();return}const a=readTch();
  if(k==='dl')saveFile(`${t('file')}-${t('actFile')}-${slug(a.title)||'1'}.json`,new Blob([JSON.stringify(a,null,1)],{type:'application/json'}));
@@ -1719,6 +1807,7 @@ function buildPrev(){rels();{const lk=A.act?.priv==='school';if(lk)$('#pv-sch').
  if(!tx(n.concl).trim())M(t('concl').toLowerCase(),'nb-concl');if(!n.csrc)M(t('csrc').toLowerCase(),'nb-csrc');if(!tx(n.doubt).trim())M(t('doubt').toLowerCase(),'nb-doubt');
  for(const q of actReqs())if(!q.ok)M(q.l,q.go||'nb-act');
  const srcTxt=ref=>{if(!ref)return'—';const[k,id]=ref.split(':');if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'—';const sm=simT(x)?` [${t('simTag')}]`:'';return hts?t('pvHidT')+(fromName(x.from)?' · '+(f=>{const r=anonText(f,hn);return r===f?r:r.toLowerCase()})(fromName(x.from)):'')+sm:`${t('st_test')}: «${anonText(tx(x.a),hn)}» (${anonText(fromName(x.from),hn)}${x.when?', '+fmtDate(x.when):''})${sm}`}
+  if(k==='tie'){const x=(P.ties||[]).find(y=>y.id===id),ev=x&&P.events.find(y=>y.id===x.ev),f=x&&factOf(x.to);return ev&&f?`${t('tieRef')} (${t('ty_'+x.ty).toLowerCase()}): ${anonText(tx(ev.what),hn)} ↔ ${fYears(f)} ${f.txt}`:'—'}
   if(k==='ev'){const ev=P.events.find(y=>y.id===id);return ev?`${t('v-time')}: ${estShort(est(ev))} · ${anonText(tx(ev.what),hn)}${simE(ev)?` [${t('simTag')}]`:''}`:'—'}const s=P.sources.find(y=>y.id===id);return s?`${t('st_'+s.type)}: ${anonText(tx(s.title),hn)}${tx(s.detail)?' · '+anonText(tx(s.detail),hn):''}`:'—'};
  let h=miss.length?`<p class="miss">${esc(t('missDoc',miss.map(x=>x[0]).join(', ')))}</p>`:'';
  $('#pv-miss').innerHTML=miss.length?`<div class="pvmiss"><p><span class="tag">${t('draft')}</span> <b>${t('missH')}</b></p><div class="pmr">${miss.map(([l,go])=>`<button type="button" class="btn sm" data-go="${go}">${esc(l)}</button>`).join('')}</div><p class="hint">${t('missGo')}</p></div>`:'';
@@ -1734,6 +1823,7 @@ function buildPrev(){rels();{const lk=A.act?.priv==='school';if(lk)$('#pv-sch').
   const rs=m==='same'?DROWS.filter(r=>c.rows?.[r]&&(tx(c.rows[r].a).trim()||tx(c.rows[r].b).trim())):[];
   if(rs.length)h+=`<table class="dt"><thead><tr><th></th><th>A</th><th>B</th><th>${t('drM')}</th></tr></thead><tbody>${rs.map(r=>`<tr><th>${t('dr_'+r)}</th><td>${A_(tx(c.rows[r].a))}</td><td>${A_(tx(c.rows[r].b))}</td><td>${c.rows[r].m?t('dm_'+c.rows[r].m):'—'}</td></tr>`).join('')}</tbody></table>`;
   h+=(m==='same'?['agree','differ',...SAMEQ]:DIFFQ).filter(q=>tx(c[q]).trim()).map(q=>`<p><b>${t('cq_'+q)}</b><br>${A_(tx(c[q]))}</p>`).join('')}}
+ {const TS=(P.ties||[]).map(x=>({x,ev:P.events.find(y=>y.id===x.ev),f:factOf(x.to)})).filter(o=>o.ev&&o.f);if(TS.length)h+=`<h2>${t('pvTies')}</h2><ul>${TS.map(({x,ev,f})=>`<li><b>${esc(t('ty_'+x.ty))}.</b> ${esc(estShort(est(ev)))} · ${hn?esc(relLabel(ev.who,true)):esc(nm(ev.who))}: ${A_(tx(ev.what))} ↔ ${esc(fYears(f))} (${esc(t('sc_'+f.sc).toLowerCase())}): ${A_(f.txt)}${tx(x.why)?`<br><span class="m">${A_(tx(x.why))}</span>`:''}</li>`).join('')}</ul>`}
  const fs=n.finds.filter(f=>tx(f.text).trim()&&f.kind);if(fs.length)h+=`<h2>${t('pvFinds')}</h2><ul>${fs.map(f=>`<li><b>${t('k_'+f.kind)}.</b> ${A_(tx(f.text))}${f.ref||f.ref2?` <span class="m">(${[f.ref,f.ref2].filter(Boolean).map(r=>esc(srcTxt(r))).join('; ')})</span>`:''}${f.cert?` ${t('certL2')}: ${t('c_'+f.cert).toLowerCase()}.`:''}${tx(f.chk)?` ${t('chkL2')}: ${A_(tx(f.chk))}.`:''}</li>`).join('')}</ul>`;
  h+=`<h2>${t('pvConcl')}</h2><p>${A_(tx(n.concl))||'—'}</p><h2>${t('pvCsrc')}</h2><p>${esc(srcTxt(n.csrc))}</p><h2>${t('pvDoubt')}</h2><p>${A_(tx(n.doubt))||'—'}</p>`;
  if(tx(n.hyp2).trim())h+=`<h2>${t('pvHyp2')}</h2><p>${A_(tx(n.hyp2))}</p>`;
@@ -1767,7 +1857,7 @@ async function saveFile(filename,data){
  toast(t('noSave'));return false}
 async function saveCopy(){if(!P)return;const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(P)],{type:'application/json'}));if(ok){dirty=false;A.bk={...A.bk,[cur]:Date.now()};savePrefs();renderHeader();showSaveSt()}}
 function validate(o){return!!(o&&typeof o==='object'&&o.app==='generaciones'&&o.people&&typeof o.people==='object'&&o.ego&&o.people[o.ego]&&Array.isArray(o.links)&&o.links.every(l=>l&&l.a&&l.b&&['parent','care','sib','partner','ex'].includes(l.t)))&&norm(o)}
-function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];if(!o.nb.cmp||typeof o.nb.cmp!=='object')o.nb.cmp={};if(!o.nb.cmps||typeof o.nb.cmps!=='object')o.nb.cmps={};{const c=o.nb.cmp;if(c.a&&c.b&&['agree','differ','why','check','sure'].some(k=>tx(c[k]).trim())){const k=c.a+'|'+c.b;if(!o.nb.cmps[k])o.nb.cmps[k]={mode:'same',agree:c.agree||'',differ:c.differ||'',why:c.why||'',check:c.check||'',sure:c.sure||''};o.nb.cmp={a:c.a,b:c.b}}}if(!o.nb.rub||typeof o.nb.rub!=='object')o.nb.rub={};o.seen=o.seen||{};
+function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.hx=Array.isArray(o.hx)?o.hx.filter(h=>h&&h.id&&+h.y):[];o.ties=Array.isArray(o.ties)?o.ties.filter(x=>x&&x.id&&x.ev&&x.to):[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];if(!o.nb.cmp||typeof o.nb.cmp!=='object')o.nb.cmp={};if(!o.nb.cmps||typeof o.nb.cmps!=='object')o.nb.cmps={};{const c=o.nb.cmp;if(c.a&&c.b&&['agree','differ','why','check','sure'].some(k=>tx(c[k]).trim())){const k=c.a+'|'+c.b;if(!o.nb.cmps[k])o.nb.cmps[k]={mode:'same',agree:c.agree||'',differ:c.differ||'',why:c.why||'',check:c.check||'',sure:c.sure||''};o.nb.cmp={a:c.a,b:c.b}}}if(!o.nb.rub||typeof o.nb.rub!=='object')o.nb.rub={};o.seen=o.seen||{};
  for(const id in o.people){const p=o.people[id];if(!p||typeof p!=='object')return false;if(!p.born||typeof p.born!=='object')p.born={y:null,q:'unknown'}}return true}
 function convertOld(o){if(!o||typeof o!=='object'||!o.people||typeof o.people!=='object'||!o.people[1])return null;
  const n=fresh();n.people={};const id=k=>'h'+k;const fem=r=>/^(madre|ama|abuela|amona|bisabuela|birramona|tutora|harrerako ama)/i.test(r||'')?'f':/^(padre|aita|abuelo|aitona|bisabuelo|birraitona|tutor|harrerako aita)/i.test(r||'')?'m':'x';
