@@ -259,6 +259,8 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .glp{font-weight:700;font-variant-numeric:tabular-nums}.glbar{display:block;height:6px;border-radius:3px;background:var(--line);margin:3px 0}.glbar i{display:block;height:100%;border-radius:3px;background:var(--green)}
 .glt td.few,.glt td.na{color:var(--mut)}.glsx{color:var(--mut);font-size:13px}.glor{font-size:14px}
 .gxt td,.gxt th{font-size:14px}
+.glt:not(.gxt) tbody th,.glt:not(.gxt) thead th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}.glt .glsec th{position:static}
+@media(max-width:560px){.glt tbody th{min-width:128px;font-size:14px}.glt td{min-width:84px}}
 .glsub{font-style:italic;color:var(--green);margin-top:-8px}.glin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.glfile{cursor:pointer}
 .glsum{margin:0}.glact{max-width:360px}.glq{margin:0;padding-left:20px;display:grid;gap:6px}.glfs ul{list-style:none;padding:0;display:grid;gap:4px}
 .wbtn{justify-self:start;border-color:var(--green);color:var(--green);font-weight:700}
