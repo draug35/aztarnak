@@ -124,6 +124,16 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 /* árbol */
 #v-tree{display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
 .sbox{position:relative;min-height:0;height:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tlist{position:absolute;inset:0;overflow:auto;background:var(--bg);padding:16px 18px 96px}
+.sbox.list .stage,.sbox.list .zg,.sbox.list #z-home,.sbox.list .legend{display:none}
+.lgen{max-width:760px;margin:0 auto 18px}.lgen h3{margin:0 0 8px;font-size:17px}.lgen h3 span{font-weight:400;color:var(--mut);font-size:15px;margin-left:6px}
+.lgen ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lrow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);min-height:56px}
+.lrow:hover{border-color:var(--edge)}.lrow.sel{border-color:var(--green);box-shadow:0 0 0 2px var(--gsoft)}.lrow.ego{background:#fff8dc}
+.lrow .pt{flex:none}.lrow .tx{display:grid;gap:1px;min-width:0;flex:1}.lrow .rw{font-size:13px;font-weight:600;color:var(--clay)}.lrow .nm{font-weight:700}.lrow .nm i{font-weight:400}.lrow .yr{font-size:14px;color:var(--mut)}
+.lrow .pdl{flex:none;font-size:13px;font-weight:600;color:var(--clay);background:var(--claybg);border-radius:99px;padding:2px 9px}
+#z-list[aria-pressed=true]{background:var(--gsoft);border-color:var(--green);color:var(--green)}
 .stage{position:absolute;inset:0;overflow:auto;background:var(--bg);overscroll-behavior:contain}
 .wrap{position:relative;margin:0 auto}
 .plane{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -209,6 +219,12 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .cmp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper);display:grid;gap:12px;margin-top:16px}.cmp h3{margin:0}.cmp .hint{margin:0}
 .cmpg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmpc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;align-content:start}.cmpc blockquote{margin:0}.cmpc .meta,.cmpev{margin:0;font-size:14px;color:var(--mut)}.cmpev b{color:var(--ink)}
 .cl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:13px;margin-right:4px}
+.rubs .n{font-size:15px}
+.rub{border:0;padding:0;margin:0;display:grid;gap:8px}.rub legend{font-weight:700;margin-bottom:6px;padding:0}
+.rbl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rbl label{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:15px;line-height:1.35}
+.rbl label:has(input:checked){border-color:var(--green);background:var(--gsoft)}.rbl input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--green)}.rbl b{display:block;color:var(--green);font-size:14px}
+.nbend{margin-top:4px}
+@media(max-width:640px){.rbl{grid-template-columns:1fr}}
 .cmpgap{background:var(--selbg);border-radius:10px;padding:8px 12px;margin:0;font-weight:600}
 @media(max-width:640px){.cmpg{grid-template-columns:1fr}}
 .tlctl{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -363,7 +379,7 @@ dialog h2{font-size:22px}
  .panel{position:fixed;left:0;right:0;bottom:0;width:auto;height:min(72%,640px);z-index:30;border-radius:20px 20px 0 0;border:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.14)}
  #v-tree.open .wrap{margin-bottom:62vh}
  .tctl{max-width:calc(100% - 150px)}
- #z-home .lb2,#z-img .lb2{display:none}
+ #z-home .lb2,#z-img .lb2,#z-list .lb2{display:none}
  .fab{padding:10px 16px}
  .legend{display:none}
  .tl>li{grid-template-columns:58px minmax(0,1fr);gap:8px}
@@ -411,10 +427,11 @@ dialog h2{font-size:22px}
  <section class="view" id="v-tree" role="tabpanel" aria-labelledby="tb-tree">
   <div class="sbox">
    <div class="stage" id="stage"><div class="wrap" id="wrap"><div class="plane" id="plane"></div></div></div>
+   <div class="tlist" id="tlist" hidden></div>
    <div class="legend" aria-hidden="true"><i></i><span data-i="lg-p">Madre o padre</span><i class="c"></i><span data-i="lg-c">Cuidado</span></div>
    <div class="tctl">
     <div class="zg"><button id="z-out" aria-label="Alejar" data-ia="a-zout">−</button><button id="z-fit" class="zv" aria-label="Ajustar el árbol a la pantalla" data-ia="a-zfit"><span id="z-val">100%</span></button><button id="z-in" aria-label="Acercar" data-ia="a-zin">+</button></div>
-    <button class="btn" id="z-home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg><span class="lb2" id="z-home-t"></span></button><button class="btn" id="z-img" aria-label="Ver el árbol como imagen" data-ia="m-img"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5.5-5 4 3.5 3-2.5L20 17"/></svg><span class="lb2" data-i="z-img">Imagen</span></button>
+    <button class="btn" id="z-list" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg><span class="lb2" id="z-list-t">Lista</span></button><button class="btn" id="z-home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg><span class="lb2" id="z-home-t"></span></button><button class="btn" id="z-img" aria-label="Ver el árbol como imagen" data-ia="m-img"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5.5-5 4 3.5 3-2.5L20 17"/></svg><span class="lb2" data-i="z-img">Imagen</span></button>
    </div>
    <button class="btn pri fab" id="add"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i="add">Añadir persona</span></button>
   </div>
@@ -479,7 +496,8 @@ dialog h2{font-size:22px}
    <fieldset class="stlv"><legend data-i="st-lv">Tu nivel</legend><div class="seg" id="st-lvs"></div><p class="hint" data-i="st-lvh">Cambia la pregunta, la ayuda y las preguntas de entrevista. Puedes cambiarlo cuando quieras.</p></fieldset>
    <div class="pcards">
     <button class="pcard ex" id="st-own"><b id="st-own-t"></b><span id="st-own-s"></span></button>
-    <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Olatz</b><span data-i="st-exs">La familia de Olatz: investiga a su abuela Rosario en cinco pasos. Prueba sin miedo: es una familia inventada.</span></button>
+    <button class="pcard" id="st-ex"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex">Explorar la familia de Olatz</b><span data-i="st-exs">La familia de Olatz: investiga a su abuela Rosario en siete pasos. Prueba sin miedo: es una familia inventada.</span></button>
+    <button class="pcard" id="st-ex2"><span class="tag" data-i="exTag">Ejemplo ficticio</span><b data-i="st-ex2">Explorar la familia de Nahia</b><span data-i="st-ex2s">Vitoria-Gasteiz, Aranda de Duero y Cochabamba. Sin recorrido guiado: dos testimonios sobre la abuela Pilar que no coinciden.</span></button>
     <button class="pcard" id="st-new" hidden><b id="st-new-t"></b><span id="st-new-s"></span></button>
     <button class="pcard" id="st-open"><b data-i="st-open">Abrir una copia</b><span data-i="st-opens">Un archivo .json que descargaste antes, de Aztarnak o de «Mi árbol de familia».</span></button>
    </div>
@@ -610,7 +628,7 @@ const HEU={
 'm-save':'Gorde jarraitzeko','m-saves':'Deskargatu zure lanaren kopia bat (.json)','m-open':'Ireki kopia bat','m-img':'Ikusi zuhaitza irudi gisa','m-imgs':'Gordetzeko, inprimatzeko edo dokumentu batean itsasteko',
 'm-lv':'Maila','lv12':'DBH 1-2','lv34':'DBH 3-4','lvb':'Batxilergoa','lvpro':'Profesionala','m-priv':'Pribatutasuna','m-tour':'Erakutsi ibilbide gidatua','m-proj':'Proiektuz aldatu',
 'st-h':'Familia-zuhaitzetik historia ikertzera','st-p':'Osatu zure familia-zuhaitza, bildu testigantzak eta azaldu koadernoan zer aurkitu duzun eta nola dakizun.',
-'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza bost urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
+'exTag':'Asmatutako adibidea','st-ex':'Arakatu Olatzen familia','st-exs':'Ikertu Rosarioren bizitza zazpi urratsetan. Rosario Olatzen amona da. Probatu lasai, familia asmatua da eta.','st-ex2':'Ezagutu Nahiaren familia','st-ex2s':'Gasteiz, Aranda de Duero eta Cochabamba. Ibilbide gidaturik gabe: Pilar amonari buruzko bi testigantza, bat ez datozenak.','st-priv':'Zure lana nabigatzaile honetan bakarrik gordetzen da. Deskargatu kopia bat noizean behin, ez galtzeko.','z-img':'Irudia',
 'st-open':'Ireki kopia bat','st-opens':'Lehen deskargatu zenuen .json fitxategi bat, Aztarnak aplikaziokoa edo «Nire familia-zuhaitza»-koa.',
 'st-dev':'Zure pribatutasuna','st-lv':'Zure maila','st-lvh':'Aukeratutako mailaren arabera aldatuko dira ikerketa-galdera, laguntza eta elkarrizketarako galderak. Nahi duzunean alda dezakezu maila.',
 'st-fine':'Datu fikziozkoak dituen prototipoa. Konturik eta erregistrorik gabe.',
@@ -628,7 +646,7 @@ const HEU={
 };
 const D={
 me:['Yo','Ni'],noname:['Sin nombre','Izenik gabe'],refPerson:['Persona de referencia del árbol','Zuhaitzaren erreferentziazko pertsona'],
-pendShort:['Testimonio pendiente','Testigantza zain'],projEx:['Ejemplo · Familia de Olatz','Adibidea · Olatzen familia'],projEx2:['Ejemplo ficticio','Adibidea'],projOwn:['Mi árbol','Nire zuhaitza'],
+pendShort:['Testimonio pendiente','Testigantza zain'],projEx:['Ejemplo · Familia de Olatz','Adibidea · Olatzen familia'],projEx2:['Ejemplo ficticio','Adibidea'],projOwn:['Mi árbol','Nire zuhaitza'],projExN:['Ejemplo · Familia de Nahia','Adibidea · Nahiaren familia'],
 langBtn:['EU','ES'],langAria:['Ver en euskera','Ikusi gaztelaniaz'],langLong:['Euskaraz','En castellano'],
 backTo:[n=>`Volver a ${n}`,n=>`Itzuli: ${n}`],ghostAdd:['Añadir madre, padre o quien te cuida','Gehitu ama, aita edo zu zaintzen zaituena'],
 stNew:['Empezar un árbol nuevo','Hasi zuhaitz berri bat'],stNewS:['Para otra familia o para volver a empezar. Antes podrás guardar una copia del actual.','Beste familia baterako edo berriz hasteko. Aurretik oraingoaren kopia gorde dezakezu.'],nwH:['¿Empezar un árbol nuevo?','Zuhaitz berri bat hasi?'],nwP:[(n,p)=>`En este dispositivo se guarda un solo árbol. Si empiezas uno nuevo, se borrará el actual (${n} personas, cuaderno ${p} de 4). Guarda antes una copia: después podrás recuperarla con «Abrir una copia».`,(n,p)=>`Gailu honetan zuhaitz bakarra gordetzen da. Berri bat hasten baduzu, oraingoa ezabatu egingo da (${n} pertsona, koadernoa: ${p}/4). Gorde lehenik kopia bat: gero «Ireki kopia bat» botoiarekin berreskura dezakezu.`],nwSave:['Guardar copia y empezar','Gorde kopia eta hasi'],nwNo:['Empezar sin guardar','Hasi kopia gorde gabe'],nwFail:['No se ha guardado la copia: tu árbol sigue igual.','Kopia ez da gorde: zure zuhaitza ez da aldatu.'],ownNew:['Crear mi árbol','Sortu nire zuhaitza'],ownNewS:['Tu familia, tal como es. Empieza por quien conoces y añade ramas a medida que las descubras.','Zure familia, den bezalakoa. Hasi ezagutzen duzunarekin eta gehitu adarrak aurkitu ahala.'],
@@ -706,6 +724,7 @@ pvTitle:['Investigación','Ikerketa'],pvWho:['Persona investigada','Ikertutako p
 pvHidT:['Testimonio oral de un familiar (contenido oculto)','Senide baten ahozko testigantza (edukia ezkutatuta)'],pvAuthor:[n=>`Autoría: ${n}`,n=>`Egilea: ${n}`],pvLevel:[(l,d)=>`${l} · ${d}`,(l,d)=>`${l} · ${d}`],pvFoot:['Preparado con Aztarnak (prototipo).','Aztarnak aplikazioarekin prestatua (prototipoa).'],
 pvSent:['Simulado: en este prototipo no se envía nada. Descarga o copia la entrega para dársela a tu profesorado.','Simulatua: prototipo honek ez du ezer bidaltzen. Deskargatu edo kopiatu entrega irakasleari emateko.'],
 pvNoQ:['(sin pregunta todavía)','(galderarik gabe oraindik)'],
+zList:['Lista','Zerrenda'],zTree:['Árbol','Zuhaitza'],zListA:['Ver el árbol como lista','Ikusi zuhaitza zerrenda gisa'],zTreeA:['Volver al dibujo del árbol','Itzuli zuhaitzaren marrazkira'],zListH:['Familia por generaciones','Familia belaunaldika'],
 cmpH:['Compara dos testimonios','Alderatu bi testigantza'],cmpP:['Dos personas pueden recordar el mismo hecho de forma distinta. Elige dos testimonios y compáralos: así trabaja quien investiga la historia.','Bi pertsonak gertaera bera modu desberdinean gogora dezakete. Aukeratu bi testigantza eta alderatu: horrela lan egiten du historia ikertzen duenak.'],
 cmpNeed:['Necesitas al menos dos testimonios con respuesta para compararlos.','Gutxienez erantzuna duten bi testigantza behar dituzu alderatzeko.'],cmpPick:['Testimonio','Testigantza'],cmpNeedEx:['Primero recoge el testimonio de Rosario (paso 4 del recorrido): luego podrás compararlo con el de su hija Carmen.','Lehenik, jaso Rosarioren testigantza (ibilbidearen 4. urratsa); gero haren alaba Carmenenarekin alderatu ahal izango duzu.'],cmpAbout:[n=>`sobre ${n}`,n=>`${dat(n)} buruz`],
 cmpGap:[(a,b,g)=>`Según la cronología: A, ${a}; B, ${b}. Hay al menos ${g} ${g===1?'año':'años'} de diferencia.`,(a,b,g)=>`Kronologiaren arabera: A, ${a}; B, ${b}. Gutxienez ${g} urteko aldea dago.`],
@@ -716,7 +735,9 @@ cq_differ:['¿En qué se diferencian?','Zertan desberdintzen dira?'],cqh_differ:
 cq_why:['¿Por qué pueden recordarlo de forma distinta?','Zergatik gogora dezakete modu desberdinean?'],cqh_why:['¿Quién lo vivió y quién lo oyó contar? ¿Cuánto tiempo ha pasado?','Nork bizi izan zuen, eta nork entzun zuen besteren ahotik? Zenbat denbora igaro da?'],
 cq_check:['¿Con qué documento lo comprobarías?','Zer dokumenturekin egiaztatuko zenuke?'],cqh_check:['Un padrón, un contrato, una foto con fecha, una carta…','Errolda, lan-kontratua, data duen argazki bat, gutun bat…'],
 cq_sure:['¿Qué puedes afirmar con seguridad?','Zer esan dezakezu ziur?'],cqh_sure:['Separa lo que sabes seguro de lo que sigue en duda.','Bereizi ziur dakizuna eta zalantzan dagoena.'],
-cmpFind:['Añadir como descubrimiento','Gehitu aurkikuntza gisa'],pvCmp:['Comparación de testimonios','Testigantzen alderaketa'],draft:['Borrador','Zirriborroa'],missH:['Antes de entregar, te falta:','Entregatu aurretik, hau falta zaizu:'],missGo:['Pulsa en cada punto para ir a completarlo.','Sakatu puntu bakoitza hura osatzera joateko.'],
+cmpFind:['Añadir como descubrimiento','Gehitu aurkikuntza gisa'],
+rbH:['Autoevaluación','Autoebaluazioa'],rbP:['Antes de entregar, mira tu trabajo con estos cuatro criterios. Marca con sinceridad dónde estás ahora.','Entregatu aurretik, begiratu zure lana lau irizpide hauekin. Markatu zintzo non zauden orain.'],
+rbNext:['¿Qué mejorarías la próxima vez?','Zer hobetuko zenuke hurrengoan?'],rbNextH:['Una cosa concreta basta.','Gauza zehatz bat nahikoa da.'],pvRub:['Autoevaluación','Autoebaluazioa'],pvCmp:['Comparación de testimonios','Testigantzen alderaketa'],draft:['Borrador','Zirriborroa'],missH:['Antes de entregar, te falta:','Entregatu aurretik, hau falta zaizu:'],missGo:['Pulsa en cada punto para ir a completarlo.','Sakatu puntu bakoitza hura osatzera joateko.'],
 missFind:['al menos un descubrimiento','aurkikuntza bat gutxienez'],missSrc:['al menos una fuente','iturri bat gutxienez'],missQ:['la pregunta de investigación','ikerketa-galdera'],missDoc:[l=>`Borrador. Falta: ${l}.`,l=>`Zirriborroa. Falta da: ${l}.`],pvDlD:['Descargar borrador','Deskargatu zirriborroa'],sendNo:['Completa lo que falta para poder entregar.','Osatu falta dena entregatu ahal izateko.'],
 opErr:['No se ha podido abrir.','Ezin izan da ireki.'],opErrD:['El contenido no es una copia de Aztarnak o está incompleto. Tu trabajo actual sigue igual: no se ha cambiado nada.','Edukia ez da Aztarnak aplikazioaren kopia bat, edo osatu gabe dago. Zure oraingo lana bere horretan dago: ez da ezer aldatu.'],
 opEmpty:['Elige un archivo o pega su contenido.','Aukeratu fitxategi bat edo itsatsi edukia.'],opened:['Copia abierta.','Kopia irekita.'],
@@ -862,6 +883,28 @@ tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo te fuiste de Badajoz y por qué?',eu
  {id:'t2',about:'p5',q:{es:'¿Dónde trabajaba el abuelo Juan?',eu:'Non egiten zuen lan Juan aitonak?'},a:{es:'En un taller de Barakaldo, de soldador, hasta que se jubiló.',eu:'Barakaldoko lantegi batean, soldatzaile, erretiratu zen arte.'},from:'p2',when:'2026-11-18'},
  {id:'t3',about:'p4',q:{es:'¿Cuándo llegó tu madre a Barakaldo?',eu:'Noiz iritsi zen zure ama Barakaldora?'},a:{es:'Siempre he oído que mi madre llegó a Barakaldo con dieciocho años, en 1976, a trabajar de costurera. En casa hay una foto suya en Barakaldo con esa fecha.',eu:'Beti entzun izan dut ama hemezortzi urterekin etorri zela Barakaldora, 1976an, jostun lanera. Etxean argazki bat dago, Barakaldon aterata, data horrekin.'},from:'p2',when:'2026-11-18'}],
 events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}};
+const VG={es:'Vitoria-Gasteiz',eu:'Gasteiz'},AR={es:'Aranda de Duero (Burgos)',eu:'Aranda de Duero (Burgos)'},CB={es:'Cochabamba, Bolivia',eu:'Cochabamba, Bolivia'};
+const EXAMPLE2={app:'generaciones',v:1,kind:'example2',ego:'p1',
+people:{
+p1:{name:'Nahia',sur:'Etxeberria Quispe',g:'f',born:{y:2013,q:'exact'},place:VG,story:{es:'Estudia en una ikastola de Vitoria-Gasteiz. Juega al fútbol y quiere reunir las fotos antiguas de su amona Pilar.',eu:'Gasteizko ikastola batean ikasten du. Futbolean jokatzen du, eta Pilar amonaren argazki zaharrak bildu nahi ditu.'}},
+p2:{name:'Rosa',sur:'Quispe Mamani',g:'f',born:{y:1982,q:'exact'},place:CB,job:{es:'Auxiliar de enfermería',eu:'Erizain-laguntzailea'},story:{es:'Llegó a Vitoria-Gasteiz en 2005. Los primeros años cuidó a personas mayores; después estudió auxiliar de enfermería.',eu:'2005ean iritsi zen Gasteizera. Lehen urteetan adinekoak zaindu zituen; gero erizain-laguntzaile ikasketak egin zituen.'}},
+p3:{name:'Mikel',sur:'Etxeberria Gómez',g:'m',born:{y:1979,q:'exact'},place:VG,job:{es:'Conductor de autobús',eu:'Autobus-gidaria'},story:{es:'Rosa y él se separaron en 2016. Ahora vive con Laura y con su hijo pequeño, Unai.',eu:'Rosa eta biak 2016an banandu ziren. Orain Laurarekin eta Unai seme txikiarekin bizi da.'}},
+p4:{name:'Pilar',sur:'Gómez Sanz',g:'f',born:{y:1955,q:'exact'},place:AR,job:{es:'Dependienta',eu:'Dendaria'},story:{es:'Nació en Aranda de Duero. De niña se fue con su familia a Vitoria-Gasteiz, cuando su padre empezó a trabajar en una fábrica.',eu:'Aranda de Dueron jaio zen. Txikitan Gasteizera joan zen familiarekin, aita lantegi batean hasi zenean.'}},
+p5:{name:'Jose Mari',sur:'Etxeberria López de Arana',g:'m',born:{y:1950,q:'exact'},place:{es:'Salvatierra-Agurain',eu:'Agurain'},job:{es:'Obrero de fábrica, jubilado',eu:'Lantegiko langilea, erretiratua'},story:{es:'Creció en un caserío de la Llanada. Con veinte años se fue a trabajar a una fábrica de Vitoria-Gasteiz.',eu:'Arabako Lautadako baserri batean hazi zen. Hogei urterekin Gasteizko lantegi batera joan zen lanera.'}},
+p6:{name:'Felipe',sur:'Gómez Arranz',g:'m',born:{y:1927,q:'exact'},died:{y:1999,q:'exact'},place:AR,job:{es:'Obrero de fábrica',eu:'Lantegiko langilea'}},
+p7:{name:'Inés',sur:'Sanz Pascual',g:'f',born:{y:1930,q:'exact'},died:{y:2016,q:'exact'},place:AR,job:{es:'Limpiadora',eu:'Garbitzailea'},story:{es:'En el pueblo trabajaba en el campo. En Vitoria-Gasteiz limpió oficinas durante treinta años.',eu:'Herrian soroan egiten zuen lan. Gasteizen, hogeita hamar urtez bulegoak garbitu zituen.'}},
+p8:{name:'Teodoro',sur:'Quispe',g:'m',born:{y:1955,q:'exact'},place:CB,job:{es:'Campesino',eu:'Nekazaria'}},
+p9:{name:'Elena',sur:'Mamani',g:'f',born:{y:1959,q:'approx'},place:CB,job:{es:'Vendedora en el mercado',eu:'Merkatuko saltzailea'},story:{es:'Sigue viviendo en Cochabamba. Habla con Nahia por videollamada los domingos.',eu:'Cochabamban bizi da oraindik. Igandeetan bideo-deiz hitz egiten du Nahiarekin.'}},
+p10:{name:'Laura',sur:'Ortiz Ibáñez',g:'f',born:{y:1986,q:'exact'},place:VG,job:{es:'Administrativa',eu:'Administraria'}},
+p11:{name:'Unai',sur:'Etxeberria Ortiz',g:'m',born:{y:2020,q:'exact'},place:VG}},
+links:[['p2','p1','parent'],['p3','p1','parent'],['p3','p11','parent'],['p10','p11','parent'],['p4','p3','parent'],['p5','p3','parent'],['p6','p4','parent'],['p7','p4','parent'],['p8','p2','parent'],['p9','p2','parent'],['p3','p2','ex'],['p3','p10','partner'],['p5','p4','partner'],['p6','p7','partner'],['p8','p9','partner']].map(([a,b,t],i)=>({id:'l'+i,a,b,t})),
+tests:[{id:'t1',about:'p4',q:{es:'¿Cuándo llegasteis a Vitoria-Gasteiz?',eu:'Noiz iritsi zineten Gasteizera?'},a:{es:'Llegamos en 1964; yo tenía nueve años. Mi padre había venido un año antes a trabajar en una fábrica. Cuando encontró un piso, vinimos mi madre y yo en tren.',eu:'1964an iritsi ginen; ni bederatzi urterekin. Aita urtebete lehenago etorri zen, lantegi batean lan egitera. Etxebizitza bat aurkitu zuenean, ama eta biok etorri ginen trenez.'},from:'p4',when:'2026-10-20'},
+ {id:'t2',about:'p4',q:{es:'¿Cuándo llegó tu madre a Vitoria-Gasteiz?',eu:'Noiz iritsi zen zure ama Gasteizera?'},a:{es:'Mi madre siempre cuenta que era muy pequeña, tendría unos seis años. Creo que llegaron hacia 1961, todos juntos, porque en Aranda no había trabajo.',eu:'Amak beti kontatzen du oso txikia zela, sei bat urte izango zituen. Uste dut 1961 inguruan iritsi zirela, denak batera, Arandan ez zegoelako lanik.'},from:'p3',when:'2026-10-27'},
+ {id:'t3',about:'p2',q:{es:'¿Por qué viniste a Vitoria-Gasteiz?',eu:'Zergatik etorri zinen Gasteizera?'},a:{es:'Vine en 2005. En Bolivia era muy difícil encontrar trabajo, y una prima mía ya vivía aquí. Los primeros años cuidé a personas mayores.',eu:'2005ean etorri nintzen. Bolivian oso zaila zen lana aurkitzea, eta lehengusina bat bazen jada hemen bizi. Lehen urteetan adinekoak zaindu nituen.'},from:'p2',when:'2026-11-03'},
+ {id:'t4',about:'p7',q:{es:'¿Cómo era la vida de tu madre en Aranda?',eu:'Nolakoa zen zure amaren bizitza Arandan?'},a:'',from:'p4',when:''}],
+events:[],sources:[],nb:{who:'p4',q:'',finds:[],concl:'',csrc:'',doubt:''},seen:{}};
+const EX2Q={'12':['¿Qué edad tenía Pilar cuando llegó a Vitoria-Gasteiz?','Zenbat urte zituen Pilarrek Gasteizera iritsi zenean?'],'34':['¿Qué relación pudo tener la llegada de la familia de Pilar con la industrialización de Vitoria-Gasteiz?','Zer lotura izan zezakeen Pilarren familia Gasteizera etortzeak hiriaren industrializazioarekin?'],'b':['Contrasta los dos testimonios sobre la llegada de Pilar con una fuente de la época. ¿Qué puedes concluir y qué queda por comprobar?','Alderatu Pilarren iritsierari buruzko bi testigantzak garai hartako iturri batekin. Zer ondoriozta dezakezu, eta zer dago egiaztatzeko?'],'pro':['Reconstruye la llegada de la familia de Pilar cruzando testimonios, registros y estadísticas. ¿Qué grado de certeza tiene cada dato?','Berreraiki Pilarren familiaren etorrera, testigantzak, erregistroak eta estatistikak gurutzatuz. Zenbateko ziurtasuna du datu bakoitzak?']};
+const qOf=lv=>cur==='example'?lv.qEx:cur==='example2'?(EX2Q[A.level]||lv.qOwn):lv.qOwn;
 const SIM_A={es:'Me fui al norte con 16 años, a trabajar. Una prima mía ya estaba allí y me buscó trabajo.',eu:'Hamasei urterekin joan nintzen iparraldera, lanera. Lehengusina bat han zegoen jada, eta lana bilatu zidan.'};
 const SIM_E={what:{es:'Se va al norte a trabajar',eu:'Iparraldera joaten da lanera'},place:{es:'al norte',eu:'iparraldera'}},T3_EX={id:'t3',about:'p4',q:{es:'¿Cuándo llegó tu madre a Barakaldo?',eu:'Noiz iritsi zen zure ama Barakaldora?'},a:{es:'Siempre he oído que mi madre llegó a Barakaldo con dieciocho años, en 1976, a trabajar de costurera. En casa hay una foto suya en Barakaldo con esa fecha.',eu:'Beti entzun izan dut ama hemezortzi urterekin etorri zela Barakaldora, 1976an, jostun lanera. Etxean argazki bat dago, Barakaldon aterata, data horrekin.'},from:'p2',when:'2026-11-18'};
 const SIM_E2={what:{es:'Llega a Barakaldo a trabajar de costurera',eu:'Barakaldora iristen da jostun lanera'},place:{es:'Barakaldo',eu:'Barakaldo'},mk:'year',n:1976};
@@ -870,7 +913,8 @@ const fresh=()=>({app:'generaciones',v:1,kind:'own',ego:'p1',people:{p1:{name:''
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- estado ---------- */
-const KP='generaciones.prefs',KO='generaciones.own',KE='generaciones.example';
+const KP='generaciones.prefs',KO='generaciones.own',KE='generaciones.example',KE2='generaciones.example2';
+const keyOf=k=>k==='example'?KE:k==='example2'?KE2:KO,exOf=k=>k==='example'?clone(EXAMPLE):k==='example2'?clone(EXAMPLE2):fresh();
 let A={lang:'es',level:'34',device:'personal',tour:true,last:null,visited:false};
 let cur=null,P=null,hist=[],view='tree',dirty=false,warned=false;
 let R={},ORD=[],Lay=null,z=1,sel=null,panelOpen=false,editing=false,testEdit=null,findEdit=null,srcForm=false,tlWho='all',fitted=false;
@@ -881,7 +925,7 @@ function rd(s,k){if(!s)return null;try{return JSON.parse(s.getItem(k))}catch(e){
 function wr(s,k,v){if(!s)return false;try{s.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function rm(s,k){if(!s)return;try{s.removeItem(k)}catch(e){}}
 function savePrefs(){wr(LS,KP,A)}
-function persist(){if(!P)return;if(!wr(store(),cur==='example'?KE:KO,P)){if(!warned){warned=true;toast(t('noStore'))}return}A.sv={...A.sv,[cur]:Date.now()};savePrefs();showSaveSt()}
+function persist(){if(!P)return;if(!wr(store(),keyOf(cur),P)){if(!warned){warned=true;toast(t('noStore'))}return}A.sv={...A.sv,[cur]:Date.now()};savePrefs();showSaveSt()}
 function ago(ts){if(!ts)return t('bkNever');const m=Math.floor((Date.now()-ts)/60000);return m<1?t('agoNow'):m<60?t('agoMin',m):m<1440?t('agoH',Math.floor(m/60)):t('agoD',Math.floor(m/1440))}
 function hhmm(ts){return new Date(ts).toLocaleTimeString(lang==='es'?'es-ES':'eu-ES',{hour:'2-digit',minute:'2-digit'})}
 function saveStTxt(){const sv=A.sv?.[cur],bk=A.bk?.[cur];return(sv?t('svAt',hhmm(sv))+' · ':'')+t('bkAt',ago(bk))}
@@ -981,12 +1025,13 @@ function renderStart(){
  $('#st-devs').innerHTML=devHTML();
  $('#st-lvs').innerHTML=['12','34','b','pro'].map(l=>`<label><input type="radio" name="slv" value="${l}"${A.level===l?' checked':''}>${esc(L2(LV[l].n))}</label>`).join('');}
 function showStart(){$('#start').hidden=false;renderStart();setTimeout(()=>$('#st-own').focus(),30)}
-function setDevice(d){if(d===A.device)return;const from=store();const o=rd(from,KO),e=rd(from,KE);A.device=d;savePrefs();const to=store();
- if(o)wr(to,KO,o);if(e)wr(to,KE,e);rm(from,KO);rm(from,KE);if(P)persist();dirty=d==='shared';toast(t(d==='shared'?'devMoved':'devToP'));renderHeader()}
+function setDevice(d){if(d===A.device)return;const from=store();const o=rd(from,KO),e=rd(from,KE),e2=rd(from,KE2);A.device=d;savePrefs();const to=store();
+ if(o)wr(to,KO,o);if(e)wr(to,KE,e);if(e2)wr(to,KE2,e2);rm(from,KO);rm(from,KE);rm(from,KE2);if(P)persist();dirty=d==='shared';toast(t(d==='shared'?'devMoved':'devToP'));renderHeader()}
 $('#st-devs').addEventListener('change',e=>{if(e.target.name==='sdev')setDevice(e.target.value)});
 $('#st-lvs').addEventListener('change',e=>{if(e.target.name==='slv'){A.level=e.target.value;savePrefs()}});
 $('#st-lang').addEventListener('click',()=>setLang(lang==='es'?'eu':'es'));
 $('#st-ex').addEventListener('click',()=>enter('example'));
+$('#st-ex2').addEventListener('click',()=>enter('example2'));
 $('#st-own').addEventListener('click',()=>enter('own'));
 $('#st-open').addEventListener('click',()=>openOpen());
 const newD=$('#newD');
@@ -1004,7 +1049,7 @@ function migEx(o){const ps=o.people||{},fx=v=>typeof v==='string'?v.replace(/Luc
  for(const id of ['p1','p2','p8'])if(ps[id]&&ps[id].place==='Bilbao')ps[id].place=BIL;
  if(ps.p2&&ps.p4&&Array.isArray(o.tests)&&!o.tests.some(x=>x.id==='t3'))o.tests.push(clone(T3_EX))}
 function enter(kind,obj){
- cur=kind;P=obj||rd(store(),kind==='example'?KE:KO);if(!validate(P))P=kind==='example'?clone(EXAMPLE):fresh();P.kind=kind;
+ cur=kind;P=obj||rd(store(),keyOf(kind));if(!validate(P))P=exOf(kind);P.kind=kind;
  if(kind==='example')migEx(P);
  hist=[];sel=null;panelOpen=false;editing=false;testEdit=null;findEdit=null;tlWho=kind==='example'?'p4':'all';fitted=false;
  A.last=kind;A.visited=true;savePrefs();persist();$('#start').hidden=true;setView('tree');render();
@@ -1014,7 +1059,7 @@ function enter(kind,obj){
 /* ---------- cabecera, recorrido, menú ---------- */
 function progOf(p){const n=p.nb||{};let k=0;if(tx(n.q).trim())k++;if((p.sources||[]).length||(p.tests||[]).some(x=>tx(x.a).trim()&&(!n.who||x.about===n.who)))k++;if((n.finds||[]).some(f=>tx(f.text).trim()&&f.kind))k++;if(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())k++;return k}
 function renderHeader(){
- const ex=cur==='example',ch=$('#h-proj');ch.className='chip'+(ex?' ex':'');ch.textContent=ex?t('projEx2'):t('projOwn');ch.setAttribute('aria-label',(ex?t('projEx'):t('projOwn'))+'. '+t('m-proj'));
+ const ex=cur!=='own',ch=$('#h-proj');ch.className='chip'+(ex?' ex':'');ch.textContent=ex?t('projEx2'):t('projOwn');ch.setAttribute('aria-label',(cur==='example2'?t('projExN'):ex?t('projEx'):t('projOwn'))+'. '+t('m-proj'));
  $('#h-undo').disabled=!hist.length;const pg=progOf(P);$('#pg').textContent=pg+'/4';$('#pg').setAttribute('aria-label',t('progress',pg));
  $('#shband').hidden=A.device!=='shared';$('#sh-st').textContent=dirty?t('shDirty'):t('shClean');
  $('#m-dev').textContent=t('privS');showSaveSt();
@@ -1058,7 +1103,7 @@ $('#m-tour').addEventListener('click',()=>{toggleMenu(false);A.tour=true;savePre
 $('#m-proj').addEventListener('click',()=>{toggleMenu(false);showStart()});
 $('#h-home').addEventListener('click',()=>showStart());
 $('#h-proj').addEventListener('click',()=>showStart());
-$('#m-reset').addEventListener('click',e=>{if(cur==='own'){toggleMenu(false);persist();openNew();return}twice(e.currentTarget,()=>{toggleMenu(false);change(()=>{P=cur==='example'?clone(EXAMPLE):fresh()});sel=null;panelOpen=false;fitted=false;render()})});
+$('#m-reset').addEventListener('click',e=>{if(cur==='own'){toggleMenu(false);persist();openNew();return}twice(e.currentTarget,()=>{toggleMenu(false);change(()=>{P=exOf(cur)});sel=null;panelOpen=false;fitted=false;render()})});
 $('#h-undo').addEventListener('click',undo);
 $('#h-lang').addEventListener('click',()=>setLang(lang==='es'?'eu':'es'));
 $('#sh-dl').addEventListener('click',()=>saveCopy());
@@ -1113,7 +1158,7 @@ function layout(){
  return{ids,pos,W,H,segs,ghosts,gl}
 }
 function genName(g,anon){const G=lang==='es'?{4:'Tatarabuelas y tatarabuelos',3:'Bisabuelas y bisabuelos',2:'Abuelas y abuelos',1:'Madres y padres','-1':'Hijas e hijos','-2':'Nietas y nietos'}:{4:'Herenaitona-amonak',3:'Birraitona-amonak',2:'Aitona-amonak',1:'Gurasoak','-1':'Seme-alabak','-2':'Bilobak'};
- if(g===0){const en=egoName();return cur==='example'&&en&&!anon?(lang==='es'?`Generación de ${en}`:`${gn(en)} belaunaldia`):(lang==='es'?'Tu generación':'Zure belaunaldia')}
+ if(g===0){const en=egoName();return cur!=='own'&&en&&!anon?(lang==='es'?`Generación de ${en}`:`${gn(en)} belaunaldia`):(lang==='es'?'Tu generación':'Zure belaunaldia')}
  return G[g]||(g>0?(lang==='es'?'Antepasados':'Arbasoak'):(lang==='es'?'Descendientes':'Ondorengoak'))}
 function genRange(l){return l.lo==null?'':(lang==='es'?'Nacen: ':'Jaiotzak: ')+(l.lo===l.hi?l.lo:`${l.lo}–${l.hi}`)}
 function ringSVG(s){const x=(s.x1+s.x2)/2,y=s.y1;return s.k==='pair'
@@ -1130,14 +1175,24 @@ function renderTree(){
  const hadFocus=document.activeElement?.closest?.('.card')?.dataset.id;
  Lay=layout();plane.style.width=Lay.W+'px';plane.style.height=Lay.H+'px';
  plane.innerHTML=Lay.gl.map(l=>`<div class="glab" style="top:${l.Y+CH/2}px"><b>${esc(genName(l.g))}</b>${genRange(l)?`<span>${esc(genRange(l))}</span>`:''}</div>`).join('')+`<svg class="edges" width="${Lay.W}" height="${Lay.H}" aria-hidden="true">${Lay.segs.map(s=>`<path d="${segD(s)}" class="${s.k}"/>`).join('')}${Lay.segs.filter(s=>s.k==='pair'||s.k==='expair').map(ringSVG).join('')}</svg>`+Lay.ids.map(cardHTML).join('')+Lay.ghosts.map(g=>`<button class="ghost" data-ghost="1" style="left:${g.X}px;top:${g.Y}px">${t('ghostAdd')}</button>`).join('');
- $('#v-tree').classList.toggle('open',panelOpen);
+ $('#v-tree').classList.toggle('open',panelOpen);renderList();
  if(!fitted){fitted=true;const td=cur==='example'&&A.tour?tourDone():null,foc=td&&[td[1],td[3],td[4]].includes(false)&&per('p4')?'p4':P.ego;requestAnimationFrame(()=>{fitZoom(true);centerOn(sel||foc)})}else applyZoom();
  if(hadFocus)plane.querySelector(`.card[data-id="${CSS.escape(hadFocus)}"]`)?.focus({preventScroll:true});
 }
 function applyZoom(){if(!Lay)return;plane.style.transform=`scale(${z})`;wrap.style.width=Lay.W*z+'px';wrap.style.height=Lay.H*z+'px';$('#z-val').textContent=Math.round(z*100)+'%'}
 function setZoom(nz){const cx=(stage.scrollLeft+stage.clientWidth/2-wrap.offsetLeft)/z,cy=(stage.scrollTop+stage.clientHeight/2)/z;z=Math.max(.4,Math.min(1.6,nz));applyZoom();stage.scrollLeft=cx*z-stage.clientWidth/2+wrap.offsetLeft;stage.scrollTop=cy*z-stage.clientHeight/2}
 function fitZoom(init){if(!Lay)return;const w=stage.clientWidth-16,h=stage.clientHeight-70;let f=Math.min(1,w/Lay.W,init&&mq.matches?1:h/Lay.H);if(init&&mq.matches)f=Math.max(f,.82);z=Math.max(.4,f);applyZoom()}
-function centerOn(id,smooth){const p=Lay?.pos[id];if(!p)return;let vh=stage.clientHeight;
+function listRow(id){const p=per(id),pend=P.tests.some(x=>x.about===id&&!answered(x)),pl=tx(p.place);
+ return`<li><button class="lrow${id===sel?' sel':''}${id===P.ego?' ego':''}" data-id="${esc(id)}" aria-pressed="${id===sel}">${portrait(id)}<span class="tx"><span class="rw">${esc(relLabel(id))}</span><span class="nm">${esc(fullNm(id))}${p.nick&&tx(p.name)?` <i>«${esc(tx(p.nick))}»</i>`:''}</span><span class="yr">${esc(lifeYears(p))}${pl?' · '+esc(pl):''}</span></span>${pend?`<span class="pdl">${t('pendShort')}</span>`:''}</button></li>`}
+function renderList(){const L=$('#tlist'),on=A.tv==='list',zb=$('#z-list');$('#v-tree .sbox').classList.toggle('list',on);L.hidden=!on;
+ zb.setAttribute('aria-pressed',on);$('#z-list-t').textContent=t(on?'zTree':'zList');zb.setAttribute('aria-label',t(on?'zTreeA':'zListA'));
+ if(!on){L.innerHTML='';return}const hf=document.activeElement?.closest?.('.lrow')?.dataset.id;
+ const rows=Lay.gl.map(l=>({l,ids:Lay.ids.filter(id=>Lay.pos[id].Y===l.Y).sort((a,b)=>Lay.pos[a].X-Lay.pos[b].X)})).filter(r=>r.ids.length);
+ L.innerHTML=`<h2 class="sr">${t('zListH')}</h2>`+rows.map(({l,ids})=>`<section class="lgen"><h3>${esc(genName(l.g))}${genRange(l)?`<span>${esc(genRange(l))}</span>`:''}</h3><ul>${ids.map(listRow).join('')}</ul></section>`).join('');
+ if(hf)L.querySelector(`.lrow[data-id="${CSS.escape(hf)}"]`)?.focus({preventScroll:true})}
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('.lrow');if(b)openPanel(b.dataset.id)});
+$('#z-list').addEventListener('click',()=>{A.tv=A.tv==='list'?'tree':'list';savePrefs();fitted=false;renderTree();if(A.tv==='list')$('#tlist').scrollTop=0});
+function centerOn(id,smooth){if(A.tv==='list'){$('#tlist').querySelector(`.lrow[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'center',behavior:smooth&&!reduce?'smooth':'auto'});return}const p=Lay?.pos[id];if(!p)return;let vh=stage.clientHeight;
  if(mq.matches&&panelOpen&&!panel.hidden){const pr=panel.getBoundingClientRect(),sr=stage.getBoundingClientRect();vh=Math.max(140,pr.top-sr.top)}
  stage.scrollTo({left:wrap.offsetLeft+(p.X+CW/2)*z-stage.clientWidth/2,top:(p.Y+CH/2)*z-vh/2,behavior:smooth&&!reduce?'smooth':'auto'})}
 $('#z-in').addEventListener('click',()=>setZoom(z+.15));
@@ -1309,7 +1364,7 @@ $('#ev-form').addEventListener('submit',e=>{e.preventDefault();const what=$('#ev
  evD.close();tlWho=[evCtx.who];setView('time');if(!id)toast(t('evAdded'));setTimeout(()=>{const el=$(`#v-time [data-ev="${nid}"]`)||$('#v-time .k-life');if(!el)return;el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});el.querySelector('button')?.focus({preventScroll:true});const c=el.querySelector('.tc')||el;c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1800)},80)});
 
 /* ---------- cronología ---------- */
-function promptHTML(where){const lv=LV[A.level],ex=cur==='example';const q=ex?lv.qEx:lv.qOwn,task=ex?lv.taskEx:lv.taskOwn;
+function promptHTML(where){const lv=LV[A.level],ex=cur!=='own';const q=qOf(lv),task=ex?lv.taskEx:lv.taskOwn;
  const mud=ex&&!P.events.some(e=>e.who==='p4');
  return`<div class="prompt"><span class="tag">${esc(t('forLv',L2(lv.n)))}</span><p class="pq">${esc(L2(q))}</p>${task?`<p>${esc(L2(task))}</p>`:''}<div class="row">${mud?`<button class="btn pri" data-act="tl-situar">${t('situarMud')}</button>`:''}${where==='tl'?`<button class="btn" data-act="go-nb">${t('goNb')}</button>`:''}</div></div>`}
 function renderTime(){
@@ -1354,11 +1409,11 @@ function refCard(ref){if(!ref)return'';const[k,id]=ref.split(':');
  if(k==='ev'){const ev=P.events.find(x=>x.id===id);if(!ev)return'';const e=est(ev);return`<div class="ref"><span class="rk">${t('v-time')}</span><br><b>${esc(estShort(e))} · ${esc(nm(ev.who))}: ${esc(tx(ev.what))}</b><br>${t('memL')}: «${esc(memText(ev))}» · ${t('estL')}: ${esc(estShort(e))}${tx(ev.place)?` · ${t('plL')}: «${esc(tx(ev.place))}»`:''}</div>`}
  if(k==='ts'){const x=P.tests.find(y=>y.id===id);if(!x)return'';return`<div class="ref"><span class="rk">${t('st_test')}</span><br><b>${esc(tx(x.q))}</b>${answered(x)?`<br>«${esc(tx(x.a))}» — ${esc(fromName(x.from))}`:`<br>${t('pending')}`}</div>`}
  const s=P.sources.find(y=>y.id===id);if(!s)return'';return`<div class="ref"><span class="rk">${t('st_'+s.type)}</span><br><b>${esc(tx(s.title))}</b>${tx(s.detail)?`<br>${esc(tx(s.detail))}`:''}</div>`}
-function renderNb(){const n=P.nb,lv=LV[A.level],ex=cur==='example',k=progOf(P);
+function renderNb(){const n=P.nb,lv=LV[A.level],ex=cur!=='own',k=progOf(P);
  const ok=[!!tx(n.q).trim(),P.sources.length>0||P.tests.some(x=>answered(x)&&(!n.who||x.about===n.who)),n.finds.some(f=>tx(f.text).trim()&&f.kind),!!(tx(n.concl).trim()&&n.csrc&&tx(n.doubt).trim())];
  $('#nb-steps').innerHTML=['s1','s2','s3','s4'].map((s,i)=>`<li class="${ok[i]?'ok':''}"><a href="#nbs${i+1}" data-jump="nbs${i+1}">${ok[i]?'✓ ':''}${t(s)}</a></li>`).join('');
  $('#nb-steps').setAttribute('aria-label',t('progress',k));
- const q=ex?lv.qEx:lv.qOwn;
+ const q=qOf(lv);
  let h=`<section class="nbs${ok[0]?' ok':''}" id="nbs1"><h2><span class="n">1</span>${t('s1')}</h2>
  <label class="f">${t('nbWho')}<select id="nb-who">${selOpts(ORD.map(i=>[i,`${nm(i)} · ${cardWord(i)}`]),n.who,'<option value="">—</option>')}</select></label>
  <div class="sug"><span class="t">${esc(t('forLv',L2(lv.n)))}</span><p>${esc(L2(q))}</p><div><button class="btn sm" data-act="useq">${t('useQ')}</button></div></div>
@@ -1379,9 +1434,17 @@ function renderNb(){const n=P.nb,lv=LV[A.level],ex=cur==='example',k=progOf(P);
  <label class="f">${t('concl')}<small>${t('conclH')}</small><textarea id="nb-concl" maxlength="600">${esc(tx(n.concl))}</textarea></label><span class="cnt" id="nb-cc">${tx(n.concl).length}/600</span>
  <label class="f">${t('csrc')}<select id="nb-csrc">${selOpts(srcs,n.csrc,'<option value="">—</option>')}</select></label>
  <label class="f">${t('doubt')}<small>${t('doubtH')}</small><textarea id="nb-doubt" maxlength="400">${esc(tx(n.doubt))}</textarea></label>
- <div class="row"><button class="btn" data-act="savecont">${t('saveCont')}</button><button class="btn pri" data-act="prepare">${t('prepare')}</button></div><p class="hint savest" id="nb-savest">${esc(saveStTxt())}</p></section>`;
+</section>`+rubHTML()+`<div class="row nbend"><button class="btn" data-act="savecont">${t('saveCont')}</button><button class="btn pri" data-act="prepare">${t('prepare')}</button></div><p class="hint savest" id="nb-savest">${esc(saveStTxt())}</p>`;
  $('#nb').innerHTML=h}
 const CMPQ=['agree','differ','why','check','sure'];
+const RBL=[['Empezando','Hasten'],['En camino','Bidean'],['Conseguido','Lortua']];
+const RUB=[
+ {k:'q',h:['Mi pregunta','Nire galdera'],l:[['Es general, o se responde con un sí o un no.','Orokorra da, edo bai edo ez batekin erantzuten da.'],['Es concreta: una persona, un momento, un cambio.','Zehatza da: pertsona bat, une bat, aldaketa bat.'],['Es concreta y une la historia de la familia con la de su época.','Zehatza da, eta familiaren historia bere garaiko historiarekin lotzen du.']]},
+ {k:'src',h:['Mis fuentes','Nire iturriak'],l:[['He usado una sola fuente.','Iturri bakarra erabili dut.'],['He usado dos fuentes o más.','Bi iturri edo gehiago erabili ditut.'],['He comparado las fuentes y sé qué límites tiene cada una.','Iturriak alderatu ditut, eta badakit zer muga dituen bakoitzak.']]},
+ {k:'ev',h:['Recuerdos, deducciones y datos','Oroitzapenak, inferentziak eta datuak'],l:[['Copio lo que dicen las fuentes.','Iturriek diotena kopiatzen dut.'],['Distingo un recuerdo, una inferencia y un dato comprobado.','Bereizten ditut oroitzapena, inferentzia eta egiaztatutako datua.'],['Cada descubrimiento lleva su fuente y explico cuánto me fío.','Aurkikuntza bakoitzak bere iturria du, eta azaltzen dut zenbat fidatzen naizen.']]},
+ {k:'con',h:['Mi conclusión','Nire ondorioa'],l:[['Todavía no responde a mi pregunta.','Oraindik ez dio nire galderari erantzuten.'],['Responde a mi pregunta y dice qué queda en duda.','Nire galderari erantzuten dio, eta zer dagoen zalantzan esaten du.'],['Además, la relaciona con lo que pasaba en su época.','Gainera, garai hartan gertatzen zenarekin lotzen du.']]}];
+function rubHTML(){const rb=P.nb.rub||{};
+ return`<section class="nbs rubs" id="nbs5"><h2><span class="n">✓</span>${t('rbH')}</h2><p class="hint">${t('rbP')}</p>`+RUB.map(r=>`<fieldset class="rub"><legend>${esc(L2(r.h))}</legend><div class="rbl">${r.l.map((x,i)=>`<label><input type="radio" name="rub-${r.k}" value="${i+1}"${rb[r.k]===i+1?' checked':''}><span><b>${esc(L2(RBL[i]))}</b>${esc(L2(x))}</span></label>`).join('')}</div></fieldset>`).join('')+`<label class="f">${t('rbNext')}<small>${t('rbNextH')}</small><textarea id="rub-next" maxlength="400">${esc(tx(rb.next))}</textarea></label></section>`}
 function cmpDone(o){const c=o.nb?.cmp||{};return!!(c.a&&c.b&&c.a!==c.b&&tx(c.differ).trim()&&tx(c.sure).trim())}
 function eRange(e){return e.y==null?t('noDate'):e.how==='year'?String(e.y):t('estRange',e.a,e.b)}
 function cmpHTML(){const c=P.nb.cmp||{},ts=P.tests.filter(answered);
@@ -1390,7 +1453,7 @@ function cmpHTML(){const c=P.nb.cmp||{},ts=P.tests.filter(answered);
  if(ts.length<2)return h+`<p class="pendl">${t('cmpNeed')}</p></div>`;
  const has=id=>id&&ts.some(x=>x.id===id);
  const a=has(c.a)?c.a:(ts.find(x=>x.id==='t1')||ts[0]).id;
- const b=has(c.b)?c.b:(ts.find(x=>x.id==='t3'&&x.id!==a)||ts.find(x=>x.id!==a&&x.about===P.tests.find(y=>y.id===a)?.about)||ts.find(x=>x.id!==a)).id;
+ const b=has(c.b)?c.b:(cur==='example'&&ts.find(x=>x.id==='t3'&&x.id!==a)||ts.find(x=>x.id!==a&&x.about===P.tests.find(y=>y.id===a)?.about)||ts.find(x=>x.id!==a)).id;
  const opt=v=>selOpts(ts.map(x=>[x.id,`${fromName(x.from)||'—'}: ${tx(x.q)}`]),v);
  const col=(k,id)=>{const x=P.tests.find(y=>y.id===id);const evs=P.events.filter(e=>e.src===id);
   return`<div class="cmpc"><label class="f"><span><span class="cl">${k}</span> ${t('cmpPick')}</span><select id="cmp-${k.toLowerCase()}">${opt(id)}</select></label>${x?`<blockquote>«${esc(tx(x.a))}»${simT(x)?simH():''}</blockquote><p class="meta">${esc(t('toldBy',fromName(x.from)||'—',fmtDate(x.when)))} · ${esc(t('cmpAbout',nm(x.about)))}</p>${evs.length?evs.map(e=>`<p class="cmpev">${t('v-time')}: <b>${esc(eRange(est(e)))}</b> · ${esc(tx(e.what))}</p>`).join(''):`<div><button class="btn sm q" data-act="cmpsit" data-x="${esc(id)}">${t('situar')}</button></div>`}`:''}</div>`};
@@ -1409,6 +1472,7 @@ function findForm(f){const kinds=['mem','inf','chk'];return`<form class="frm" id
  <p class="err" id="ff-err" role="alert" hidden></p>
  <div class="act"><button type="button" class="btn" data-act="cancelf">${t('cancel')}</button><button class="btn pri" type="submit">${t('save')}</button></div></form>`}
 const nbEl=$('#nb');
+nbEl.addEventListener('change',e=>{const n=e.target.name||'';if(n.startsWith('rub-'))change(()=>{P.nb.rub={...(P.nb.rub||{}),[n.slice(4)]:+e.target.value}},true);else if(e.target.id==='rub-next')change(()=>{P.nb.rub={...(P.nb.rub||{}),next:e.target.value.trim()}},true)});
 nbEl.addEventListener('input',e=>{if(e.target.id==='cmp-sure'){const fb=$('[data-act="cmpfind"]');if(fb)fb.disabled=!e.target.value.trim()}});
 nbEl.addEventListener('change',e=>{const id=e.target.id;
  if(id==='nb-who')change(()=>{P.nb.who=e.target.value},true);
@@ -1430,7 +1494,7 @@ nbEl.addEventListener('submit',e=>{e.preventDefault();
 nbEl.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,x=b.dataset.x;
  if(a==='cmpsit'){const ts=P.tests.find(y=>y.id===x);if(ts)openEv(ts.about,ts.id);return}
  if(a==='cmpfind'){saveCmp();const c=P.nb.cmp;if(!tx(c.sure).trim())return;change(()=>{P.nb.finds.push({id:uid('f'),kind:'inf',text:c.sure,ref:'ts:'+c.a})});toast(t('added'));setTimeout(()=>$('#nbs3')?.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}),60);return}
- if(a==='useq'){const lv=LV[A.level];const v=L2(cur==='example'?lv.qEx:lv.qOwn);$('#nb-q').value=v;change(()=>{P.nb.q=v},true);stepsOnly();$('#nb-q').focus()}
+ if(a==='useq'){const lv=LV[A.level];const v=L2(qOf(lv));$('#nb-q').value=v;change(()=>{P.nb.q=v},true);stepsOnly();$('#nb-q').focus()}
  else if(a==='ficha'){setView('tree');openPanel(x)}
  else if(a==='addsrc'){srcForm=true;renderNb();$('#sf-type').focus()}
  else if(a==='cancelsrc'){srcForm=false;renderNb()}
@@ -1471,6 +1535,7 @@ function buildPrev(){rels();const sch=$('#pv-sch').checked,hn=sch,hp=sch,hts=sch
  const fs=n.finds.filter(f=>tx(f.text).trim()&&f.kind);if(fs.length)h+=`<h2>${t('pvFinds')}</h2><ul>${fs.map(f=>`<li><b>${t('k_'+f.kind)}.</b> ${A_(tx(f.text))}${f.ref?` <span class="m">(${esc(srcTxt(f.ref))})</span>`:''}</li>`).join('')}</ul>`;
  h+=`<h2>${t('pvConcl')}</h2><p>${A_(tx(n.concl))||'—'}</p><h2>${t('pvCsrc')}</h2><p>${esc(srcTxt(n.csrc))}</p><h2>${t('pvDoubt')}</h2><p>${A_(tx(n.doubt))||'—'}</p>`;
  const all=[...P.tests.filter(answered).map(x=>'ts:'+x.id),...P.sources.map(s=>'sr:'+s.id)];if(all.length)h+=`<h2>${t('pvSrcs')}</h2><ul>${all.map(r=>`<li>${esc(srcTxt(r))}</li>`).join('')}</ul>`;
+ const rb=n.rub||{};if(RUB.some(r=>rb[r.k])||tx(rb.next).trim())h+=`<h2>${t('pvRub')}</h2><ul>${RUB.filter(r=>rb[r.k]).map(r=>`<li><b>${esc(L2(r.h))}:</b> ${esc(L2(RBL[rb[r.k]-1]))}. ${esc(L2(r.l[rb[r.k]-1]))}</li>`).join('')}</ul>${tx(rb.next).trim()?`<p><b>${t('rbNext')}</b><br>${A_(tx(rb.next))}</p>`:''}`;
  h+=`<p class="m">${t('pvFoot')}</p>`;$('#pv').innerHTML=h;
  $('#pv-dl').hidden=!(dl||isTop);$('#pv-print').hidden=!isTop}
 $$('[name=pv-mode]').forEach(c=>c.addEventListener('change',buildPrev));
@@ -1486,14 +1551,14 @@ function deliverDoc(){return`<!DOCTYPE html><html lang="${lang}"><head><meta cha
 let dl=null;
 try{const u=window.claude?.use?.('downloads');if(u&&u.then)u.then(d=>{dl=d}).catch(()=>{})}catch(e){}
 function slug(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-const fname=(what,ext)=>`${t('file')}-${slug(cur==='example'?'lucia':egoName()||'mi-arbol')||'arbol'}${what?'-'+what:''}.${ext}`;
+const fname=(what,ext)=>`${t('file')}-${slug(egoName()||'mi-arbol')||'arbol'}${what?'-'+what:''}.${ext}`;
 async function saveFile(filename,data){
  if(dl){try{await dl.save({filename,data});return true}catch(e){if(e&&e.code==='declined')return false;if(!isTop){toast(t('noSave'));return false}}}
  if(isTop){try{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){}}
  toast(t('noSave'));return false}
 async function saveCopy(){if(!P)return;const ok=await saveFile(fname('','json'),new Blob([JSON.stringify(P)],{type:'application/json'}));if(ok){dirty=false;A.bk={...A.bk,[cur]:Date.now()};savePrefs();renderHeader();showSaveSt()}}
 function validate(o){return!!(o&&typeof o==='object'&&o.app==='generaciones'&&o.people&&typeof o.people==='object'&&o.ego&&o.people[o.ego]&&Array.isArray(o.links)&&o.links.every(l=>l&&l.a&&l.b&&['parent','care','sib','partner','ex'].includes(l.t)))&&norm(o)}
-function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];if(!o.nb.cmp||typeof o.nb.cmp!=='object')o.nb.cmp={};o.seen=o.seen||{};
+function norm(o){o.tests=Array.isArray(o.tests)?o.tests:[];o.events=Array.isArray(o.events)?o.events:[];o.sources=Array.isArray(o.sources)?o.sources:[];o.nb=Object.assign({who:'',q:'',finds:[],concl:'',csrc:'',doubt:''},o.nb||{});if(!Array.isArray(o.nb.finds))o.nb.finds=[];if(!o.nb.cmp||typeof o.nb.cmp!=='object')o.nb.cmp={};if(!o.nb.rub||typeof o.nb.rub!=='object')o.nb.rub={};o.seen=o.seen||{};
  for(const id in o.people){const p=o.people[id];if(!p||typeof p!=='object')return false;if(!p.born||typeof p.born!=='object')p.born={y:null,q:'unknown'}}return true}
 function convertOld(o){if(!o||typeof o!=='object'||!o.people||typeof o.people!=='object'||!o.people[1])return null;
  const n=fresh();n.people={};const id=k=>'h'+k;const fem=r=>/^(madre|ama|abuela|amona|bisabuela|birramona|tutora|harrerako ama)/i.test(r||'')?'f':/^(padre|aita|abuelo|aitona|bisabuelo|birraitona|tutor|harrerako aita)/i.test(r||'')?'m':'x';
@@ -1585,7 +1650,7 @@ function renderWords(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen&&!document.querySelector('dialog[open]')&&view==='tree'&&!menu.contains(e.target)){closePanel()}});
 window.addEventListener('beforeunload',e=>{if(A.device==='shared'&&dirty&&P){e.preventDefault();e.returnValue=''}});
 function start(data){
- const pr=rd(LS,KP);if(pr&&typeof pr==='object')A={...A,...pr};if(A.device!=='personal'){for(const k of[KO,KE]){const v=rd(SS,k);if(v&&!rd(LS,k))wr(LS,k,v);rm(SS,k)}A.device='personal';savePrefs()}if(!LV[A.level])A.level='34';
+ const pr=rd(LS,KP);if(pr&&typeof pr==='object')A={...A,...pr};if(A.device!=='personal'){for(const k of[KO,KE,KE2]){const v=rd(SS,k);if(v&&!rd(LS,k))wr(LS,k,v);rm(SS,k)}A.device='personal';savePrefs()}if(!LV[A.level])A.level='34';
  lang=A.langSet&&A.lang==='es'?'es':'eu';A.lang=lang;applyLang();
  if(data&&data.P&&validate(data.P)){cur=data.cur||'own';P=data.P;$('#start').hidden=true;setView(data.view||'tree');return}
  showStart()}
