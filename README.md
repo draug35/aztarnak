@@ -17,7 +17,10 @@ Aplicación web para que el alumnado de ESO y Bachillerato (y personas adultas, 
 - **Entrega con privacidad:** vista previa en la que se pueden ocultar nombres, fotos y testimonios.
 - **Cuatro niveles:** 1.º-2.º ESO, 3.º-4.º ESO, Bachillerato y modo profesional (personas adultas).
 - **Euskera y castellano** en la misma página: se abre en euskera y se cambia con un botón.
-- **Ejemplo ficticio:** la familia de Lucía y la investigación sobre su abuela Rosario, en cinco pasos guiados.
+- **Ejemplos ficticios:** la familia de Olatz y la investigación sobre su abuela Rosario, en siete pasos guiados, y la familia de Nahia.
+- **Mapa de la familia:** provincia o país de cada lugar y recorrido de una o varias personas sobre un mapa de España, sin conexión.
+- **Laboratorio de historia:** un caso con documentos inventados en un contexto real (1936–1942).
+- **Historia colectiva de la clase:** datos anónimos del alumnado agregados por el profesorado.
 
 ## Privacidad
 
@@ -30,3 +33,13 @@ Es un único archivo, `index.html`, sin dependencias ni instalación. Se puede a
 ---
 
 *Prototipo con datos ficticios. Las cifras de la fuente estadística de ejemplo son aproximadas: compruébalas en el INE antes de usarlas en clase.*
+
+## Autoría y licencia
+
+**Autoría:** Luken San Sebastián Alkorta · La Salle Donostia · 2026
+
+Este recurso se publica con licencia [Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.es): se puede usar, copiar, adaptar y compartir, también con fines comerciales, citando la autoría y compartiendo las adaptaciones con la misma licencia.
+
+*Egilea: Luken San Sebastián Alkorta · La Salle Donostia. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.eu) lizentzia.*
+
+El logotipo de La Salle Donostia no está incluido en esta licencia. Mapa elaborado con datos de [Natural Earth](https://www.naturalearthdata.com/) (dominio público).
