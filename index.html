@@ -259,7 +259,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
 .glp{font-weight:700;font-variant-numeric:tabular-nums}.glbar{display:block;height:6px;border-radius:3px;background:var(--line);margin:3px 0}.glbar i{display:block;height:100%;border-radius:3px;background:var(--green)}
 .glt td.few,.glt td.na{color:var(--mut)}.glsx{color:var(--mut);font-size:13px}.glor{font-size:14px}
 .gxt td,.gxt th{font-size:14px}
-.glt:not(.gxt) tbody th,.glt:not(.gxt) thead th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}.glt .glsec th{position:static}
+.glt:not(.gxt) tbody th,.glt:not(.gxt) thead th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}.glt .glsec th{position:static}.glsec th>span{position:sticky;left:8px}
 @media(max-width:560px){.glt tbody th{min-width:128px;font-size:14px}.glt td{min-width:84px}}
 .glsub{font-style:italic;color:var(--green);margin-top:-8px}.glin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.glfile{cursor:pointer}
 .glsum{margin:0}.glact{max-width:360px}.glq{margin:0;padding-left:20px;display:grid;gap:6px}.glfs ul{list-style:none;padding:0;display:grid;gap:4px}
@@ -2149,9 +2149,9 @@ function glHTML(){const{fs,real,exN,rows}=glData(),acts=[...new Set(GL.files.map
  h+=`<label class="chk"><input type="checkbox" id="gl-sx"${glSx?' checked':''}><span>${t('glSx')}</span></label>`;
  const head=`<tr><th></th>${G.map(g=>{const d=glDecs(rows,g);return`<th>${esc(GN(g))}${d?`<small>${esc(t('glAround',d))}</small>`:''}</th>`}).join('')}</tr>`;
  const sxs=glSx?['f','m']:[''];
- let body='',last='';for(const ind of IND){if(ind.s!==last){last=ind.s;body+=`<tr class="glsec"><th colspan="${G.length+1}">${t('glS_'+ind.s)}</th></tr>`}
+ let body='',last='';for(const ind of IND){if(ind.s!==last){last=ind.s;body+=`<tr class="glsec"><th colspan="${G.length+1}"><span>${t('glS_'+ind.s)}</span></th></tr>`}
   for(const sx of sxs)body+=`<tr><th>${esc(t('glI_'+ind.id))}${sx?` <span class="glsx">${esc(t('glSx_'+sx))}</span>`:''}</th>${G.map(g=>glCellHTML(rows.length&&real.length>=GLMIN?glCell(rows,ind,g,sx):(ind.ad&&!g?null:{n:0,p:null}))).join('')}</tr>`}
- body+=`<tr class="glsec"><th colspan="${G.length+1}">${t('glS_orig')}</th></tr><tr><th>${t('glI_orig')}</th>${G.map(g=>`<td class="glor">${real.length>=GLMIN?glOrigin(rows,g):'—'}</td>`).join('')}</tr>`;
+ body+=`<tr class="glsec"><th colspan="${G.length+1}"><span>${t('glS_orig')}</span></th></tr><tr><th>${t('glI_orig')}</th>${G.map(g=>`<td class="glor">${real.length>=GLMIN?glOrigin(rows,g):'—'}</td>`).join('')}</tr>`;
  h+=`<div class="gxw"><table class="glt"><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="hint">${t('glHow',GLMIN,GLREG)}</p>`;
  h+=`<h3>${t('glQH')}</h3><ul class="glq">${[1,2,3,4,5,6].map(i=>`<li>${t('glQ'+i)}</li>`).join('')}</ul><p class="hint">${t('glEus')} <a href="https://www.eustat.eus" target="_blank" rel="noopener">eustat.eus</a></p>`;
  h+=`<details class="glfs"><summary>${t('glFiles',fs.length)}</summary><ul>${fs.map(f=>`<li>${esc(f.act||t('glNoAct'))} · ${esc(f.ym||'')} · ${t('glPpl',f.rows.length)}${f.ex?` · ${esc(t('glExT'))}`:''} <button type="button" class="btn sm q dan" data-gl="rm" data-x="${esc(f.sid)}">${t('delT')}</button></li>`).join('')}</ul></details>`;
